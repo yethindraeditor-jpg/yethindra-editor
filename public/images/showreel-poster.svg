@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#2a1f10" />
+      <stop offset="48%" stop-color="#0f0f14" />
+      <stop offset="100%" stop-color="#060608" />
+    </radialGradient>
+    <linearGradient id="anamorphic" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#d4a853" stop-opacity="0" />
+      <stop offset="30%" stop-color="#d4a853" stop-opacity="0.18" />
+      <stop offset="50%" stop-color="#f6d88c" stop-opacity="0.55" />
+      <stop offset="70%" stop-color="#d4a853" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#d4a853" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lensRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3cf80" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#3a3326" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#d4a853" stop-opacity="0.4" />
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bgGlow)" />
+  <g opacity="0.22" stroke="#ffffff" stroke-width="1">
+    <line x1="0" y1="180" x2="1600" y2="180" stroke-opacity="0.14" />
+    <line x1="0" y1="720" x2="1600" y2="720" stroke-opacity="0.14" />
+    <line x1="533" y1="0" x2="533" y2="900" stroke-opacity="0.08" />
+    <line x1="1067" y1="0" x2="1067" y2="900" stroke-opacity="0.08" />
+  </g>
+  <circle cx="800" cy="450" r="240" stroke="url(#lensRim)" stroke-width="2" fill="#09090d" fill-opacity="0.7" />
+  <circle cx="800" cy="450" r="185" stroke="#d4a853" stroke-opacity="0.2" stroke-width="1" />
+  <circle cx="800" cy="450" r="115" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1" />
+  <rect x="0" y="447" width="1600" height="6" fill="url(#anamorphic)" />
+  <ellipse cx="800" cy="450" rx="520" ry="38" fill="url(#anamorphic)" opacity="0.35" />
+  <g stroke="#d4a853" stroke-opacity="0.45" stroke-width="1.5">
+    <path d="M120 110 H175 M120 110 V165" />
+    <path d="M1480 110 H1425 M1480 110 V165" />
+    <path d="M120 790 H175 M120 790 V735" />
+    <path d="M1480 790 H1425 M1480 790 V735" />
+  </g>
+</svg>
