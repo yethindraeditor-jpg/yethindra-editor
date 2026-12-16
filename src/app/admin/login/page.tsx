@@ -15,9 +15,5 @@ export default async function AdminLoginPage() {
     redirect("/admin");
   }
 
-  if (user && !isAdminSession(user)) {
-    redirect("/");
-  }
-
   return <AdminLoginGate adminEmail={getAdminEmail()} />;
 }

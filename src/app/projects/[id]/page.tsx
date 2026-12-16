@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { ArrowLeft, Film, Mail } from "lucide-react";
-import { getCurrentVisitor } from "@/lib/auth";
+import { getCurrentVisitor, isAdminSession } from "@/lib/auth";
 import { getPortfolioContent } from "@/lib/content-store";
 import { VideoPlayerStage } from "@/components/VideoPlayerStage";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { AnalyticsTracker } from "@/components/AnalyticsTracker";
 
 export const dynamic = "force-dynamic";
 
@@ -29,13 +30,12 @@ export async function generateMetadata({ params }: ProjectDetailPageProps) {
 export default async function ProjectDetailPage({
   params,
 }: ProjectDetailPageProps) {
-  const visitor = await getCurrentVisitor();
-  if (!visitor) {
-    redirect("/");
-  }
-
-  const { id } = await params;
-  const content = await getPortfolioContent();
+  const [{ id }, user, content] = await Promise.all([
+    params,
+    getCurrentVisitor(),
+    getPortfolioContent(),
+  ]);
+  const adminSession = isAdminSession(user) ? user : null;
   const project = content.projects.find((p) => p.id === id);
 
   if (!project) {
@@ -44,7 +44,8 @@ export default async function ProjectDetailPage({
 
   return (
     <div className="min-h-screen bg-[#080808] text-white">
-      <Navbar visitor={visitor} config={content.siteConfig} />
+      <AnalyticsTracker />
+      <Navbar visitor={adminSession} config={content.siteConfig} />
 
       <main className="mx-auto max-w-6xl px-5 pt-28 pb-24 sm:px-8">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">

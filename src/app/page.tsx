@@ -1,17 +1,15 @@
 import { PortfolioApp } from "@/components/PortfolioApp";
-import { WelcomeAuthGate } from "@/components/WelcomeAuthGate";
-import { getCurrentVisitor } from "@/lib/auth";
+import { getCurrentVisitor, isAdminSession } from "@/lib/auth";
 import { getPortfolioContent } from "@/lib/content-store";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const visitor = await getCurrentVisitor();
+  const [user, content] = await Promise.all([
+    getCurrentVisitor(),
+    getPortfolioContent(),
+  ]);
 
-  if (!visitor) {
-    return <WelcomeAuthGate />;
-  }
-
-  const content = await getPortfolioContent();
-  return <PortfolioApp visitor={visitor} content={content} />;
+  const adminSession = isAdminSession(user) ? user : null;
+  return <PortfolioApp visitor={adminSession} content={content} />;
 }

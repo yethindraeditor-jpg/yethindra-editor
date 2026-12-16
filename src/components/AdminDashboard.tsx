@@ -8,6 +8,7 @@ import {
   AlertCircle,
   ArrowDown,
   ArrowUp,
+  BarChart3,
   Check,
   ExternalLink,
   Film,
@@ -21,7 +22,6 @@ import {
   Shield,
   Trash2,
   Upload,
-  Users,
 } from "lucide-react";
 import {
   projectCategories,
@@ -30,8 +30,9 @@ import {
   type ProjectItem,
   type ServiceItem,
 } from "@/data/portfolio";
+import type { AnalyticsDashboardSummary } from "@/lib/analytics";
 import type { AuthSessionUser } from "@/lib/auth";
-import type { VisitorSummary } from "@/lib/db";
+import { AdminAnalyticsPanel } from "./AdminAnalyticsPanel";
 
 interface AdminImageAsset {
   name: string;
@@ -43,10 +44,10 @@ interface AdminImageAsset {
 interface AdminDashboardProps {
   admin: AuthSessionUser;
   initialContent: PortfolioContentBundle;
-  initialVisitors: VisitorSummary[];
+  initialAnalytics: AnalyticsDashboardSummary;
 }
 
-type AdminTab = "videos" | "images" | "services" | "content" | "visitors";
+type AdminTab = "analytics" | "videos" | "images" | "services" | "content";
 
 const SERVICE_ICONS: ServiceItem["iconName"][] = [
   "Smartphone",
@@ -65,13 +66,12 @@ const SERVICE_ICONS: ServiceItem["iconName"][] = [
 export function AdminDashboard({
   admin,
   initialContent,
-  initialVisitors,
+  initialAnalytics,
 }: AdminDashboardProps) {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<AdminTab>("videos");
+  const [activeTab, setActiveTab] = useState<AdminTab>("analytics");
   const [content, setContent] =
     useState<PortfolioContentBundle>(initialContent);
-  const [visitors, setVisitors] = useState<VisitorSummary[]>(initialVisitors);
   const [images, setImages] = useState<AdminImageAsset[]>([]);
 
   const [dirty, setDirty] = useState(false);
@@ -354,21 +354,6 @@ export function AdminDashboard({
     }
   };
 
-  const refreshVisitors = async () => {
-    try {
-      const res = await fetch("/api/admin/visitors");
-      const data = (await res.json().catch(() => null)) as {
-        ok?: boolean;
-        visitors?: VisitorSummary[];
-      } | null;
-      if (res.ok && data?.ok && Array.isArray(data.visitors)) {
-        setVisitors(data.visitors);
-      }
-    } catch {
-      // Keep existing visitor list
-    }
-  };
-
   const filteredVideos =
     videoCategoryFilter === "ALL"
       ? content.projects
@@ -466,6 +451,19 @@ export function AdminDashboard({
         <div className="mb-8 flex flex-wrap gap-2 border-b border-white/10 pb-4">
           <button
             type="button"
+            onClick={() => setActiveTab("analytics")}
+            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition ${
+              activeTab === "analytics"
+                ? "bg-[#477BFF] text-white"
+                : "border border-white/10 bg-[#121216] text-[#A1A1AA] hover:text-white"
+            }`}
+          >
+            <BarChart3 className="h-3.5 w-3.5" />
+            Website Analytics
+          </button>
+
+          <button
+            type="button"
             onClick={() => setActiveTab("videos")}
             className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition ${
               activeTab === "videos"
@@ -515,23 +513,14 @@ export function AdminDashboard({
             <Settings className="h-3.5 w-3.5" />
             Website Content
           </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab("visitors");
-              void refreshVisitors();
-            }}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition ${
-              activeTab === "visitors"
-                ? "bg-[#477BFF] text-white"
-                : "border border-white/10 bg-[#121216] text-[#A1A1AA] hover:text-white"
-            }`}
-          >
-            <Users className="h-3.5 w-3.5" />
-            Registered Visitors ({visitors.length})
-          </button>
         </div>
+
+        {/* ================================================================ */}
+        {/* TAB 0: WEBSITE ANALYTICS                                         */}
+        {/* ================================================================ */}
+        {activeTab === "analytics" && (
+          <AdminAnalyticsPanel initialSummary={initialAnalytics} />
+        )}
 
         {/* ================================================================ */}
         {/* TAB 1: PORTFOLIO VIDEOS                                          */}
@@ -1485,69 +1474,6 @@ export function AdminDashboard({
                 </div>
               </div>
             </div>
-          </div>
-        )}
-
-        {/* ================================================================ */}
-        {/* TAB 5: REGISTERED VISITORS                                       */}
-        {/* ================================================================ */}
-        {activeTab === "visitors" && (
-          <div className="rounded-xl border border-white/10 bg-[#121216] p-6">
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 className="font-[family-name:var(--font-space-grotesk)] text-xl font-bold text-white">
-                  Registered Visitors
-                </h2>
-                <p className="mt-1 text-xs text-[#A1A1AA]">
-                  Visitors stored securely in the database (passwords are never
-                  displayed or exposed).
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={refreshVisitors}
-                className="rounded-lg border border-white/15 bg-[#080808] px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#C5C7CE] transition hover:border-[#477BFF] hover:text-white"
-              >
-                Refresh List
-              </button>
-            </div>
-
-            {visitors.length === 0 ? (
-              <p className="rounded-lg border border-white/10 bg-[#080808] p-6 text-center text-sm text-[#A1A1AA]">
-                No registered visitors yet.
-              </p>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
-                  <thead>
-                    <tr className="border-b border-white/10 text-[11px] uppercase tracking-[0.12em] text-[#A1A1AA]">
-                      <th className="py-3 pr-4">Full Name</th>
-                      <th className="py-3 pr-4">Email</th>
-                      <th className="py-3 pr-4">Registered</th>
-                      <th className="py-3">Last Login</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-white/[0.06]">
-                    {visitors.map((v) => (
-                      <tr key={v.id}>
-                        <td className="py-3.5 pr-4 font-medium text-white">
-                          {v.fullName}
-                        </td>
-                        <td className="py-3.5 pr-4 text-[#C5C7CE]">
-                          {v.email}
-                        </td>
-                        <td className="py-3.5 pr-4 text-xs text-[#A1A1AA]">
-                          {new Date(v.createdAt).toLocaleString()}
-                        </td>
-                        <td className="py-3.5 text-xs text-[#A1A1AA]">
-                          {new Date(v.lastLoginAt).toLocaleString()}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
           </div>
         )}
       </main>

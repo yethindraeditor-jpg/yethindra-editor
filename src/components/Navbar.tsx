@@ -133,26 +133,26 @@ export function Navbar({ visitor, config }: NavbarProps) {
           </Link>
 
           {visitor?.role === "admin" && (
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#477BFF]/50 bg-[#121216] px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#477BFF] transition hover:bg-[#477BFF] hover:text-white"
-            >
-              <Shield className="h-3.5 w-3.5" />
-              <span>Admin</span>
-            </Link>
-          )}
+            <>
+              <Link
+                href="/admin"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#477BFF]/50 bg-[#121216] px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#477BFF] transition hover:bg-[#477BFF] hover:text-white"
+              >
+                <Shield className="h-3.5 w-3.5" />
+                <span>Admin</span>
+              </Link>
 
-          {visitor && (
-            <button
-              type="button"
-              onClick={handleLogout}
-              disabled={loggingOut}
-              title={`Signed in as ${visitor.email}`}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#121216] px-3.5 py-2 text-xs font-medium uppercase tracking-[0.12em] text-[#C5C7CE] transition hover:border-[#477BFF]/60 hover:text-white disabled:opacity-60"
-            >
-              <LogOut className="h-3.5 w-3.5 text-[#477BFF]" />
-              <span>{loggingOut ? "Exiting..." : "Logout"}</span>
-            </button>
+              <button
+                type="button"
+                onClick={handleLogout}
+                disabled={loggingOut}
+                title={`Signed in as ${visitor.email}`}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#121216] px-3.5 py-2 text-xs font-medium uppercase tracking-[0.12em] text-[#C5C7CE] transition hover:border-[#477BFF]/60 hover:text-white disabled:opacity-60"
+              >
+                <LogOut className="h-3.5 w-3.5 text-[#477BFF]" />
+                <span>{loggingOut ? "Exiting..." : "Logout"}</span>
+              </button>
+            </>
           )}
         </div>
 
@@ -198,36 +198,36 @@ export function Navbar({ visitor, config }: NavbarProps) {
             </Link>
 
             {visitor?.role === "admin" && (
-              <Link
-                href="/admin"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-center gap-2 rounded-lg border border-[#477BFF]/50 bg-[#121216] py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#477BFF]"
-              >
-                <Shield className="h-3.5 w-3.5" />
-                Open Admin Dashboard
-              </Link>
-            )}
-
-            {visitor && (
-              <div className="flex items-center justify-between gap-3 rounded-lg border border-white/12 bg-[#121216] px-4 py-3">
-                <div className="min-w-0">
-                  <p className="truncate text-xs font-semibold text-white">
-                    {visitor.fullName}
-                  </p>
-                  <p className="truncate text-[11px] text-[#A1A1AA]">
-                    {visitor.email}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  disabled={loggingOut}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/15 bg-[#080808] px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-white transition hover:border-[#477BFF]"
+              <>
+                <Link
+                  href="/admin"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-center gap-2 rounded-lg border border-[#477BFF]/50 bg-[#121216] py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#477BFF]"
                 >
-                  <LogOut className="h-3.5 w-3.5 text-[#477BFF]" />
-                  Logout
-                </button>
-              </div>
+                  <Shield className="h-3.5 w-3.5" />
+                  Open Admin Dashboard
+                </Link>
+
+                <div className="flex items-center justify-between gap-3 rounded-lg border border-white/12 bg-[#121216] px-4 py-3">
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-semibold text-white">
+                      {visitor.fullName}
+                    </p>
+                    <p className="truncate text-[11px] text-[#A1A1AA]">
+                      {visitor.email}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    disabled={loggingOut}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/15 bg-[#080808] px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-white transition hover:border-[#477BFF]"
+                  >
+                    <LogOut className="h-3.5 w-3.5 text-[#477BFF]" />
+                    Logout
+                  </button>
+                </div>
+              </>
             )}
 
             <p className="text-center text-xs text-[#A1A1AA]">

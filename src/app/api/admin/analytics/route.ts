@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
+import { parseAnalyticsRange } from "@/lib/analytics";
+import { getAnalyticsSummary } from "@/lib/analytics-db";
 import { requireAdmin } from "@/lib/auth";
-import { DatabaseConfigurationError, listVisitors } from "@/lib/db";
+import { DatabaseConfigurationError } from "@/lib/db";
 
-export async function GET() {
+export async function GET(request: Request) {
   const auth = await requireAdmin();
   if (!auth.authorized) {
     return NextResponse.json(
@@ -11,9 +13,12 @@ export async function GET() {
     );
   }
 
+  const { searchParams } = new URL(request.url);
+  const range = parseAnalyticsRange(searchParams.get("range"));
+
   try {
-    const visitors = await listVisitors();
-    return NextResponse.json({ ok: true, visitors }, { status: 200 });
+    const summary = await getAnalyticsSummary(range);
+    return NextResponse.json({ ok: true, summary }, { status: 200 });
   } catch (err) {
     if (err instanceof DatabaseConfigurationError) {
       return NextResponse.json(
@@ -22,7 +27,7 @@ export async function GET() {
       );
     }
     return NextResponse.json(
-      { ok: false, error: "Failed to load registered visitors." },
+      { ok: false, error: "Failed to load website analytics." },
       { status: 500 }
     );
   }

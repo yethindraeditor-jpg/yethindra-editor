@@ -23,6 +23,7 @@ import { WhyWorkWithMeSection } from "./WhyWorkWithMeSection";
 import { ContactSection } from "./ContactSection";
 import { Footer } from "./Footer";
 import { VideoModal } from "./VideoModal";
+import { AnalyticsTracker } from "./AnalyticsTracker";
 
 interface PortfolioAppProps {
   visitor?: AuthSessionUser | null;
@@ -58,6 +59,7 @@ export function PortfolioApp({ visitor, content }: PortfolioAppProps) {
 
   return (
     <div className="animate-page-enter min-h-screen bg-[#080808] text-white">
+      <AnalyticsTracker />
       <ScrollProgress />
       <Navbar visitor={visitor} config={siteConfig} />
       <main>

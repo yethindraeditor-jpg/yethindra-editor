@@ -37,9 +37,9 @@ export class DatabaseConfigurationError extends Error {
   }
 }
 
-type DbDriver = "supabase" | "turso" | "sqlite";
+export type DbDriver = "supabase" | "turso" | "sqlite";
 
-function resolveDriver(): DbDriver {
+export function resolveDriver(): DbDriver {
   if (
     process.env.SUPABASE_URL?.trim() &&
     process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()
@@ -65,7 +65,7 @@ function resolveDriver(): DbDriver {
 // ============================================================================
 let sqliteInstance: DatabaseSync | null = null;
 
-function getSqliteDb(): DatabaseSync {
+export function getSqliteDb(): DatabaseSync {
   if (sqliteInstance) return sqliteInstance;
 
   const dataDir = path.join(process.cwd(), "data");
@@ -88,6 +88,44 @@ function getSqliteDb(): DatabaseSync {
       value_json TEXT NOT NULL,
       updated_at TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS analytics_visitors (
+      visitor_id TEXT PRIMARY KEY,
+      first_seen_at TEXT NOT NULL,
+      last_seen_at TEXT NOT NULL,
+      visit_count INTEGER NOT NULL DEFAULT 1,
+      last_page TEXT NOT NULL DEFAULT '/'
+    );
+
+    CREATE TABLE IF NOT EXISTS analytics_sessions (
+      session_id TEXT PRIMARY KEY,
+      visitor_id TEXT NOT NULL,
+      started_at TEXT NOT NULL,
+      last_activity_at TEXT NOT NULL,
+      landing_page TEXT NOT NULL DEFAULT '/',
+      page_views INTEGER NOT NULL DEFAULT 1,
+      is_returning INTEGER NOT NULL DEFAULT 0,
+      referrer_host TEXT NOT NULL DEFAULT '',
+      device_type TEXT NOT NULL DEFAULT 'desktop'
+    );
+
+    CREATE TABLE IF NOT EXISTS analytics_page_views (
+      id TEXT PRIMARY KEY,
+      session_id TEXT NOT NULL,
+      visitor_id TEXT NOT NULL,
+      page_path TEXT NOT NULL DEFAULT '/',
+      viewed_at TEXT NOT NULL,
+      is_returning INTEGER NOT NULL DEFAULT 0,
+      device_type TEXT NOT NULL DEFAULT 'desktop',
+      referrer_host TEXT NOT NULL DEFAULT ''
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_analytics_sessions_started_at
+      ON analytics_sessions (started_at DESC);
+    CREATE INDEX IF NOT EXISTS idx_analytics_page_views_viewed_at
+      ON analytics_page_views (viewed_at DESC);
+    CREATE INDEX IF NOT EXISTS idx_analytics_page_views_session_page
+      ON analytics_page_views (session_id, page_path, viewed_at DESC);
   `);
 
   // Safe migration for existing databases created prior to the role column
@@ -136,7 +174,7 @@ function getTursoHttpUrl(): string {
   return raw.replace(/^libsql:\/\//i, "https://").replace(/\/+$/, "");
 }
 
-async function tursoExecute(
+export async function tursoExecute(
   sql: string,
   args: Array<string | number | null> = []
 ) {
@@ -203,7 +241,7 @@ async function tursoExecute(
   });
 }
 
-async function ensureTursoTables(): Promise<void> {
+export async function ensureTursoTables(): Promise<void> {
   if (tursoTableReady) return;
   await tursoExecute(`
     CREATE TABLE IF NOT EXISTS visitors (
@@ -223,13 +261,47 @@ async function ensureTursoTables(): Promise<void> {
       updated_at TEXT NOT NULL
     )
   `);
+  await tursoExecute(`
+    CREATE TABLE IF NOT EXISTS analytics_visitors (
+      visitor_id TEXT PRIMARY KEY,
+      first_seen_at TEXT NOT NULL,
+      last_seen_at TEXT NOT NULL,
+      visit_count INTEGER NOT NULL DEFAULT 1,
+      last_page TEXT NOT NULL DEFAULT '/'
+    )
+  `);
+  await tursoExecute(`
+    CREATE TABLE IF NOT EXISTS analytics_sessions (
+      session_id TEXT PRIMARY KEY,
+      visitor_id TEXT NOT NULL,
+      started_at TEXT NOT NULL,
+      last_activity_at TEXT NOT NULL,
+      landing_page TEXT NOT NULL DEFAULT '/',
+      page_views INTEGER NOT NULL DEFAULT 1,
+      is_returning INTEGER NOT NULL DEFAULT 0,
+      referrer_host TEXT NOT NULL DEFAULT '',
+      device_type TEXT NOT NULL DEFAULT 'desktop'
+    )
+  `);
+  await tursoExecute(`
+    CREATE TABLE IF NOT EXISTS analytics_page_views (
+      id TEXT PRIMARY KEY,
+      session_id TEXT NOT NULL,
+      visitor_id TEXT NOT NULL,
+      page_path TEXT NOT NULL DEFAULT '/',
+      viewed_at TEXT NOT NULL,
+      is_returning INTEGER NOT NULL DEFAULT 0,
+      device_type TEXT NOT NULL DEFAULT 'desktop',
+      referrer_host TEXT NOT NULL DEFAULT ''
+    )
+  `);
   tursoTableReady = true;
 }
 
 // ============================================================================
 // SUPABASE REST DRIVER
 // ============================================================================
-function getSupabaseConfig() {
+export function getSupabaseConfig() {
   return {
     url: process.env.SUPABASE_URL!.trim().replace(/\/+$/, ""),
     key: process.env.SUPABASE_SERVICE_ROLE_KEY!.trim(),

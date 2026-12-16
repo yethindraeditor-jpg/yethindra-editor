@@ -1,16 +1,16 @@
 import { NextResponse } from "next/server";
-import { getCurrentVisitor } from "@/lib/auth";
+import { getCurrentVisitor, isAdminSession } from "@/lib/auth";
 
 export async function GET() {
-  const visitor = await getCurrentVisitor();
-  if (!visitor) {
+  const user = await getCurrentVisitor();
+  if (!isAdminSession(user)) {
     return NextResponse.json(
       { authenticated: false, user: null },
       { status: 401 }
     );
   }
   return NextResponse.json(
-    { authenticated: true, user: visitor },
+    { authenticated: true, user },
     { status: 200 }
   );
 }

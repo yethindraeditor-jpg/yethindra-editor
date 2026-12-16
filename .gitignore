@@ -8,3 +8,5 @@ build/
 coverage/
 data/
 *.log
+.vercel
+.env*
