@@ -1,7 +1,16 @@
-import { processData } from "@/data/portfolio";
+import {
+  processData as defaultProcessData,
+  type ProcessStep,
+} from "@/data/portfolio";
 import { RevealOnScroll } from "./RevealOnScroll";
 
-export function ProcessSection() {
+interface ProcessSectionProps {
+  steps?: ProcessStep[];
+}
+
+export function ProcessSection({ steps }: ProcessSectionProps) {
+  const processData = steps ?? defaultProcessData;
+
   return (
     <section
       id="process"

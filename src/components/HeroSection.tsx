@@ -2,15 +2,20 @@
 
 import Image from "next/image";
 import { ArrowDownRight, Film, Play } from "lucide-react";
-import { siteConfig } from "@/data/portfolio";
+import { siteConfig as defaultSiteConfig, type SiteConfig } from "@/data/portfolio";
 import { hasPlayableVideoSource } from "@/lib/video";
 import { ParallaxLayer } from "./ParallaxLayer";
 
 interface HeroSectionProps {
+  config?: SiteConfig;
   onOpenShowreelPreview?: () => void;
 }
 
-export function HeroSection({ onOpenShowreelPreview }: HeroSectionProps) {
+export function HeroSection({
+  config,
+  onOpenShowreelPreview,
+}: HeroSectionProps) {
+  const siteConfig = config ?? defaultSiteConfig;
   const { hero, showreel, location, workPreference } = siteConfig;
   const hasShowreelVideo = hasPlayableVideoSource(
     showreel.googleDriveUrl,
@@ -117,7 +122,7 @@ export function HeroSection({ onOpenShowreelPreview }: HeroSectionProps) {
                 {/* 1:1 Portrait matching natural 1024x1024 aspect ratio */}
                 <div className="relative aspect-square w-full overflow-hidden bg-[#080808]">
                   <Image
-                    src="/images/profile.webp"
+                    src={hero.profileImage || "/images/profile.webp"}
                     alt={`${siteConfig.ownerName} — ${siteConfig.brandName}`}
                     fill
                     priority

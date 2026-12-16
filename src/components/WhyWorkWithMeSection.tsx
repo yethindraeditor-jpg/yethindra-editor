@@ -1,7 +1,23 @@
-import { siteConfig, whyWorkWithMeData } from "@/data/portfolio";
+import {
+  siteConfig as defaultSiteConfig,
+  whyWorkWithMeData as defaultWhyWorkWithMeData,
+  type QualityItem,
+  type SiteConfig,
+} from "@/data/portfolio";
 import { RevealOnScroll } from "./RevealOnScroll";
 
-export function WhyWorkWithMeSection() {
+interface WhyWorkWithMeSectionProps {
+  config?: SiteConfig;
+  qualities?: QualityItem[];
+}
+
+export function WhyWorkWithMeSection({
+  config,
+  qualities,
+}: WhyWorkWithMeSectionProps) {
+  const siteConfig = config ?? defaultSiteConfig;
+  const whyWorkWithMeData = qualities ?? defaultWhyWorkWithMeData;
+
   return (
     <section
       id="why-me"

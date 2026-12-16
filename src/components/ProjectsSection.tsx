@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowUpRight, Film, Play, VideoOff } from "lucide-react";
 import {
   projectCategories,
-  projectsData,
+  projectsData as defaultProjectsData,
   type ProjectCategory,
   type ProjectItem,
 } from "@/data/portfolio";
@@ -15,14 +15,17 @@ import { RevealOnScroll } from "./RevealOnScroll";
 import { VideoModal } from "./VideoModal";
 
 interface ProjectsSectionProps {
+  projects?: ProjectItem[];
   onSelectCategoryForInquiry?: (category: string) => void;
 }
 
 type GalleryFilter = "ALL" | "FEATURED" | ProjectCategory;
 
 export function ProjectsSection({
+  projects,
   onSelectCategoryForInquiry,
 }: ProjectsSectionProps) {
+  const projectsData = projects ?? defaultProjectsData;
   const [activeCategory, setActiveCategory] = useState<GalleryFilter>("ALL");
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(
     null
@@ -33,12 +36,12 @@ export function ProjectsSection({
       projectsData.filter((p) =>
         hasPlayableVideoSource(p.googleDriveUrl, p.videoUrl)
       ).length,
-    []
+    [projectsData]
   );
 
   const featuredCount = useMemo(
     () => projectsData.filter((p) => p.featured).length,
-    []
+    [projectsData]
   );
 
   const categoryCounts = useMemo(() => {
@@ -49,7 +52,7 @@ export function ProjectsSection({
       ).length;
     }
     return counts;
-  }, []);
+  }, [projectsData]);
 
   const filteredProjects = useMemo(() => {
     if (activeCategory === "ALL") {
@@ -59,7 +62,7 @@ export function ProjectsSection({
       return projectsData.filter((p) => p.featured);
     }
     return projectsData.filter((p) => p.category === activeCategory);
-  }, [activeCategory]);
+  }, [activeCategory, projectsData]);
 
   const activeModalIndex = useMemo(
     () => filteredProjects.findIndex((p) => p.id === selectedProjectId),

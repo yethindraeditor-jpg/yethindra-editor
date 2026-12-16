@@ -1,27 +1,27 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, Film, Mail } from "lucide-react";
-import { projectsData, siteConfig } from "@/data/portfolio";
+import { getCurrentVisitor } from "@/lib/auth";
+import { getPortfolioContent } from "@/lib/content-store";
 import { VideoPlayerStage } from "@/components/VideoPlayerStage";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+
+export const dynamic = "force-dynamic";
 
 interface ProjectDetailPageProps {
   params: Promise<{ id: string }>;
 }
 
-export function generateStaticParams() {
-  return projectsData.map((project) => ({ id: project.id }));
-}
-
 export async function generateMetadata({ params }: ProjectDetailPageProps) {
   const { id } = await params;
-  const project = projectsData.find((p) => p.id === id);
+  const content = await getPortfolioContent();
+  const project = content.projects.find((p) => p.id === id);
   if (!project) {
-    return { title: `Project Not Found — ${siteConfig.brandName}` };
+    return { title: `Project Not Found — ${content.siteConfig.brandName}` };
   }
   return {
-    title: `${project.title} — ${siteConfig.brandName}`,
+    title: `${project.title} — ${content.siteConfig.brandName}`,
     description: project.description,
   };
 }
@@ -29,8 +29,14 @@ export async function generateMetadata({ params }: ProjectDetailPageProps) {
 export default async function ProjectDetailPage({
   params,
 }: ProjectDetailPageProps) {
+  const visitor = await getCurrentVisitor();
+  if (!visitor) {
+    redirect("/");
+  }
+
   const { id } = await params;
-  const project = projectsData.find((p) => p.id === id);
+  const content = await getPortfolioContent();
+  const project = content.projects.find((p) => p.id === id);
 
   if (!project) {
     notFound();
@@ -38,7 +44,7 @@ export default async function ProjectDetailPage({
 
   return (
     <div className="min-h-screen bg-[#080808] text-white">
-      <Navbar />
+      <Navbar visitor={visitor} config={content.siteConfig} />
 
       <main className="mx-auto max-w-6xl px-5 pt-28 pb-24 sm:px-8">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
@@ -112,7 +118,7 @@ export default async function ProjectDetailPage({
         </div>
       </main>
 
-      <Footer />
+      <Footer config={content.siteConfig} />
     </div>
   );
 }

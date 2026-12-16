@@ -106,6 +106,7 @@ export const siteConfig = {
     primaryCta: { label: "VIEW MY WORK", href: "#projects" },
     secondaryCta: { label: "LET'S WORK TOGETHER", href: "#contact" },
     backgroundImage: "/images/thumb-brand.jpg",
+    profileImage: "/images/profile.webp",
   },
 
   about: {
@@ -195,6 +196,16 @@ export const siteConfig = {
     copyright: "© 2026 YETHINDRA.EDITOR. All Rights Reserved.",
   },
 };
+
+export type SiteConfig = typeof siteConfig;
+
+export interface PortfolioContentBundle {
+  siteConfig: SiteConfig;
+  projects: ProjectItem[];
+  services: ServiceItem[];
+  process: ProcessStep[];
+  whyWorkWithMe: QualityItem[];
+}
 
 export const projectCategories: ProjectCategory[] = [
   "SHOWREEL",

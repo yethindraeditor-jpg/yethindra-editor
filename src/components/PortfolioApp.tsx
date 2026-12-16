@@ -2,10 +2,15 @@
 
 import { useState } from "react";
 import {
-  servicesData,
-  siteConfig,
+  processData as defaultProcessData,
+  projectsData as defaultProjectsData,
+  servicesData as defaultServicesData,
+  siteConfig as defaultSiteConfig,
+  whyWorkWithMeData as defaultWhyWorkWithMeData,
+  type PortfolioContentBundle,
   type ProjectItem,
 } from "@/data/portfolio";
+import type { AuthSessionUser } from "@/lib/auth";
 import { Navbar } from "./Navbar";
 import { ScrollProgress } from "./ScrollProgress";
 import { HeroSection } from "./HeroSection";
@@ -19,9 +24,20 @@ import { ContactSection } from "./ContactSection";
 import { Footer } from "./Footer";
 import { VideoModal } from "./VideoModal";
 
-export function PortfolioApp() {
+interface PortfolioAppProps {
+  visitor?: AuthSessionUser | null;
+  content?: PortfolioContentBundle;
+}
+
+export function PortfolioApp({ visitor, content }: PortfolioAppProps) {
+  const siteConfig = content?.siteConfig ?? defaultSiteConfig;
+  const projectsData = content?.projects ?? defaultProjectsData;
+  const servicesData = content?.services ?? defaultServicesData;
+  const processData = content?.process ?? defaultProcessData;
+  const whyWorkWithMeData = content?.whyWorkWithMe ?? defaultWhyWorkWithMeData;
+
   const [inquirySubject, setInquirySubject] = useState(
-    servicesData[0].title
+    servicesData[0]?.title ?? "Video Editing"
   );
   const [showreelModalOpen, setShowreelModalOpen] = useState(false);
 
@@ -43,21 +59,32 @@ export function PortfolioApp() {
   return (
     <div className="animate-page-enter min-h-screen bg-[#080808] text-white">
       <ScrollProgress />
-      <Navbar />
+      <Navbar visitor={visitor} config={siteConfig} />
       <main>
-        <HeroSection onOpenShowreelPreview={() => setShowreelModalOpen(true)} />
-        <AboutSection />
-        <ShowreelSection />
-        <ProjectsSection onSelectCategoryForInquiry={setInquirySubject} />
-        <ServicesSection />
-        <ProcessSection />
-        <WhyWorkWithMeSection />
+        <HeroSection
+          config={siteConfig}
+          onOpenShowreelPreview={() => setShowreelModalOpen(true)}
+        />
+        <AboutSection config={siteConfig} />
+        <ShowreelSection config={siteConfig} />
+        <ProjectsSection
+          projects={projectsData}
+          onSelectCategoryForInquiry={setInquirySubject}
+        />
+        <ServicesSection services={servicesData} />
+        <ProcessSection steps={processData} />
+        <WhyWorkWithMeSection
+          config={siteConfig}
+          qualities={whyWorkWithMeData}
+        />
         <ContactSection
+          config={siteConfig}
+          services={servicesData}
           selectedService={inquirySubject}
           onSelectService={setInquirySubject}
         />
       </main>
-      <Footer />
+      <Footer config={siteConfig} />
 
       <VideoModal
         project={showreelModalOpen ? showreelModalItem : null}

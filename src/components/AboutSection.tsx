@@ -1,10 +1,15 @@
 import Image from "next/image";
 import { Globe2, MapPin } from "lucide-react";
-import { siteConfig } from "@/data/portfolio";
+import { siteConfig as defaultSiteConfig, type SiteConfig } from "@/data/portfolio";
 import { RevealOnScroll } from "./RevealOnScroll";
 
-export function AboutSection() {
-  const { about, ownerName, profession, location, brandName, workPreference } =
+interface AboutSectionProps {
+  config?: SiteConfig;
+}
+
+export function AboutSection({ config }: AboutSectionProps) {
+  const siteConfig = config ?? defaultSiteConfig;
+  const { about, hero, ownerName, profession, location, brandName, workPreference } =
     siteConfig;
 
   return (
@@ -30,7 +35,7 @@ export function AboutSection() {
               <div className="mt-7 flex items-center gap-5">
                 <div className="group relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-[#121216] sm:h-24 sm:w-24">
                   <Image
-                    src="/images/profile.webp"
+                    src={hero.profileImage || "/images/profile.webp"}
                     alt={`${ownerName} — ${brandName}`}
                     fill
                     sizes="96px"

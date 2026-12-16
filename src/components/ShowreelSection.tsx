@@ -1,13 +1,17 @@
 "use client";
 
 import { Film } from "lucide-react";
-import { siteConfig } from "@/data/portfolio";
+import { siteConfig as defaultSiteConfig, type SiteConfig } from "@/data/portfolio";
 import { hasPlayableVideoSource } from "@/lib/video";
 import { RevealOnScroll } from "./RevealOnScroll";
 import { VideoPlayerStage } from "./VideoPlayerStage";
 
-export function ShowreelSection() {
-  const { showreel } = siteConfig;
+interface ShowreelSectionProps {
+  config?: SiteConfig;
+}
+
+export function ShowreelSection({ config }: ShowreelSectionProps) {
+  const { showreel } = config ?? defaultSiteConfig;
   const hasShowreel = hasPlayableVideoSource(
     showreel.googleDriveUrl,
     showreel.videoUrl

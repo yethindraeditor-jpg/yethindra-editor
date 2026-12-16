@@ -12,12 +12,16 @@ import {
 import { InstagramIcon } from "./BrandIcons";
 import {
   projectCategories,
-  servicesData,
-  siteConfig,
+  servicesData as defaultServicesData,
+  siteConfig as defaultSiteConfig,
+  type ServiceItem,
+  type SiteConfig,
 } from "@/data/portfolio";
 import { RevealOnScroll } from "./RevealOnScroll";
 
 interface ContactSectionProps {
+  config?: SiteConfig;
+  services?: ServiceItem[];
   selectedService: string;
   onSelectService: (service: string) => void;
 }
@@ -31,9 +35,13 @@ interface FieldErrors {
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function ContactSection({
+  config,
+  services,
   selectedService,
   onSelectService,
 }: ContactSectionProps) {
+  const siteConfig = config ?? defaultSiteConfig;
+  const servicesData = services ?? defaultServicesData;
   const { contact, brandName, ownerName } = siteConfig;
 
   const nameInputRef = useRef<HTMLInputElement>(null);
@@ -62,9 +70,9 @@ export function ContactSection({
     return [
       `New Project Inquiry`,
       ``,
-      `Client Name: ${clientName.trim() || "Not provided"}`,
-      `Email: ${clientEmail.trim() || "Not provided"}`,
-      `Project Details: ${projectDescription.trim() || "Not provided"}`,
+      `Client Name: ${clientName.trim()}`,
+      `Email: ${clientEmail.trim()}`,
+      `Project Details: ${projectDescription.trim()}`,
     ].join("\n");
   };
 
@@ -140,7 +148,7 @@ export function ContactSection({
     if (errors.name || errors.email || errors.message) {
       setSubmitState("error");
       setSubmitMessage(
-        "Please complete all required fields with a valid email address before submitting."
+        "Please fill in all required fields with a valid email address before submitting."
       );
       if (errors.name) {
         nameInputRef.current?.focus();

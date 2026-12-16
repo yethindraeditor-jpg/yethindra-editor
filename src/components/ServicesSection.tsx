@@ -11,7 +11,10 @@ import {
   Sparkles,
 } from "lucide-react";
 import { YoutubeIcon } from "./BrandIcons";
-import { servicesData, type ServiceItem } from "@/data/portfolio";
+import {
+  servicesData as defaultServicesData,
+  type ServiceItem,
+} from "@/data/portfolio";
 import { RevealOnScroll } from "./RevealOnScroll";
 
 const iconMap: Record<
@@ -31,7 +34,13 @@ const iconMap: Record<
   Image: ImageIcon,
 };
 
-export function ServicesSection() {
+interface ServicesSectionProps {
+  services?: ServiceItem[];
+}
+
+export function ServicesSection({ services }: ServicesSectionProps) {
+  const servicesData = services ?? defaultServicesData;
+
   return (
     <section
       id="services"

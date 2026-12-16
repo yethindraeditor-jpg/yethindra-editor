@@ -1,10 +1,15 @@
 import Link from "next/link";
 import { ArrowUp, Film, Mail, MessageCircle } from "lucide-react";
 import { InstagramIcon } from "./BrandIcons";
-import { siteConfig } from "@/data/portfolio";
+import { siteConfig as defaultSiteConfig, type SiteConfig } from "@/data/portfolio";
 import { RevealOnScroll } from "./RevealOnScroll";
 
-export function Footer() {
+interface FooterProps {
+  config?: SiteConfig;
+}
+
+export function Footer({ config }: FooterProps) {
+  const siteConfig = config ?? defaultSiteConfig;
   const { brandName, contact, footer, navLinks } = siteConfig;
 
   return (
