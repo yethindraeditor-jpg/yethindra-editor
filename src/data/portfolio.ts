@@ -182,8 +182,8 @@ export const siteConfig = {
     formEndpoint: "",
     primaryInstagram: {
       role: "Primary Instagram",
-      handle: "@yethindra.editor",
-      url: "https://www.instagram.com/yethindra.editor/",
+      handle: "@yethindraeditor",
+      url: "https://www.instagram.com/yethindraeditor/",
     },
     secondaryInstagram: {
       role: "Secondary Portfolio Instagram",
@@ -355,6 +355,22 @@ export const projectsData: ProjectItem[] = [
     aspectRatio: "16:9",
     duration: "Google Drive",
     deliverables: ["AI Generation", "Colour Grade", "Audio Sync"],
+    isPlaceholder: false,
+  },
+  {
+    id: "ai-ad-04",
+    title: "AI Video",
+    category: "AI VIDEO ADS",
+    description:
+      "AI-generated visual showcase crafted with atmospheric pacing, sound design, and crisp vertical framing.",
+    googleDriveUrl:
+      "https://drive.google.com/file/d/1zwOZUwCQ0R6uIDOidNUwIgSKWTMZsxKH/preview",
+    videoUrl: "",
+    thumbnailUrl: "/images/thumb-ai.jpg",
+    featured: false,
+    aspectRatio: "9:16",
+    duration: "Google Drive",
+    deliverables: ["AI Video", "Sound Design", "9:16 Vertical"],
     isPlaceholder: false,
   },
   {
