@@ -1,58 +1,69 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-obsidian: #060608;
-  --color-cinema: #0b0b0f;
-  --color-surface: #111116;
-  --color-surface-elevated: #181820;
-  --color-amber-gold: #d4a853;
-  --color-amber-bright: #f2cf84;
-  --font-display: var(--font-syne), sans-serif;
-  --font-sans: var(--font-jakarta), sans-serif;
-  --font-mono: var(--font-jetbrains-mono), monospace;
+  --color-obsidian: #080808;
+  --color-cinema: #121216;
+  --color-surface: #121216;
+  --color-surface-elevated: #1A1A20;
+  --color-electric-blue: #477BFF;
+  --color-soft-silver: #C5C7CE;
+  --color-muted-grey: #A1A1AA;
+  --font-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #060608;
-    color: #f5f5f3;
+    background-color: #080808;
+    color: #FFFFFF;
   }
 
   body {
-    background-color: #060608;
-    color: #f5f5f3;
-    font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+    background-color: #080808;
+    color: #FFFFFF;
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
   }
 
+  section[id] {
+    scroll-margin-top: 72px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-space-grotesk), var(--font-inter), sans-serif;
+  }
+
   ::selection {
-    background-color: rgba(212, 168, 83, 0.3);
-    color: #ffffff;
+    background-color: rgba(71, 123, 255, 0.3);
+    color: #FFFFFF;
   }
 }
 
-/* Custom sleek obsidian scrollbar */
+/* Custom sleek dark scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #060608;
+  background: #080808;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #22222c;
+  background: #24242C;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #d4a853;
+  background: #477BFF;
 }
 
 /* Subtle 35mm film grain overlay */
 .film-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
 }
 
 /* Page entrance transition (opacity-only so position:fixed descendants stay viewport-bound) */
@@ -76,45 +87,31 @@
   }
 }
 
+@keyframes imageZoomFade {
+  from {
+    opacity: 0;
+    transform: scale(1.045);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 .animate-page-enter {
-  animation: pageFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pageFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-card-enter {
   animation: cinemaFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Anamorphic light sweep animation */
-@keyframes anamorphicDrift {
-  0%,
-  100% {
-    transform: translate3d(-4%, 0, 0) scale(1);
-    opacity: 0.4;
-  }
-  50% {
-    transform: translate3d(4%, -2%, 0) scale(1.06);
-    opacity: 0.68;
-  }
+.animate-hero-enter {
+  animation: cinemaFadeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.animate-anamorphic {
-  animation: anamorphicDrift 14s ease-in-out infinite;
-}
-
-@keyframes slowKenBurns {
-  0% {
-    transform: scale(1.02) translate3d(0, 0, 0);
-  }
-  50% {
-    transform: scale(1.08) translate3d(-1%, -1%, 0);
-  }
-  100% {
-    transform: scale(1.02) translate3d(0, 0, 0);
-  }
-}
-
-.animate-ken-burns {
-  animation: slowKenBurns 22s ease-in-out infinite;
+.animate-image-reveal {
+  animation: imageZoomFade 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -122,8 +119,9 @@
     scroll-behavior: auto;
   }
   .animate-page-enter,
-  .animate-anamorphic,
-  .animate-ken-burns {
+  .animate-card-enter,
+  .animate-hero-enter,
+  .animate-image-reveal {
     animation: none !important;
   }
 }

@@ -49,20 +49,11 @@ export interface ServiceItem {
     | "Heart"
     | "Briefcase"
     | "Sparkles"
-    | "Clapperboard"
     | "Palette"
     | "Layers"
     | "Hexagon"
+    | "Frame"
     | "Image";
-}
-
-export interface PricingItem {
-  id: string;
-  title: string;
-  price: string;
-  group: "Short-Form & Social" | "Long-Form & Weddings" | "Ads, AI & Post-Production";
-  note: string;
-  featured?: boolean;
 }
 
 export interface ProcessStep {
@@ -103,7 +94,6 @@ export const siteConfig = {
     { label: "Portfolio", href: "#projects" },
     { label: "Services", href: "#services" },
     { label: "Process", href: "#process" },
-    { label: "Pricing", href: "#pricing" },
     { label: "Contact", href: "#contact" },
   ],
 
@@ -601,9 +591,9 @@ export const servicesData: ServiceItem[] = [
   {
     id: "srv-reels",
     number: "01",
-    title: "Instagram Reels Editing",
+    title: "Reel & Short Video Editing",
     description:
-      "Scroll-stopping vertical edits with strong opening hooks, dynamic captions, beat-synced pacing, and crisp transitions.",
+      "High-retention vertical storytelling crafted with sharp opening hooks, beat-accurate pacing, and bespoke sound design.",
     iconName: "Smartphone",
   },
   {
@@ -611,7 +601,7 @@ export const servicesData: ServiceItem[] = [
     number: "02",
     title: "YouTube Video Editing",
     description:
-      "Engaging long-form storytelling for creators and YouTubers with clean narrative flow, B-roll layering, and balanced audio.",
+      "Long-form creator and brand episodes shaped with clean narrative flow, intentional B-roll layering, and broadcast-ready audio.",
     iconName: "Youtube",
   },
   {
@@ -619,23 +609,23 @@ export const servicesData: ServiceItem[] = [
     number: "03",
     title: "Wedding Video Editing",
     description:
-      "Emotion-driven wedding films structured around meaningful moments, clean multi-cam continuity, and timeless pacing.",
+      "Emotion-led wedding films woven from candid vows, multi-cam continuity, and timeless editorial rhythm.",
     iconName: "Film",
   },
   {
     id: "srv-wedding-teaser",
     number: "04",
-    title: "Wedding Teasers",
+    title: "Wedding Teaser Editing",
     description:
-      "Cinematic short-form wedding teasers blending vows, atmospheric sound design, and warm filmic colour tones.",
+      "Atmospheric short-form wedding trailers pairing cinematic soundscapes, warm colour tones, and unforgettable emotional peaks.",
     iconName: "Heart",
   },
   {
     id: "srv-ads",
     number: "05",
-    title: "Business & Corporate Advertisements",
+    title: "Business & Social Media Ads",
     description:
-      "Focused commercial and corporate promos built to communicate brand value clearly across social feeds and websites.",
+      "Conversion-focused commercial edits engineered to communicate brand authority clearly across campaigns and feeds.",
     iconName: "Briefcase",
   },
   {
@@ -643,145 +633,48 @@ export const servicesData: ServiceItem[] = [
     number: "06",
     title: "AI Video Creation",
     description:
-      "Creative AI-generated video concepts refined through professional editing, sound design, and visual pacing.",
+      "Next-generation AI visual sequences elevated with human editorial direction, pacing, and cinematic sound integration.",
     iconName: "Sparkles",
   },
   {
-    id: "srv-cinematic",
-    number: "07",
-    title: "Cinematic Video Editing",
-    description:
-      "Trailers, short films, and visual stories edited with intentional rhythm, J/L cuts, and dramatic atmosphere.",
-    iconName: "Clapperboard",
-  },
-  {
     id: "srv-colour",
-    number: "08",
-    title: "Colour Grading",
+    number: "07",
+    title: "Cinematic Colour Grading",
     description:
-      "Balanced exposure, natural skin tones, shot matching, and bespoke cinema looks tailored to the mood of your footage.",
+      "Shot-matched exposure, natural skin tones, and tailored filmic colour palettes calibrated to the mood of your story.",
     iconName: "Palette",
   },
   {
     id: "srv-motion",
-    number: "09",
+    number: "08",
     title: "Motion Graphics",
     description:
-      "Clean lower-thirds, kinetic typography, callouts, and smooth animated elements that elevate visual clarity.",
+      "Refined kinetic typography, clean lower-thirds, and subtle visual callouts designed for effortless screen clarity.",
     iconName: "Layers",
   },
   {
     id: "srv-logo",
-    number: "10",
+    number: "09",
     title: "Logo Animation",
     description:
-      "Minimal, memorable animated brand intros and outros crafted to give every video a polished finish.",
+      "Minimal, memorable animated brand signatures built to open and close every production with studio polish.",
     iconName: "Hexagon",
   },
   {
     id: "srv-poster",
-    number: "11",
+    number: "10",
     title: "Poster Design",
     description:
-      "High-contrast posters and promotional creatives designed to capture attention across launches, events, and campaigns.",
-    iconName: "Image",
+      "Editorial key art and promotional posters composed with stark contrast, typography balance, and visual impact.",
+    iconName: "Frame",
   },
   {
     id: "srv-youtube-thumbnail",
-    number: "12",
+    number: "11",
     title: "YouTube Thumbnail Design",
     description:
-      "Scroll-stopping, high-CTR YouTube thumbnails crafted with bold composition and visual clarity before play is pressed.",
+      "Scroll-stopping, high-CTR thumbnails designed around crisp framing and instant visual storytelling before play is pressed.",
     iconName: "Image",
-  },
-];
-
-export const pricingData: PricingItem[] = [
-  {
-    id: "price-reel",
-    title: "Reel / Short",
-    price: "₹1,500",
-    group: "Short-Form & Social",
-    note: "Clean vertical cut, rhythmic pacing, music sync & colour polish.",
-  },
-  {
-    id: "price-reel-mg",
-    title: "Reel + Motion Graphics",
-    price: "₹3,000",
-    group: "Short-Form & Social",
-    note: "Dynamic transitions, kinetic typography, motion graphics & SFX.",
-    featured: true,
-  },
-  {
-    id: "price-youtube",
-    title: "YouTube Video",
-    price: "₹2,500",
-    group: "Long-Form & Weddings",
-    note: "Structured narrative cut, B-roll integration, audio cleanup & graphics.",
-  },
-  {
-    id: "price-wedding-video",
-    title: "Wedding Video",
-    price: "₹3,000",
-    group: "Long-Form & Weddings",
-    note: "Full wedding edit with cohesive storytelling, music flow & colour balance.",
-  },
-  {
-    id: "price-wedding-teaser",
-    title: "Wedding Teaser",
-    price: "₹5,000",
-    group: "Long-Form & Weddings",
-    note: "Signature cinematic teaser with emotional pacing & film colour grade.",
-    featured: true,
-  },
-  {
-    id: "price-promo",
-    title: "Promo Video",
-    price: "₹1,000",
-    group: "Ads, AI & Post-Production",
-    note: "Focused promotional edit for launches, events, or announcements.",
-  },
-  {
-    id: "price-business-ad",
-    title: "Business / Social Ad",
-    price: "₹1,500–₹2,000",
-    group: "Ads, AI & Post-Production",
-    note: "Conversion-oriented ad edit tailored for brands, social feeds & websites.",
-  },
-  {
-    id: "price-ai",
-    title: "AI Video",
-    price: "₹1,500",
-    group: "Ads, AI & Post-Production",
-    note: "AI-generated visual sequence refined with sound design and pacing.",
-  },
-  {
-    id: "price-colour",
-    title: "Colour Grading",
-    price: "₹500",
-    group: "Ads, AI & Post-Production",
-    note: "Tone balancing, skin correction & cinematic contrast.",
-  },
-  {
-    id: "price-logo",
-    title: "Logo Animation",
-    price: "₹1,000",
-    group: "Ads, AI & Post-Production",
-    note: "Clean animated logo reveal ready for intros and outros.",
-  },
-  {
-    id: "price-poster",
-    title: "Poster Design",
-    price: "₹500",
-    group: "Ads, AI & Post-Production",
-    note: "Cinematic poster or key art aligned with your project identity.",
-  },
-  {
-    id: "price-youtube-thumbnail",
-    title: "YouTube Thumbnail",
-    price: "₹300",
-    group: "Ads, AI & Post-Production",
-    note: "High-CTR custom YouTube thumbnail designed to boost video clicks.",
   },
 ];
 

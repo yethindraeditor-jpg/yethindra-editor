@@ -37,33 +37,33 @@ export default async function ProjectDetailPage({
   }
 
   return (
-    <div className="min-h-screen bg-[#060608] text-[#f5f5f3]">
+    <div className="min-h-screen bg-[#080808] text-white">
       <Navbar />
 
       <main className="mx-auto max-w-6xl px-5 pt-28 pb-24 sm:px-8">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/#projects"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 font-[family-name:var(--font-jetbrains-mono)] text-xs uppercase tracking-[0.14em] text-zinc-300 transition hover:border-[#d4a853] hover:text-white"
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#121216] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#C5C7CE] transition hover:border-[#477BFF] hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Portfolio
           </Link>
 
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#d4a853]/35 bg-[#d4a853]/10 px-4 py-1.5 font-[family-name:var(--font-jetbrains-mono)] text-[11px] uppercase tracking-[0.16em] text-[#f2cf84]">
-            <Film className="h-3.5 w-3.5" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#477BFF]/40 bg-[#477BFF]/12 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C5C7CE]">
+            <Film className="h-3.5 w-3.5 text-[#477BFF]" />
             {project.category}
           </span>
         </div>
 
-        <h1 className="font-[family-name:var(--font-syne)] text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+        <h1 className="font-[family-name:var(--font-space-grotesk)] text-3xl font-bold tracking-tight text-white sm:text-5xl">
           {project.title}
         </h1>
-        <p className="mt-4 max-w-3xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
           {project.description}
         </p>
 
-        <div className="mt-8 overflow-hidden rounded-2xl border border-white/15 bg-[#0c0c12] shadow-2xl">
+        <div className="mt-8 overflow-hidden rounded-2xl border border-white/15 bg-[#121216] shadow-2xl">
           <VideoPlayerStage
             title={project.title}
             thumbnailUrl={project.thumbnailUrl}
@@ -85,16 +85,16 @@ export default async function ProjectDetailPage({
           />
         </div>
 
-        <div className="mt-8 flex flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-[#111116] p-6 sm:flex-row sm:items-center sm:p-8">
+        <div className="mt-8 flex flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-[#121216] p-6 sm:flex-row sm:items-center sm:p-8">
           <div>
-            <p className="font-[family-name:var(--font-jetbrains-mono)] text-xs uppercase tracking-[0.16em] text-[#f2cf84]">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#477BFF]">
               Project Focus &amp; Deliverables
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               {project.deliverables.map((item) => (
                 <span
                   key={item}
-                  className="rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 font-[family-name:var(--font-jetbrains-mono)] text-xs text-zinc-200"
+                  className="rounded-full border border-white/12 bg-[#080808] px-3.5 py-1.5 text-xs font-medium text-[#C5C7CE]"
                 >
                   {item}
                 </span>
@@ -104,7 +104,7 @@ export default async function ProjectDetailPage({
 
           <Link
             href="/#contact"
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#d4a853] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-[#060608] transition hover:bg-[#f2cf84]"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#477BFF] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#5B89FF]"
           >
             <Mail className="h-4 w-4" />
             Start a Similar Project

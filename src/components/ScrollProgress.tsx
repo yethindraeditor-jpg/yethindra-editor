@@ -28,7 +28,7 @@ export function ScrollProgress() {
       className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] bg-transparent"
     >
       <div
-        className="h-full bg-gradient-to-r from-[#d4a853] via-[#f2cf84] to-[#d4a853] transition-[width] duration-150 ease-out"
+        className="h-full bg-[#477BFF] transition-[width] duration-150 ease-out"
         style={{ width: `${progress}%` }}
       />
     </div>

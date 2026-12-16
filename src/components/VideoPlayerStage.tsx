@@ -111,7 +111,7 @@ function VideoPlayerStageInner({
   return (
     <div
       ref={containerRef}
-      className={`flex flex-col bg-[#08080c] ${
+      className={`flex flex-col bg-[#080808] ${
         isFullscreen ? "h-screen w-screen justify-between" : ""
       }`}
     >
@@ -126,7 +126,7 @@ function VideoPlayerStageInner({
       >
         {parsed.kind === "empty" ? (
           /* Clear message when video source is unavailable or private — NO fake play button */
-          <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[#08080c] p-6 text-center">
+          <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[#080808] p-6 text-center">
             <Image
               src={thumbnailUrl}
               alt={title}
@@ -134,17 +134,17 @@ function VideoPlayerStageInner({
               className="object-cover opacity-20"
             />
             <div className="film-grain absolute inset-0" />
-            <div className="relative z-10 max-w-md rounded-2xl border border-white/15 bg-[#0c0c12]/92 p-6 backdrop-blur-xl">
-              <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-zinc-300">
+            <div className="relative z-10 max-w-md rounded-2xl border border-white/12 bg-[#121216]/95 p-6 backdrop-blur-xl">
+              <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#080808] text-[#C5C7CE]">
                 <VideoOff className="h-5 w-5" />
               </div>
-              <p className="font-[family-name:var(--font-jetbrains-mono)] text-[11px] uppercase tracking-[0.18em] text-[#f2cf84]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#477BFF]">
                 {missingTitle}
               </p>
-              <h4 className="mt-2 font-[family-name:var(--font-syne)] text-base font-bold text-white sm:text-lg">
+              <h4 className="mt-2 font-[family-name:var(--font-space-grotesk)] text-base font-bold text-white sm:text-lg">
                 {title}
               </h4>
-              <p className="mt-2 text-xs leading-relaxed text-zinc-300 sm:text-sm">
+              <p className="mt-2 text-xs leading-relaxed text-[#A1A1AA] sm:text-sm">
                 {missingMessage}
               </p>
             </div>
@@ -157,12 +157,12 @@ function VideoPlayerStageInner({
               fill
               className="object-cover opacity-20"
             />
-            <div className="relative z-10 max-w-md rounded-2xl border border-amber-500/40 bg-[#0c0c12]/95 p-6 backdrop-blur-xl">
-              <AlertTriangle className="mx-auto mb-3 h-7 w-7 text-amber-400" />
-              <p className="font-[family-name:var(--font-jetbrains-mono)] text-xs uppercase tracking-[0.18em] text-amber-300">
+            <div className="relative z-10 max-w-md rounded-2xl border border-[#477BFF]/40 bg-[#121216]/95 p-6 backdrop-blur-xl">
+              <AlertTriangle className="mx-auto mb-3 h-7 w-7 text-[#477BFF]" />
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C5C7CE]">
                 Playback Unavailable
               </p>
-              <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
+              <p className="mt-2.5 text-sm leading-relaxed text-[#A1A1AA]">
                 {mp4Error
                   ? "This video file could not be played directly in the browser. You can open the source link directly instead."
                   : parsed.kind === "error"
@@ -185,7 +185,7 @@ function VideoPlayerStageInner({
                     }
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#d4a853] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-[#060608] transition hover:bg-[#f2cf84]"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#477BFF] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#5B89FF]"
                   >
                     Open Source Link
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -201,9 +201,9 @@ function VideoPlayerStageInner({
               src={thumbnailUrl}
               alt={title}
               fill
-              className="object-cover transition-transform duration-700 hover:scale-[1.02]"
+              className="object-cover transition-transform duration-500 hover:scale-[1.02]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#060608]/90 via-[#060608]/25 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/90 via-[#080808]/25 to-transparent" />
 
             <button
               type="button"
@@ -211,11 +211,10 @@ function VideoPlayerStageInner({
               aria-label={`Play ${title}`}
               className="group absolute inset-0 flex flex-col items-center justify-center gap-4 focus:outline-none"
             >
-              <span className="relative flex h-20 w-20 items-center justify-center rounded-full border border-[#d4a853]/70 bg-[#070709]/75 text-[#f2cf84] backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:bg-[#d4a853] group-hover:text-[#070709] sm:h-24 sm:w-24">
-                <span className="absolute inset-0 animate-ping rounded-full border border-[#d4a853]/40 opacity-30" />
+              <span className="relative flex h-20 w-20 items-center justify-center rounded-full border border-[#477BFF]/75 bg-[#080808]/80 text-white backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:bg-[#477BFF] sm:h-24 sm:w-24">
                 <Play className="ml-1 h-8 w-8 fill-current sm:h-9 sm:w-9" />
               </span>
-              <span className="rounded-full border border-white/15 bg-black/70 px-4 py-1.5 font-[family-name:var(--font-jetbrains-mono)] text-[11px] uppercase tracking-[0.2em] text-zinc-200 backdrop-blur-md">
+              <span className="rounded-full border border-white/15 bg-[#121216]/90 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C5C7CE] backdrop-blur-md">
                 Play Video
               </span>
             </button>
@@ -247,7 +246,7 @@ function VideoPlayerStageInner({
             />
             {isLoading && (
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/50 backdrop-blur-xs">
-                <Loader2 className="h-8 w-8 animate-spin text-[#f2cf84]" />
+                <Loader2 className="h-8 w-8 animate-spin text-[#477BFF]" />
               </div>
             )}
           </>
@@ -264,8 +263,8 @@ function VideoPlayerStageInner({
             />
             {isLoading && (
               <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/70 backdrop-blur-xs">
-                <Loader2 className="h-8 w-8 animate-spin text-[#f2cf84]" />
-                <span className="font-[family-name:var(--font-jetbrains-mono)] text-[11px] uppercase tracking-[0.16em] text-zinc-300">
+                <Loader2 className="h-8 w-8 animate-spin text-[#477BFF]" />
+                <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#C5C7CE]">
                   Loading Video Player...
                 </span>
               </div>
@@ -276,7 +275,7 @@ function VideoPlayerStageInner({
 
       {/* Player Control & Google Drive Fallback Bar */}
       <div
-        className={`flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#101016] ${
+        className={`flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#121216] ${
           compactControls ? "px-4 py-2.5" : "px-4 py-3 sm:px-6"
         }`}
       >
@@ -286,7 +285,7 @@ function VideoPlayerStageInner({
               <button
                 type="button"
                 onClick={togglePlayPause}
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-[family-name:var(--font-jetbrains-mono)] text-[11px] uppercase tracking-[0.14em] text-white transition hover:border-[#d4a853]/60 hover:text-[#f2cf84]"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#080808] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-white transition hover:border-[#477BFF]/70 hover:text-[#477BFF]"
               >
                 {activePlayback ? (
                   <>
@@ -302,7 +301,7 @@ function VideoPlayerStageInner({
               <button
                 type="button"
                 onClick={togglePlayPause}
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-[family-name:var(--font-jetbrains-mono)] text-[11px] uppercase tracking-[0.14em] text-white transition hover:border-[#d4a853]/60 hover:text-[#f2cf84]"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#080808] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-white transition hover:border-[#477BFF]/70 hover:text-[#477BFF]"
               >
                 {isPlaying ? (
                   <>
@@ -316,7 +315,7 @@ function VideoPlayerStageInner({
               </button>
             )
           ) : (
-            <span className="font-[family-name:var(--font-jetbrains-mono)] text-[11px] uppercase tracking-[0.12em] text-zinc-400">
+            <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#A1A1AA]">
               {parsed.kind === "empty"
                 ? missingTitle
                 : "Playback Unavailable"}
@@ -324,7 +323,7 @@ function VideoPlayerStageInner({
           )}
 
           {parsed.kind === "gdrive" && isPlaying && (
-            <span className="hidden font-[family-name:var(--font-jetbrains-mono)] text-[10px] uppercase tracking-[0.1em] text-zinc-400 sm:inline">
+            <span className="hidden text-[11px] font-medium uppercase tracking-[0.08em] text-[#A1A1AA] sm:inline">
               Use ▶ inside player
             </span>
           )}
@@ -334,7 +333,7 @@ function VideoPlayerStageInner({
               href={parsed.fallbackUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#d4a853]/40 bg-[#d4a853]/10 px-3.5 py-1.5 font-[family-name:var(--font-jetbrains-mono)] text-[11px] uppercase tracking-[0.12em] text-[#f2cf84] transition hover:bg-[#d4a853] hover:text-[#070709]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#477BFF]/45 bg-[#477BFF]/12 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C5C7CE] transition hover:bg-[#477BFF] hover:text-white"
             >
               Open in Google Drive
               <ExternalLink className="h-3 w-3" />
@@ -346,7 +345,7 @@ function VideoPlayerStageInner({
               href={parsed.fallbackUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-[family-name:var(--font-jetbrains-mono)] text-[11px] uppercase tracking-[0.12em] text-zinc-300 transition hover:border-[#d4a853] hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#080808] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C5C7CE] transition hover:border-[#477BFF] hover:text-white"
             >
               Watch on YouTube
               <ExternalLink className="h-3 w-3" />
@@ -359,7 +358,7 @@ function VideoPlayerStageInner({
             type="button"
             onClick={toggleFullscreen}
             aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-[family-name:var(--font-jetbrains-mono)] text-[11px] uppercase tracking-[0.12em] text-zinc-300 transition hover:border-[#d4a853]/60 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#080808] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C5C7CE] transition hover:border-[#477BFF]/70 hover:text-white"
           >
             {isFullscreen ? (
               <>

@@ -1,24 +1,18 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans, Syne } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import { siteConfig } from "@/data/portfolio";
 import "./globals.css";
 
-const syne = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -39,6 +33,7 @@ export const metadata: Metadata = {
     "Motion Graphics",
     "Logo Animation",
     "Poster Design",
+    "YouTube Thumbnail Design",
   ],
   authors: [{ name: siteConfig.ownerName }],
   creator: siteConfig.ownerName,
@@ -78,9 +73,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${jakarta.variable} ${jetbrainsMono.variable} dark`}
+      className={`${inter.variable} ${spaceGrotesk.variable} dark`}
     >
-      <body className="min-h-screen bg-[#060608] text-[#f5f5f3] antialiased selection:bg-[#d4a853]/30 selection:text-white">
+      <body className="min-h-screen bg-[#080808] font-sans text-white antialiased selection:bg-[#477BFF]/30 selection:text-white">
         {children}
       </body>
     </html>

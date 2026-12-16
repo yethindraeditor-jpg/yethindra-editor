@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Film, Play, Sparkles, VideoOff } from "lucide-react";
+import { ArrowUpRight, Film, Play, VideoOff } from "lucide-react";
 import {
   projectCategories,
   projectsData,
@@ -89,53 +89,63 @@ export function ProjectsSection({
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const hasOddFeatureSpan =
+    filteredProjects.length > 1 && filteredProjects.length % 2 === 1;
+
   return (
     <section
       id="projects"
-      className="relative border-t border-white/10 bg-[#0a0a0e] py-24 sm:py-32"
+      className="relative border-t border-white/[0.08] bg-[#121216] py-24 sm:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <RevealOnScroll className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-10 lg:flex-row lg:items-end">
           <div>
-            <span className="font-[family-name:var(--font-jetbrains-mono)] text-xs uppercase tracking-[0.22em] text-[#f2cf84]">
-              PORTFOLIO GALLERY
-            </span>
-            <h2 className="mt-3 font-[family-name:var(--font-syne)] text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-              Selected Edits &amp; Visual Work
-            </h2>
-            <p className="mt-3 max-w-2xl text-base text-zinc-400">
-              Browse edits by category and watch directly on-site. Powered by
-              Google Drive embeds, YouTube, and MP4 playback.
-            </p>
+            <RevealOnScroll>
+              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#477BFF]">
+                <span className="h-px w-6 bg-[#477BFF]" />
+                PORTFOLIO GALLERY
+              </span>
+              <h2 className="mt-4 font-[family-name:var(--font-space-grotesk)] text-3xl font-bold tracking-tight text-white sm:text-5xl">
+                Selected Edits &amp; Visual Work
+              </h2>
+            </RevealOnScroll>
+            <RevealOnScroll delayMs={90}>
+              <p className="mt-3 max-w-2xl text-base text-[#A1A1AA]">
+                Browse edits by category and watch directly on-site across
+                widescreen 16:9 and vertical 9:16 formats.
+              </p>
+            </RevealOnScroll>
           </div>
 
-          <div className="inline-flex items-center gap-3 self-start rounded-full border border-white/10 bg-[#111116] px-4 py-2 font-[family-name:var(--font-jetbrains-mono)] text-[11px] uppercase tracking-[0.14em] text-zinc-300">
-            <Film className="h-3.5 w-3.5 text-[#d4a853]" />
-            <span>{connectedCount} Videos Connected</span>
-            <span className="text-zinc-600">•</span>
-            <span>{projectCategories.length} Categories</span>
-          </div>
-        </RevealOnScroll>
+          <RevealOnScroll delayMs={120}>
+            <div className="inline-flex items-center gap-3 self-start border-b border-white/15 pb-2 text-xs font-medium uppercase tracking-[0.14em] text-[#A1A1AA]">
+              <Film className="h-3.5 w-3.5 text-[#477BFF]" />
+              <span className="text-white">{connectedCount} Videos Connected</span>
+              <span className="text-white/20">•</span>
+              <span>{projectCategories.length} Categories</span>
+            </div>
+          </RevealOnScroll>
+        </div>
 
-        {/* Category Filter Tabs */}
+        {/* Minimal Category Filter Bar */}
         <div
           role="tablist"
           aria-label="Video portfolio categories"
-          className="mt-10 flex flex-wrap gap-2"
+          className="mt-8 flex flex-wrap gap-2"
         >
           <button
             type="button"
             role="tab"
             aria-selected={activeCategory === "ALL"}
             onClick={() => setActiveCategory("ALL")}
-            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-[family-name:var(--font-jetbrains-mono)] text-[11px] font-semibold uppercase tracking-[0.12em] transition-all duration-200 ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition-all duration-200 ${
               activeCategory === "ALL"
-                ? "bg-[#d4a853] text-[#060608] shadow-[0_0_24px_rgba(212,168,83,0.25)]"
-                : "border border-white/15 bg-[#111116] text-zinc-300 hover:border-[#d4a853]/50 hover:text-white"
+                ? "bg-[#477BFF] text-white"
+                : "border border-white/10 bg-[#080808] text-[#A1A1AA] hover:border-[#477BFF]/55 hover:text-white"
             }`}
           >
             <span>All Projects</span>
-            <span className="opacity-75">({projectsData.length})</span>
+            <span className="opacity-70">({projectsData.length})</span>
           </button>
 
           <button
@@ -143,14 +153,14 @@ export function ProjectsSection({
             role="tab"
             aria-selected={activeCategory === "FEATURED"}
             onClick={() => setActiveCategory("FEATURED")}
-            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-[family-name:var(--font-jetbrains-mono)] text-[11px] font-semibold uppercase tracking-[0.12em] transition-all duration-200 ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition-all duration-200 ${
               activeCategory === "FEATURED"
-                ? "bg-[#d4a853] text-[#060608] shadow-[0_0_24px_rgba(212,168,83,0.25)]"
-                : "border border-white/15 bg-[#111116] text-zinc-300 hover:border-[#d4a853]/50 hover:text-white"
+                ? "bg-[#477BFF] text-white"
+                : "border border-white/10 bg-[#080808] text-[#A1A1AA] hover:border-[#477BFF]/55 hover:text-white"
             }`}
           >
             <span>Featured</span>
-            <span className="opacity-75">({featuredCount})</span>
+            <span className="opacity-70">({featuredCount})</span>
           </button>
 
           {projectCategories.map((category) => {
@@ -162,14 +172,14 @@ export function ProjectsSection({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(category)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-[family-name:var(--font-jetbrains-mono)] text-[11px] font-semibold uppercase tracking-[0.12em] transition-all duration-200 ${
+                className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition-all duration-200 ${
                   isActive
-                    ? "bg-[#d4a853] text-[#060608] shadow-[0_0_24px_rgba(212,168,83,0.25)]"
-                    : "border border-white/15 bg-[#111116] text-zinc-300 hover:border-[#d4a853]/50 hover:text-white"
+                    ? "bg-[#477BFF] text-white"
+                    : "border border-white/10 bg-[#080808] text-[#A1A1AA] hover:border-[#477BFF]/55 hover:text-white"
                 }`}
               >
                 <span>{category}</span>
-                <span className="opacity-75">
+                <span className="opacity-70">
                   ({categoryCounts[category] ?? 0})
                 </span>
               </button>
@@ -177,8 +187,8 @@ export function ProjectsSection({
           })}
         </div>
 
-        {/* Projects Grid — displays every project in the selected filter without hidden pagination or opacity-0 observer traps */}
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Large 2-Column Cinema Showcase Grid */}
+        <div className="mt-10 grid gap-8 lg:grid-cols-2">
           {filteredProjects.map((project, idx) => {
             const resolved = resolveVideoSource(
               project.googleDriveUrl,
@@ -191,131 +201,131 @@ export function ProjectsSection({
               project.category === "WEDDING FILMS" ||
               project.category === "WEDDING TEASERS";
 
+            const isLeadSpan = hasOddFeatureSpan && idx === 0;
+
             return (
-              <article
+              <RevealOnScroll
                 key={`${activeCategory}-${project.id}`}
-                style={{ animationDelay: `${Math.min(idx, 8) * 35}ms` }}
-                className="animate-card-enter group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111116] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#d4a853]/55 hover:shadow-[0_20px_50px_rgba(0,0,0,0.65)]"
+                delayMs={(idx % 2) * 80}
+                className={`h-full ${isLeadSpan ? "lg:col-span-2" : ""}`}
               >
-                {/* Thumbnail Stage */}
-                {hasVideo ? (
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProjectId(project.id)}
-                    aria-label={`Play ${project.title}`}
-                    className="relative aspect-video w-full overflow-hidden bg-black text-left focus:outline-none"
-                  >
-                    <Image
-                      src={project.thumbnailUrl}
-                      alt={project.title}
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#09090d] via-black/25 to-transparent opacity-90 transition-opacity duration-300 group-hover:opacity-75" />
+                <article className="animate-card-enter group flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-[#080808] transition-colors duration-300 hover:border-[#477BFF]/55">
+                  {/* Large Video Preview Stage */}
+                  {hasVideo ? (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProjectId(project.id)}
+                      aria-label={`Play ${project.title}`}
+                      className={`relative w-full overflow-hidden bg-black text-left focus:outline-none ${
+                        isLeadSpan ? "aspect-video lg:aspect-[21/9]" : "aspect-video"
+                      }`}
+                    >
+                      <Image
+                        src={project.thumbnailUrl}
+                        alt={project.title}
+                        fill
+                        sizes={
+                          isLeadSpan
+                            ? "(max-width: 1024px) 100vw, 1280px"
+                            : "(max-width: 1024px) 100vw, 620px"
+                        }
+                        className="animate-image-reveal object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/85 via-black/20 to-transparent transition-opacity duration-300 group-hover:opacity-75" />
 
-                    <span className="pointer-events-none absolute left-3 top-3 h-3.5 w-3.5 border-l border-t border-[#f2cf84]/0 transition-all duration-300 group-hover:border-[#f2cf84]/80" />
-                    <span className="pointer-events-none absolute right-3 top-3 h-3.5 w-3.5 border-r border-t border-[#f2cf84]/0 transition-all duration-300 group-hover:border-[#f2cf84]/80" />
-
-                    <div className="absolute left-3.5 right-3.5 top-3.5 flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-1.5">
-                        <span className="rounded-full border border-white/15 bg-black/70 px-2.5 py-1 font-[family-name:var(--font-jetbrains-mono)] text-[10px] uppercase tracking-[0.12em] text-[#f2cf84] backdrop-blur-md">
-                          {project.aspectRatio}
+                      {/* Clean centered play trigger */}
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/25 bg-[#080808]/80 text-white backdrop-blur-sm transition-all duration-300 group-hover:scale-110 group-hover:border-[#477BFF] group-hover:bg-[#477BFF]">
+                          <Play className="ml-0.5 h-6 w-6 fill-current" />
                         </span>
-                        {project.featured && (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-[#d4a853]/40 bg-[#d4a853]/15 px-2.5 py-1 font-[family-name:var(--font-jetbrains-mono)] text-[10px] uppercase tracking-[0.1em] text-[#f2cf84] backdrop-blur-md">
-                            <Sparkles className="h-2.5 w-2.5" />
-                            Featured
-                          </span>
-                        )}
                       </div>
 
-                      <span className="rounded-full border border-white/15 bg-black/70 px-2.5 py-1 font-[family-name:var(--font-jetbrains-mono)] text-[10px] text-zinc-200 backdrop-blur-md">
-                        {project.duration}
-                      </span>
+                      <div className="absolute bottom-4 left-4 flex items-center gap-2">
+                        <span className="rounded bg-[#080808]/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#C5C7CE]">
+                          {project.aspectRatio}
+                        </span>
+                        {project.duration &&
+                          project.duration.toLowerCase() !== "google drive" && (
+                            <span className="rounded bg-[#080808]/85 px-2.5 py-1 text-[10px] font-medium text-[#A1A1AA]">
+                              {project.duration}
+                            </span>
+                          )}
+                      </div>
+                    </button>
+                  ) : (
+                    /* No fake play button when video source is private/unavailable */
+                    <div className="relative aspect-video w-full overflow-hidden bg-[#080808]">
+                      <Image
+                        src={project.thumbnailUrl}
+                        alt={project.title}
+                        fill
+                        className="animate-image-reveal object-cover opacity-25 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-black/50 to-black/35" />
+
+                      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 px-4 text-center">
+                        <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-[#121216] text-[#A1A1AA]">
+                          <VideoOff className="h-5 w-5" />
+                        </span>
+                        <span className="text-xs font-medium uppercase tracking-[0.14em] text-[#C5C7CE]">
+                          {isPrivateWedding
+                            ? "Private — Available on Request"
+                            : "Video Unavailable"}
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Editorial Card Body */}
+                  <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#477BFF]">
+                          {project.category}
+                        </p>
+                        <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#A1A1AA]">
+                          {project.aspectRatio}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-2.5 font-[family-name:var(--font-space-grotesk)] text-xl font-bold text-white transition-colors duration-200 group-hover:text-[#477BFF] sm:text-2xl">
+                        {project.title}
+                      </h3>
+
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#A1A1AA]">
+                        {project.description}
+                      </p>
                     </div>
 
-                    {/* Real Play Button only when video source exists */}
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="relative flex h-14 w-14 items-center justify-center rounded-full border border-[#f2cf84]/65 bg-black/70 text-[#f2cf84] backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:bg-[#d4a853] group-hover:text-[#060608]">
-                        <Play className="ml-0.5 h-5 w-5 fill-current" />
-                      </span>
-                    </div>
-                  </button>
-                ) : (
-                  /* No fake play button when video source is missing */
-                  <div className="relative aspect-video w-full overflow-hidden bg-[#08080c]">
-                    <Image
-                      src={project.thumbnailUrl}
-                      alt={project.title}
-                      fill
-                      className="object-cover opacity-35"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#09090d] via-black/45 to-black/30" />
+                    <div className="mt-6 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+                      {hasVideo ? (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProjectId(project.id)}
+                          className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-white transition hover:text-[#477BFF]"
+                        >
+                          <Play className="h-3.5 w-3.5 fill-current text-[#477BFF]" />
+                          Watch Video
+                        </button>
+                      ) : (
+                        <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#A1A1AA]">
+                          {isPrivateWedding
+                            ? "Private Client Footage"
+                            : "Video Unavailable"}
+                        </span>
+                      )}
 
-                    <div className="absolute left-3.5 right-3.5 top-3.5 flex items-center justify-between gap-2">
-                      <span className="rounded-full border border-white/15 bg-black/70 px-2.5 py-1 font-[family-name:var(--font-jetbrains-mono)] text-[10px] uppercase tracking-[0.12em] text-zinc-300 backdrop-blur-md">
-                        {project.aspectRatio}
-                      </span>
-                      <span className="rounded-full border border-amber-500/40 bg-amber-500/15 px-2.5 py-1 font-[family-name:var(--font-jetbrains-mono)] text-[10px] uppercase tracking-[0.1em] text-amber-200 backdrop-blur-md">
-                        {isPrivateWedding ? "Private Footage" : "Unavailable"}
-                      </span>
-                    </div>
-
-                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-4 text-center">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-black/70 text-zinc-400">
-                        <VideoOff className="h-5 w-5" />
-                      </span>
-                      <span className="font-[family-name:var(--font-jetbrains-mono)] text-[10px] uppercase tracking-[0.14em] text-zinc-300">
-                        {isPrivateWedding
-                          ? "Private — Available on Request"
-                          : "Video Unavailable"}
-                      </span>
-                    </div>
-                  </div>
-                )}
-
-                {/* Card Details */}
-                <div className="flex flex-1 flex-col justify-between p-6">
-                  <div>
-                    <p className="font-[family-name:var(--font-jetbrains-mono)] text-[10px] uppercase tracking-[0.16em] text-[#d4a853]">
-                      {project.category}
-                    </p>
-                    <h3 className="mt-2 font-[family-name:var(--font-syne)] text-lg font-bold text-white transition-colors group-hover:text-[#f2cf84]">
-                      {project.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                      {project.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
-                    {hasVideo ? (
-                      <button
-                        type="button"
-                        onClick={() => setSelectedProjectId(project.id)}
-                        className="inline-flex items-center gap-1.5 font-[family-name:var(--font-jetbrains-mono)] text-[11px] uppercase tracking-[0.14em] text-[#f2cf84] transition hover:underline"
+                      <Link
+                        href={`/projects/${project.id}`}
+                        className="inline-flex items-center gap-1 text-xs font-medium uppercase tracking-[0.12em] text-[#A1A1AA] transition hover:text-white"
                       >
-                        <Play className="h-3 w-3 fill-current" />
-                        Watch Video
-                      </button>
-                    ) : (
-                      <span className="font-[family-name:var(--font-jetbrains-mono)] text-[11px] uppercase tracking-[0.12em] text-zinc-500">
-                        {isPrivateWedding
-                          ? "Private Client Footage"
-                          : "Video Unavailable"}
-                      </span>
-                    )}
-
-                    <Link
-                      href={`/projects/${project.id}`}
-                      className="inline-flex items-center gap-1 font-[family-name:var(--font-jetbrains-mono)] text-[11px] uppercase tracking-[0.12em] text-zinc-400 transition hover:text-white"
-                    >
-                      Details
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </Link>
+                        Details
+                        <ArrowUpRight className="h-3.5 w-3.5 text-[#477BFF]" />
+                      </Link>
+                    </div>
                   </div>
-                </div>
-              </article>
+                </article>
+              </RevealOnScroll>
             );
           })}
         </div>

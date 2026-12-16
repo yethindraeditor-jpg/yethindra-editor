@@ -2,9 +2,8 @@
 
 import { useState } from "react";
 import {
-  pricingData,
+  servicesData,
   siteConfig,
-  type PricingItem,
   type ProjectItem,
 } from "@/data/portfolio";
 import { Navbar } from "./Navbar";
@@ -16,24 +15,15 @@ import { ProjectsSection } from "./ProjectsSection";
 import { ServicesSection } from "./ServicesSection";
 import { ProcessSection } from "./ProcessSection";
 import { WhyWorkWithMeSection } from "./WhyWorkWithMeSection";
-import { PricingSection } from "./PricingSection";
 import { ContactSection } from "./ContactSection";
 import { Footer } from "./Footer";
 import { VideoModal } from "./VideoModal";
 
 export function PortfolioApp() {
   const [inquirySubject, setInquirySubject] = useState(
-    `${pricingData[0].title} (${pricingData[0].price})`
+    servicesData[0].title
   );
   const [showreelModalOpen, setShowreelModalOpen] = useState(false);
-
-  const handleSelectPricing = (item: PricingItem) => {
-    setInquirySubject(
-      item.price === "Custom"
-        ? "Custom Project Quote (Custom)"
-        : `${item.title} (${item.price})`
-    );
-  };
 
   const showreelModalItem: ProjectItem = {
     id: "showreel-01",
@@ -51,7 +41,7 @@ export function PortfolioApp() {
   };
 
   return (
-    <div className="animate-page-enter min-h-screen bg-[#060608] text-[#f5f5f3]">
+    <div className="animate-page-enter min-h-screen bg-[#080808] text-white">
       <ScrollProgress />
       <Navbar />
       <main>
@@ -62,7 +52,6 @@ export function PortfolioApp() {
         <ServicesSection />
         <ProcessSection />
         <WhyWorkWithMeSection />
-        <PricingSection onSelectPricing={handleSelectPricing} />
         <ContactSection
           selectedService={inquirySubject}
           onSelectService={setInquirySubject}
