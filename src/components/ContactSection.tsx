@@ -19,6 +19,7 @@ import {
   type SiteConfig,
 } from "@/data/portfolio";
 import { useStudioAudio } from "./AudioSystem";
+import { BlurRevealText } from "./BlurRevealText";
 import { RevealOnScroll } from "./RevealOnScroll";
 
 interface ContactSectionProps {
@@ -251,44 +252,92 @@ export function ContactSection({
   return (
     <section
       id="contact"
-      className="relative border-t border-white/[0.08] bg-[#101114] py-24 sm:py-32"
+      className="relative border-t border-white/15 py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        {/* Reference Slide 9 Monumental Centered Contact Statement */}
+        <div className="mb-14 border-b-2 border-white/20 pb-14 text-center">
+          <BlurRevealText
+            as="h2"
+            text="CONTACT"
+            wordStaggerMs={70}
+            className="font-[family-name:var(--font-editorial)] text-5xl uppercase tracking-[0.06em] text-[#EEEEE6] sm:text-7xl"
+          />
+
+          <div className="mt-10 grid gap-8 sm:grid-cols-2">
+            {hasRealWhatsapp && (
+              <div>
+                <BlurRevealText
+                  as="p"
+                  text="PHONE"
+                  baseDelayMs={80}
+                  className="font-[family-name:var(--font-editorial)] text-xl uppercase tracking-[0.14em] text-[#EEEEE6] sm:text-2xl"
+                />
+                <a
+                  href={whatsappDirectUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-block font-[family-name:var(--font-editorial)] text-2xl tracking-[0.08em] text-[#D4D2CE] transition hover:text-[#FFFFFF] sm:text-3xl"
+                >
+                  +91 {contact.whatsappDisplay || cleanWhatsappDigits}
+                </a>
+              </div>
+            )}
+
+            <div>
+              <BlurRevealText
+                as="p"
+                text="EMAIL"
+                baseDelayMs={140}
+                className="font-[family-name:var(--font-editorial)] text-xl uppercase tracking-[0.14em] text-[#EEEEE6] sm:text-2xl"
+              />
+              <a
+                href={`mailto:${contact.email}`}
+                className="mt-2 inline-block break-all font-[family-name:var(--font-editorial)] text-xl uppercase tracking-[0.06em] text-[#D4D2CE] transition hover:text-[#FFFFFF] sm:text-2xl"
+              >
+                {contact.email}
+              </a>
+            </div>
+          </div>
+        </div>
+
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Direct Channels */}
           <div className="lg:col-span-5">
-            <RevealOnScroll>
-              <span className="inline-flex items-center gap-2 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.2em] text-[#FFFFFF]">
-                <span className="h-px w-6 bg-[#FFFFFF]" />
+            <RevealOnScroll variant="blur">
+              <span className="inline-flex items-center gap-2 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.2em] text-[#C7C5C2]">
+                <span className="h-[2px] w-6 bg-[#FFFFFF]/70" />
                 {contact.eyebrow}
               </span>
-              <h2 className="mt-4 font-[family-name:var(--font-montserrat)] text-3xl font-bold uppercase tracking-tight text-[#FFFFFF] sm:text-5xl">
-                {contact.headline}
-              </h2>
+              <BlurRevealText
+                as="h3"
+                text={contact.headline}
+                className="mt-3 font-[family-name:var(--font-editorial)] text-3xl uppercase tracking-[0.04em] text-[#EEEEE6] sm:text-4xl"
+              />
             </RevealOnScroll>
-            <RevealOnScroll delayMs={90}>
-              <p className="mt-4 text-base leading-relaxed text-[#A1A1AA]">
+            <RevealOnScroll delayMs={90} variant="blur">
+              <p className="mt-4 text-base leading-relaxed text-[#D4D2CE]">
                 {contact.subtitle}
               </p>
             </RevealOnScroll>
 
-            <RevealOnScroll delayMs={140}>
+            <RevealOnScroll delayMs={140} variant="blur">
               {/* Brand & Owner Card */}
-              <div className="mt-8 rounded-xl border border-white/12 bg-[#181A20] p-5">
-                <p className="font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.16em] text-[#FFFFFF]">
+              <div className="mt-8 border border-white/18 bg-[#09090B]/80 p-5 backdrop-blur-md">
+                <p className="font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.16em] text-[#C7C5C2]">
                   {brandName}
                 </p>
-                <p className="mt-1 font-[family-name:var(--font-montserrat)] text-lg font-bold text-[#FFFFFF]">
+                <p className="mt-1 font-[family-name:var(--font-editorial)] text-xl uppercase tracking-[0.04em] text-[#EEEEE6]">
                   {ownerName}
                 </p>
-                <p className="mt-1 text-xs text-[#A1A1AA]">
+                <p className="mt-1 text-xs text-[#C7C5C2]">
                   {siteConfig.profession} • {siteConfig.location}
                 </p>
               </div>
 
               <div className="mt-4 space-y-4">
                 {/* Email Card */}
-                <div className="rounded-xl border border-white/12 bg-[#181A20] p-5 transition-colors duration-200 hover:border-[#FFFFFF]/60">
+                <div className="border border-white/18 bg-[#09090B]/80 p-5 backdrop-blur-md transition-colors duration-200 hover:border-[#EEEEE6]/60">
                   <a
                     href={`mailto:${contact.email}`}
                     className="flex items-center gap-4"
@@ -417,11 +466,11 @@ export function ContactSection({
           </div>
 
           {/* Right Project Enquiry Form */}
-          <RevealOnScroll delayMs={120} className="lg:col-span-7">
+          <RevealOnScroll delayMs={120} variant="blur" className="lg:col-span-7">
             <form
               noValidate
               onSubmit={handleFormSubmit}
-              className="rounded-xl border border-white/12 bg-[#181A20] p-6 sm:p-9"
+              className="border border-white/20 bg-[#09090B]/85 p-6 backdrop-blur-md sm:p-9"
             >
               {/* Hidden spam trap field */}
               <div className="sr-only" aria-hidden="true">

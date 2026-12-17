@@ -4,8 +4,8 @@ import {
   PhotoshopIcon,
   PremiereProIcon,
 } from "./BrandIcons";
+import { BlurRevealText } from "./BlurRevealText";
 import { RevealOnScroll } from "./RevealOnScroll";
-import { Tilt3DCard } from "./Tilt3DCard";
 
 interface EditingTool {
   id: string;
@@ -54,32 +54,34 @@ export function ToolsSection() {
   return (
     <section
       id="tools"
-      className="relative overflow-hidden border-t border-white/[0.08] bg-[#101114] py-24 sm:py-28"
+      className="relative overflow-hidden border-t border-white/15 py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-10 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-white/20 pb-8 lg:flex-row lg:items-end">
           <div>
-            <RevealOnScroll variant="depth">
-              <span className="inline-flex items-center gap-2 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.2em] text-[#A1A1AA]">
-                <span className="h-px w-6 bg-white/50" />
+            <RevealOnScroll variant="blur">
+              <span className="inline-flex items-center gap-2 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.2em] text-[#C7C5C2]">
+                <span className="h-[2px] w-6 bg-[#FFFFFF]/70" />
                 SOFTWARE SUITE
               </span>
-              <h2 className="mt-4 font-[family-name:var(--font-montserrat)] text-3xl font-extrabold uppercase tracking-tight text-[#FFFFFF] sm:text-5xl">
-                TOOLS I USE
-              </h2>
+              <BlurRevealText
+                as="h2"
+                text="TOOLS I USE"
+                className="mt-3 font-[family-name:var(--font-editorial)] text-3xl uppercase tracking-[0.04em] text-[#EEEEE6] sm:text-5xl"
+              />
             </RevealOnScroll>
-            <RevealOnScroll delayMs={90} variant="depth">
-              <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#A1A1AA]">
+            <RevealOnScroll delayMs={90} variant="blur">
+              <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#D4D2CE]">
                 Industry-standard editing, motion graphics, and visual design
                 software powering every frame.
               </p>
             </RevealOnScroll>
           </div>
 
-          <RevealOnScroll delayMs={120} variant="depth">
-            <div className="inline-flex items-center gap-3 self-start border-b border-white/15 pb-2 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.14em] text-[#A1A1AA]">
-              <span className="text-[#FFFFFF]">04 Studio Tools</span>
-              <span className="text-white/25">•</span>
+          <RevealOnScroll delayMs={120} variant="blur">
+            <div className="inline-flex items-center gap-3 self-start border-b-2 border-[#EEEEE6]/35 pb-2 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.14em] text-[#D4D2CE]">
+              <span className="text-[#EEEEE6]">04 Studio Tools</span>
+              <span className="text-white/30">•</span>
               <span>Production Pipeline</span>
             </div>
           </RevealOnScroll>
@@ -90,39 +92,31 @@ export function ToolsSection() {
             <RevealOnScroll
               key={id}
               delayMs={idx * 70}
-              variant="depth"
+              variant="blur"
               className="h-full"
             >
-              <Tilt3DCard maxTilt={8} className="group h-full rounded-2xl">
-                <article
-                  style={{ animationDelay: `${idx * 350}ms` }}
-                  className="animate-float-3d flex h-full flex-col justify-between rounded-2xl border border-white/12 bg-[#181A20] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.45)] transition-colors duration-300 group-hover:border-white/35"
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-4">
-                      <div
-                        style={{ animationDelay: `${idx * 450}ms` }}
-                        className="animate-float-3d transition-transform duration-300 ease-out group-hover:scale-110"
-                      >
-                        <Icon className="h-12 w-12" />
-                      </div>
-                      <span className="font-[family-name:var(--font-space-grotesk)] text-[10px] font-medium uppercase tracking-[0.16em] text-[#A1A1AA]">
-                        {category}
-                      </span>
+              <article className="group flex h-full flex-col justify-between border border-white/18 bg-[#09090B]/80 p-6 backdrop-blur-md transition-colors duration-300 hover:border-[#EEEEE6]/60">
+                <div>
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="transition-transform duration-300 ease-out group-hover:-translate-y-1">
+                      <Icon className="h-12 w-12" />
                     </div>
-
-                    <h3 className="mt-6 font-[family-name:var(--font-montserrat)] text-lg font-bold tracking-tight text-[#FFFFFF]">
-                      {name}
-                    </h3>
-
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#A1A1AA]">
-                      {description}
-                    </p>
+                    <span className="font-[family-name:var(--font-space-grotesk)] text-[10px] font-medium uppercase tracking-[0.16em] text-[#C7C5C2]">
+                      {category}
+                    </span>
                   </div>
 
-                  <div className="mt-6 h-px w-8 bg-white/15 transition-all duration-500 ease-out group-hover:w-full group-hover:bg-[#FFFFFF]" />
-                </article>
-              </Tilt3DCard>
+                  <h3 className="mt-6 font-[family-name:var(--font-editorial)] text-xl uppercase tracking-[0.04em] text-[#EEEEE6]">
+                    {name}
+                  </h3>
+
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#C7C5C2]">
+                    {description}
+                  </p>
+                </div>
+
+                <div className="mt-6 h-[2px] w-8 bg-white/25 transition-all duration-500 ease-out group-hover:w-full group-hover:bg-[#EEEEE6]" />
+              </article>
             </RevealOnScroll>
           ))}
         </div>

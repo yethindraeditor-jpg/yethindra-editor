@@ -86,8 +86,8 @@ export function Navbar({ visitor, config }: NavbarProps) {
       <div
         className={`pointer-events-auto mx-auto flex max-w-7xl items-center justify-between rounded-full border px-4 transition-all duration-300 ease-out sm:px-6 ${
           scrolled
-            ? "border-white/18 bg-[#181A20]/94 py-2.5 shadow-[0_18px_50px_rgba(0,0,0,0.65)] backdrop-blur-xl"
-            : "border-white/12 bg-[#181A20]/80 py-3 shadow-[0_12px_36px_rgba(0,0,0,0.45)] backdrop-blur-lg"
+            ? "border-[#EEEEE6]/20 bg-[#000000]/90 py-2.5 shadow-[0_16px_44px_rgba(0,0,0,0.7)] backdrop-blur-xl"
+            : "border-white/15 bg-[#000000]/65 py-3 shadow-[0_10px_32px_rgba(0,0,0,0.45)] backdrop-blur-lg"
         }`}
       >
         <Link
@@ -96,8 +96,8 @@ export function Navbar({ visitor, config }: NavbarProps) {
           className="group flex items-center gap-2.5 focus:outline-none"
           aria-label={siteConfig.brandName}
         >
-          <span className="h-2 w-2 rounded-full bg-[#FFFFFF] transition-transform duration-300 group-hover:scale-125" />
-          <span className="font-[family-name:var(--font-montserrat)] text-xs font-extrabold uppercase tracking-[0.12em] text-[#FFFFFF] sm:text-sm">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#EEEEE6] transition-transform duration-300 group-hover:scale-125" />
+          <span className="font-[family-name:var(--font-editorial)] text-sm font-normal uppercase tracking-[0.14em] text-[#EEEEE6] sm:text-base">
             {siteConfig.brandName}
           </span>
         </Link>
@@ -115,8 +115,8 @@ export function Navbar({ visitor, config }: NavbarProps) {
                 onClick={() => playSfx("whoosh")}
                 className={`rounded-full px-3 py-1.5 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.12em] transition-all duration-200 hover:-translate-y-px ${
                   isActive
-                    ? "bg-[#FFFFFF] text-[#101114]"
-                    : "text-[#A1A1AA] hover:bg-white/[0.06] hover:text-[#FFFFFF]"
+                    ? "bg-[#EEEEE6] text-[#000000]"
+                    : "text-[#D4D2CE] hover:bg-white/[0.1] hover:text-[#EEEEE6]"
                 }`}
               >
                 {link.label}
@@ -130,7 +130,7 @@ export function Navbar({ visitor, config }: NavbarProps) {
             href="/#contact"
             onClick={() => playSfx("click")}
             data-magnetic
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFFFF] px-4 py-2 font-[family-name:var(--font-space-grotesk)] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#101114] transition-all duration-200 hover:bg-[#E4E4E7]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#EEEEE6] px-4 py-2 font-[family-name:var(--font-space-grotesk)] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#000000] transition-all duration-200 hover:bg-[#FFFFFF]"
           >
             <span>Start a Project</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -140,7 +140,7 @@ export function Navbar({ visitor, config }: NavbarProps) {
             href="/admin/login"
             onClick={() => playSfx("click")}
             data-magnetic
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#101114] px-3.5 py-2 font-[family-name:var(--font-space-grotesk)] text-[10px] font-medium uppercase tracking-[0.12em] text-[#A1A1AA] transition-all duration-200 hover:border-white/45 hover:text-[#FFFFFF]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#000000]/75 px-3.5 py-2 font-[family-name:var(--font-space-grotesk)] text-[10px] font-medium uppercase tracking-[0.12em] text-[#D4D2CE] transition-all duration-200 hover:border-[#EEEEE6]/60 hover:text-[#EEEEE6]"
           >
             <Lock className="h-3 w-3" />
             <span>Private Studio Access</span>
@@ -183,7 +183,7 @@ export function Navbar({ visitor, config }: NavbarProps) {
 
       {/* Mobile navigation drawer */}
       {mobileOpen && (
-        <div className="animate-page-enter pointer-events-auto fixed inset-0 top-[68px] z-40 flex flex-col justify-between overflow-y-auto bg-[#101114]/98 px-6 py-8 backdrop-blur-2xl lg:hidden">
+        <div className="reference-canvas animate-page-enter pointer-events-auto fixed inset-0 top-[68px] z-40 flex flex-col justify-between overflow-y-auto px-6 py-8 backdrop-blur-2xl lg:hidden">
           <div className="flex flex-col gap-3.5">
             {siteConfig.navLinks.map((link, idx) => (
               <Link

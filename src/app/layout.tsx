@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
-import { DM_Sans, Montserrat, Space_Grotesk } from "next/font/google";
+import { DM_Sans, Forum, Montserrat, Space_Grotesk } from "next/font/google";
 import { siteConfig } from "@/data/portfolio";
 import "./globals.css";
+
+const forum = Forum({
+  variable: "--font-editorial",
+  subsets: ["latin"],
+  weight: ["400"],
+});
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -75,9 +81,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${montserrat.variable} ${dmSans.variable} ${spaceGrotesk.variable} dark`}
+      className={`${forum.variable} ${montserrat.variable} ${dmSans.variable} ${spaceGrotesk.variable} dark`}
     >
-      <body className="min-h-screen bg-[#101114] font-sans text-[#FFFFFF] antialiased selection:bg-white/20 selection:text-[#FFFFFF]">
+      <body className="reference-canvas min-h-screen bg-[#000000] font-sans text-[#EEEEE6] antialiased selection:bg-[#EEEEE6]/25 selection:text-[#FFFFFF]">
         {children}
       </body>
     </html>

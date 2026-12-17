@@ -9,8 +9,8 @@ import {
 } from "lucide-react";
 import { YoutubeIcon } from "./BrandIcons";
 import { siteConfig as defaultSiteConfig, type SiteConfig } from "@/data/portfolio";
+import { BlurRevealText } from "./BlurRevealText";
 import { RevealOnScroll } from "./RevealOnScroll";
-import { Tilt3DCard } from "./Tilt3DCard";
 
 interface CollaborationsSectionProps {
   config?: SiteConfig;
@@ -75,47 +75,43 @@ export function CollaborationsSection({ config }: CollaborationsSectionProps) {
   return (
     <section
       id="collaborations"
-      className="relative overflow-hidden border-t border-white/[0.08] bg-[#14161B] py-24 sm:py-28"
+      className="relative overflow-hidden border-t border-white/15 py-20 sm:py-28"
     >
-      {/* Subtle studio lighting */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.045),transparent_58%)]"
-      />
-
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-10 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-white/20 pb-8 lg:flex-row lg:items-end">
           <div>
-            <RevealOnScroll variant="depth">
-              <span className="inline-flex items-center gap-2 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.2em] text-[#A1A1AA]">
-                <span className="h-px w-6 bg-white/50" />
+            <RevealOnScroll variant="blur">
+              <span className="inline-flex items-center gap-2 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.2em] text-[#C7C5C2]">
+                <span className="h-[2px] w-6 bg-[#FFFFFF]/70" />
                 COLLABORATIONS
               </span>
-              <h2 className="mt-4 font-[family-name:var(--font-montserrat)] text-3xl font-extrabold uppercase tracking-tight text-[#FFFFFF] sm:text-5xl">
-                WHO I COLLABORATE WITH
-              </h2>
+              <BlurRevealText
+                as="h2"
+                text="WHO I COLLABORATE WITH"
+                className="mt-3 font-[family-name:var(--font-editorial)] text-3xl uppercase tracking-[0.04em] text-[#EEEEE6] sm:text-5xl"
+              />
             </RevealOnScroll>
 
-            <RevealOnScroll delayMs={90} variant="depth">
-              <p className="mt-3 max-w-2xl text-base text-[#A1A1AA] sm:text-lg">
+            <RevealOnScroll delayMs={90} variant="blur">
+              <p className="mt-3 max-w-2xl text-base text-[#D4D2CE] sm:text-lg">
                 Freelance / remote video editing tailored for:
               </p>
             </RevealOnScroll>
           </div>
 
-          <RevealOnScroll delayMs={120} variant="depth">
-            <div className="inline-flex items-center gap-3 self-start border-b border-white/15 pb-2 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.14em] text-[#A1A1AA]">
-              <Clapperboard className="h-3.5 w-3.5 text-[#FFFFFF]" />
-              <span className="text-[#FFFFFF]">
+          <RevealOnScroll delayMs={120} variant="blur">
+            <div className="inline-flex items-center gap-3 self-start border-b-2 border-[#EEEEE6]/35 pb-2 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.14em] text-[#D4D2CE]">
+              <Clapperboard className="h-3.5 w-3.5 text-[#EEEEE6]" />
+              <span className="text-[#EEEEE6]">
                 {String(clients.length).padStart(2, "0")} Creative Focus Areas
               </span>
-              <span className="text-white/25">•</span>
+              <span className="text-white/30">•</span>
               <span>{siteConfig.workPreference}</span>
             </div>
           </RevealOnScroll>
         </div>
 
-        <div className="perspective-stage mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {clients.map((client, idx) => {
             const key = client.trim().toLowerCase();
             const meta = COLLABORATION_META[key] ?? {
@@ -132,55 +128,53 @@ export function CollaborationsSection({ config }: CollaborationsSectionProps) {
               <RevealOnScroll
                 key={client}
                 delayMs={Math.min(idx * 65, 420)}
-                variant="depth"
+                variant="blur"
                 className={`h-full ${isLeadSpan ? "sm:col-span-2 lg:col-span-3" : ""}`}
               >
-                <Tilt3DCard maxTilt={6} className="group h-full rounded-2xl">
-                  <article
-                    className={`relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-[#181A20] shadow-[0_20px_50px_rgba(0,0,0,0.45)] transition-colors duration-300 group-hover:border-white/35 ${
-                      isLeadSpan
-                        ? "p-7 sm:flex-row sm:items-center sm:gap-10 sm:p-8"
-                        : "p-6 sm:p-7"
-                    }`}
-                  >
-                    <div className={isLeadSpan ? "sm:flex-1" : ""}>
-                      <div className="flex items-center justify-between gap-4">
-                        <div className="flex items-center gap-3">
-                          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-[#101114] text-[#FFFFFF] transition-transform duration-300 group-hover:scale-105 group-hover:border-white/40">
-                            <Icon className="h-4 w-4" />
-                          </span>
-                          <span className="font-[family-name:var(--font-space-grotesk)] text-[10px] font-medium uppercase tracking-[0.16em] text-[#A1A1AA]">
-                            {meta.tag}
-                          </span>
-                        </div>
-                        <span className="font-[family-name:var(--font-space-grotesk)] text-xs font-medium tracking-[0.18em] text-[#A1A1AA]">
-                          {num}
+                <article
+                  className={`group relative flex h-full flex-col justify-between overflow-hidden border border-white/18 bg-[#09090B]/80 backdrop-blur-md transition-colors duration-300 hover:border-[#EEEEE6]/60 ${
+                    isLeadSpan
+                      ? "p-7 sm:flex-row sm:items-center sm:gap-10 sm:p-8"
+                      : "p-6 sm:p-7"
+                  }`}
+                >
+                  <div className={isLeadSpan ? "sm:flex-1" : ""}>
+                    <div className="flex items-center justify-between gap-4">
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-10 w-10 items-center justify-center border border-white/20 bg-[#000000] text-[#EEEEE6] transition-colors duration-300 group-hover:border-[#EEEEE6]">
+                          <Icon className="h-4 w-4" />
+                        </span>
+                        <span className="font-[family-name:var(--font-space-grotesk)] text-[10px] font-medium uppercase tracking-[0.16em] text-[#C7C5C2]">
+                          {meta.tag}
                         </span>
                       </div>
-
-                      <h3
-                        className={`mt-6 font-[family-name:var(--font-montserrat)] font-bold tracking-tight text-[#FFFFFF] ${
-                          isLeadSpan ? "text-2xl sm:text-3xl" : "text-xl"
-                        }`}
-                      >
-                        {client}
-                      </h3>
+                      <span className="font-[family-name:var(--font-space-grotesk)] text-xs font-medium tracking-[0.18em] text-[#C7C5C2]">
+                        {num}
+                      </span>
                     </div>
 
-                    <div
-                      className={
-                        isLeadSpan
-                          ? "mt-3 sm:mt-0 sm:max-w-md sm:border-l sm:border-white/10 sm:pl-8"
-                          : "mt-3"
-                      }
+                    <h3
+                      className={`mt-6 font-[family-name:var(--font-editorial)] uppercase tracking-[0.04em] text-[#EEEEE6] ${
+                        isLeadSpan ? "text-2xl sm:text-3xl" : "text-xl"
+                      }`}
                     >
-                      <p className="text-sm leading-relaxed text-[#A1A1AA]">
-                        {meta.detail}
-                      </p>
-                      <div className="mt-6 h-px w-10 bg-white/15 transition-all duration-500 ease-out group-hover:w-full group-hover:bg-[#FFFFFF]" />
-                    </div>
-                  </article>
-                </Tilt3DCard>
+                      {client}
+                    </h3>
+                  </div>
+
+                  <div
+                    className={
+                      isLeadSpan
+                        ? "mt-3 sm:mt-0 sm:max-w-md sm:border-l sm:border-white/15 sm:pl-8"
+                        : "mt-3"
+                    }
+                  >
+                    <p className="text-sm leading-relaxed text-[#C7C5C2]">
+                      {meta.detail}
+                    </p>
+                    <div className="mt-6 h-[2px] w-10 bg-white/25 transition-all duration-500 ease-out group-hover:w-full group-hover:bg-[#EEEEE6]" />
+                  </div>
+                </article>
               </RevealOnScroll>
             );
           })}

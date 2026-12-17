@@ -69,7 +69,7 @@ export function PortfolioApp({ visitor, content }: PortfolioAppProps) {
         brandName={siteConfig.brandName}
         tagline={siteConfig.hero.subtitle}
       />
-      <div className="animate-page-enter min-h-screen bg-[#101114] text-[#FFFFFF]">
+      <div className="reference-canvas animate-page-enter min-h-screen text-[#EEEEE6]">
         <AnalyticsTracker />
         <ScrollProgress />
         <Navbar visitor={visitor} config={siteConfig} />
@@ -78,20 +78,20 @@ export function PortfolioApp({ visitor, content }: PortfolioAppProps) {
             config={siteConfig}
             onOpenShowreelPreview={() => setShowreelModalOpen(true)}
           />
-          <AboutSection config={siteConfig} />
-          <CollaborationsSection config={siteConfig} />
-          <ToolsSection />
-          <ShowreelSection config={siteConfig} />
           <ProjectsSection
             projects={projectsData}
             onSelectCategoryForInquiry={setInquirySubject}
           />
-          <ServicesSection services={servicesData} />
-          <ProcessSection steps={processData} />
+          <ShowreelSection config={siteConfig} />
           <WhyWorkWithMeSection
             config={siteConfig}
             qualities={whyWorkWithMeData}
           />
+          <AboutSection config={siteConfig} />
+          <CollaborationsSection config={siteConfig} />
+          <ToolsSection />
+          <ServicesSection services={servicesData} />
+          <ProcessSection steps={processData} />
           <ContactSection
             config={siteConfig}
             services={servicesData}

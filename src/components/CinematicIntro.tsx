@@ -67,7 +67,7 @@ export function CinematicIntro({ brandName, tagline }: CinematicIntroProps) {
     <div
       role="region"
       aria-label="Cinematic 3D studio opening"
-      className={`fixed inset-0 z-[75] flex flex-col items-center justify-center overflow-hidden bg-[#101114] px-6 text-center transition-[opacity,transform] duration-500 ease-out ${
+      className={`reference-canvas fixed inset-0 z-[75] flex flex-col items-center justify-center overflow-hidden px-6 text-center transition-[opacity,transform] duration-500 ease-out ${
         fadingOut
           ? "pointer-events-none scale-105 opacity-0"
           : "scale-100 opacity-100"
@@ -96,19 +96,19 @@ export function CinematicIntro({ brandName, tagline }: CinematicIntroProps) {
 
         <h2
           style={{ animationDelay: "210ms" }}
-          className="animate-intro-3d mt-4 font-[family-name:var(--font-montserrat)] text-3xl font-extrabold uppercase tracking-[0.1em] text-[#FFFFFF] sm:text-5xl lg:text-6xl"
+          className="animate-blur-reveal mt-4 font-[family-name:var(--font-editorial)] text-3xl font-normal uppercase tracking-[0.08em] text-[#EEEEE6] sm:text-5xl lg:text-6xl"
         >
           {brandName}
         </h2>
 
         <div
           style={{ animationDelay: "340ms" }}
-          className="animate-hero-enter mt-6 h-px w-24 bg-white/30"
+          className="animate-blur-reveal mt-6 h-[2px] w-28 bg-[#FFFFFF]/80"
         />
 
         <p
           style={{ animationDelay: "420ms" }}
-          className="animate-hero-enter mt-5 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.24em] text-[#A1A1AA] sm:text-sm"
+          className="animate-blur-reveal mt-5 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.22em] text-[#C7C5C2] sm:text-sm"
         >
           {tagline}
         </p>

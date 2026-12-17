@@ -10,6 +10,7 @@ import {
 } from "@/data/portfolio";
 import { hasPlayableVideoSource, resolveVideoSource } from "@/lib/video";
 import { useStudioAudio } from "./AudioSystem";
+import { BlurRevealText } from "./BlurRevealText";
 import { RevealOnScroll } from "./RevealOnScroll";
 import { VideoModal } from "./VideoModal";
 
@@ -425,36 +426,39 @@ export function ProjectsSection({
   return (
     <section
       id="projects"
-      className="relative overflow-x-clip border-t border-white/[0.08] bg-[#101114] py-24 sm:py-32"
+      className="relative overflow-x-clip border-t border-white/15 py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-10 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-white/20 pb-8 lg:flex-row lg:items-end">
           <div>
-            <RevealOnScroll variant="depth">
-              <span className="inline-flex items-center gap-2 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.2em] text-[#A1A1AA]">
-                <span className="h-px w-6 bg-white/50" />
+            <RevealOnScroll variant="blur">
+              <span className="inline-flex items-center gap-2 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.2em] text-[#C7C5C2]">
+                <span className="h-[2px] w-6 bg-[#FFFFFF]/70" />
                 SELECTED WORK
               </span>
-              <h2 className="mt-4 font-[family-name:var(--font-montserrat)] text-3xl font-extrabold uppercase tracking-tight text-[#FFFFFF] sm:text-5xl">
-                PORTFOLIO GALLERY
-              </h2>
+              <BlurRevealText
+                as="h2"
+                text="MY RECENT PROJECTS"
+                className="mt-3 font-[family-name:var(--font-editorial)] text-3xl uppercase tracking-[0.04em] text-[#EEEEE6] sm:text-5xl"
+              />
             </RevealOnScroll>
-            <RevealOnScroll delayMs={90} variant="depth">
-              <p className="mt-3 max-w-2xl text-base text-[#A1A1AA]">
-                Continuous 3D film-strip reel of 9:16 cards. Hover or swipe to
-                pause, then click any video to watch.
+            <RevealOnScroll delayMs={90} variant="blur">
+              <p className="mt-3 max-w-2xl text-base text-[#D4D2CE]">
+                I specialize in Reels, Business Ads, AI Videos &amp; cinematic
+                storytelling. Hover or swipe to pause, then click any video to
+                open full-screen playback.
               </p>
             </RevealOnScroll>
           </div>
 
-          <RevealOnScroll delayMs={120} variant="depth">
+          <RevealOnScroll delayMs={120} variant="blur">
             <div className="flex flex-wrap items-center gap-3">
-              <div className="inline-flex items-center gap-3 border-b border-white/15 pb-2 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.14em] text-[#A1A1AA]">
-                <Film className="h-3.5 w-3.5 text-[#FFFFFF]" />
-                <span className="text-[#FFFFFF]">
+              <div className="inline-flex items-center gap-3 border-b-2 border-[#EEEEE6]/35 pb-2 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.14em] text-[#D4D2CE]">
+                <Film className="h-3.5 w-3.5 text-[#EEEEE6]" />
+                <span className="text-[#EEEEE6]">
                   {connectedCount} Videos Connected
                 </span>
-                <span className="text-white/25">•</span>
+                <span className="text-white/30">•</span>
                 <span>{projectsData.length} Total</span>
               </div>
 
@@ -465,7 +469,7 @@ export function ProjectsSection({
                   playSfx("click");
                   setStripPaused((prev) => !prev);
                 }}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#181A20] px-4 py-2 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.12em] text-[#FFFFFF] transition hover:border-white/50 hover:bg-[#22252D]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#09090B]/80 px-4 py-2 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.12em] text-[#EEEEE6] transition hover:border-[#EEEEE6] hover:bg-[#EEEEE6] hover:text-[#000000]"
               >
                 {stripPaused ? (
                   <>
@@ -538,11 +542,11 @@ export function ProjectsSection({
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#101114] to-transparent sm:w-20"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#000000] to-transparent sm:w-20"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#101114] to-transparent sm:w-20"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#737373] to-transparent sm:w-20"
         />
 
         <div
