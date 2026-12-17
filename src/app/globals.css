@@ -167,6 +167,25 @@
   animation: subtlePulseLine 2.2s ease-in-out infinite;
 }
 
+@keyframes filmStripMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-filmstrip {
+  animation: filmStripMarquee var(--strip-duration, 48s) linear infinite;
+  will-change: transform;
+}
+
+.filmstrip-stage:hover .animate-filmstrip,
+.filmstrip-stage:focus-within .animate-filmstrip {
+  animation-play-state: paused;
+}
+
 .perspective-stage {
   perspective: 1200px;
 }
@@ -188,7 +207,8 @@
   .animate-intro-3d,
   .animate-image-reveal,
   .animate-float-3d,
-  .animate-scroll-cue {
+  .animate-scroll-cue,
+  .animate-filmstrip {
     animation: none !important;
   }
 }
