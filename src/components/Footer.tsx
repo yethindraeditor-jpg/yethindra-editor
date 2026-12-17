@@ -14,18 +14,22 @@ export function Footer({ config }: FooterProps) {
 
   return (
     <footer className="border-t border-white/[0.08] bg-[#181A20] py-16">
-      <RevealOnScroll className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Memorable Editorial Statement */}
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        {/* Cinematic Footer Headline Reveal */}
         <div className="border-b border-white/10 pb-12">
-          <h2 className="font-[family-name:var(--font-montserrat)] text-2xl font-extrabold uppercase tracking-tight text-[#FFFFFF] sm:text-4xl">
-            {footer.tagline}
-          </h2>
-          <p className="mt-2 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.2em] text-[#FFFFFF] sm:text-sm">
-            {footer.supportingTagline}
-          </p>
+          <RevealOnScroll variant="depth">
+            <h2 className="font-[family-name:var(--font-montserrat)] text-2xl font-extrabold uppercase tracking-tight text-[#FFFFFF] sm:text-4xl">
+              {footer.tagline}
+            </h2>
+          </RevealOnScroll>
+          <RevealOnScroll delayMs={110} variant="depth">
+            <p className="mt-2 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.2em] text-[#FFFFFF] sm:text-sm">
+              {footer.supportingTagline}
+            </p>
+          </RevealOnScroll>
         </div>
 
-        <div className="mt-12 grid gap-10 md:grid-cols-12 md:items-start">
+        <RevealOnScroll delayMs={150} variant="depth" className="mt-12 grid gap-10 md:grid-cols-12 md:items-start">
           {/* Brand Column */}
           <div className="md:col-span-5">
             <div className="flex items-center gap-2.5">
@@ -121,7 +125,7 @@ export function Footer({ config }: FooterProps) {
               )}
             </div>
           </div>
-        </div>
+        </RevealOnScroll>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#A1A1AA] sm:flex-row sm:items-center">
           <p>{footer.copyright}</p>
@@ -135,7 +139,7 @@ export function Footer({ config }: FooterProps) {
             <ArrowUp className="h-3 w-3" />
           </Link>
         </div>
-      </RevealOnScroll>
+      </div>
     </footer>
   );
 }

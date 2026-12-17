@@ -100,7 +100,10 @@ export function ToolsSection() {
                 >
                   <div>
                     <div className="flex items-start justify-between gap-4">
-                      <div className="transition-transform duration-300 ease-out group-hover:scale-105">
+                      <div
+                        style={{ animationDelay: `${idx * 450}ms` }}
+                        className="animate-float-3d transition-transform duration-300 ease-out group-hover:scale-110"
+                      >
                         <Icon className="h-12 w-12" />
                       </div>
                       <span className="font-[family-name:var(--font-space-grotesk)] text-[10px] font-medium uppercase tracking-[0.16em] text-[#A1A1AA]">

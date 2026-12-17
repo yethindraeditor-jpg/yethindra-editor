@@ -36,35 +36,46 @@ export function ProcessSection({ steps }: ProcessSectionProps) {
           </RevealOnScroll>
         </div>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {processData.map((item, idx) => (
-            <RevealOnScroll
-              key={item.step}
-              delayMs={idx * 75}
-              variant="depth"
-              className="h-full"
-            >
-              <Tilt3DCard maxTilt={6} className="group h-full rounded-2xl">
-                <div className="flex h-full flex-col justify-between rounded-2xl border border-white/12 bg-[#181A20] p-7 shadow-[0_18px_45px_rgba(0,0,0,0.4)] transition-colors duration-300 group-hover:border-white/35">
-                  <div>
-                    <span className="font-[family-name:var(--font-space-grotesk)] text-3xl font-bold tracking-tight text-[#FFFFFF]">
-                      {item.step}
-                    </span>
+        <div className="relative mt-14">
+          {/* Subtle animated studio timeline track on desktop */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-11 right-12 left-12 hidden h-px bg-gradient-to-r from-white/10 via-white/30 to-white/10 lg:block"
+          />
 
-                    <h3 className="mt-5 font-[family-name:var(--font-montserrat)] text-lg font-bold tracking-wide text-[#FFFFFF]">
-                      {item.step} — {item.title}
-                    </h3>
+          <div className="relative grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {processData.map((item, idx) => (
+              <RevealOnScroll
+                key={item.step}
+                delayMs={idx * 85}
+                variant="depth"
+                className="h-full"
+              >
+                <Tilt3DCard maxTilt={6} className="group h-full rounded-2xl">
+                  <div className="flex h-full flex-col justify-between rounded-2xl border border-white/12 bg-[#181A20] p-7 shadow-[0_18px_45px_rgba(0,0,0,0.4)] transition-colors duration-300 group-hover:border-white/35">
+                    <div>
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="font-[family-name:var(--font-space-grotesk)] text-3xl font-bold tracking-tight text-[#FFFFFF]">
+                          {item.step}
+                        </span>
+                        <span className="h-2.5 w-2.5 rounded-full border border-white/40 bg-[#101114] transition-colors duration-300 group-hover:bg-[#FFFFFF]" />
+                      </div>
 
-                    <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
-                      {item.description}
-                    </p>
+                      <h3 className="mt-5 font-[family-name:var(--font-montserrat)] text-lg font-bold tracking-wide text-[#FFFFFF]">
+                        {item.step} — {item.title}
+                      </h3>
+
+                      <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
+                        {item.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 h-px w-10 bg-white/15 transition-all duration-500 ease-out group-hover:w-full group-hover:bg-[#FFFFFF]" />
                   </div>
-
-                  <div className="mt-6 h-px w-10 bg-white/15 transition-all duration-500 ease-out group-hover:w-full group-hover:bg-[#FFFFFF]" />
-                </div>
-              </Tilt3DCard>
-            </RevealOnScroll>
-          ))}
+                </Tilt3DCard>
+              </RevealOnScroll>
+            ))}
+          </div>
         </div>
       </div>
     </section>

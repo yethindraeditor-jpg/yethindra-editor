@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Film, Pause, Play, VideoOff } from "lucide-react";
@@ -33,10 +33,10 @@ const PORTFOLIO_FILTERS = [
 type GalleryFilter = (typeof PORTFOLIO_FILTERS)[number];
 
 const VARIED_CARD_HEIGHTS = [
-  "h-[390px] sm:h-[440px] lg:h-[480px]",
-  "h-[365px] sm:h-[405px] lg:h-[435px] sm:mt-6",
-  "h-[405px] sm:h-[455px] lg:h-[500px]",
-  "h-[375px] sm:h-[420px] lg:h-[455px] sm:mt-4",
+  "h-[360px] sm:h-[430px] lg:h-[480px]",
+  "h-[340px] sm:h-[400px] lg:h-[435px] mt-4 sm:mt-6",
+  "h-[375px] sm:h-[450px] lg:h-[500px]",
+  "h-[350px] sm:h-[415px] lg:h-[455px] mt-3 sm:mt-4",
 ];
 
 function matchesGalleryFilter(
@@ -102,6 +102,16 @@ export function ProjectsSection({
   );
   const [stripPaused, setStripPaused] = useState(false);
 
+  const trackRef = useRef<HTMLDivElement>(null);
+  const primarySetRef = useRef<HTMLDivElement>(null);
+  const offsetRef = useRef(0);
+  const hoverPausedRef = useRef(false);
+  const touchPausedRef = useRef(false);
+  const touchStartRef = useRef<{ x: number; y: number; swiping: boolean } | null>(
+    null
+  );
+  const didTouchDragRef = useRef(false);
+
   const connectedCount = useMemo(
     () =>
       projectsData.filter((p) =>
@@ -125,7 +135,7 @@ export function ProjectsSection({
     [activeCategory, projectsData]
   );
 
-  // Build enough items per strip half so small category subsets still loop seamlessly across wide screens
+  // Build enough items per half so small categories still form a continuous looping strip
   const loopHalfProjects = useMemo(() => {
     if (filteredProjects.length === 0) return [];
     const items: ProjectItem[] = [...filteredProjects];
@@ -135,10 +145,97 @@ export function ProjectsSection({
     return items;
   }, [filteredProjects]);
 
-  const stripDurationSeconds = useMemo(
-    () => Math.max(26, loopHalfProjects.length * 4.2),
-    [loopHalfProjects.length]
-  );
+  // Continuous 60fps right-to-left RAF loop (works on desktop, tablet & mobile; supports manual touch drag)
+  useEffect(() => {
+    offsetRef.current = 0;
+    if (trackRef.current) {
+      trackRef.current.style.transform = "translate3d(0, 0, 0)";
+    }
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (reducedMotion) return;
+
+    let rafId = 0;
+    let lastTs = performance.now();
+    const speedPxPerSec = 42;
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+
+      const track = trackRef.current;
+      const firstHalf = primarySetRef.current;
+      if (track && firstHalf) {
+        const halfWidth = firstHalf.offsetWidth;
+        if (halfWidth > 0) {
+          if (!stripPaused && !hoverPausedRef.current && !touchPausedRef.current) {
+            offsetRef.current += speedPxPerSec * dt;
+          }
+          offsetRef.current =
+            ((offsetRef.current % halfWidth) + halfWidth) % halfWidth;
+          track.style.transform = `translate3d(-${offsetRef.current.toFixed(
+            2
+          )}px, 0, 0)`;
+        }
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [stripPaused, loopHalfProjects]);
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    const touch = e.touches[0];
+    if (!touch) return;
+    touchPausedRef.current = true;
+    didTouchDragRef.current = false;
+    touchStartRef.current = {
+      x: touch.clientX,
+      y: touch.clientY,
+      swiping: false,
+    };
+  };
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    const touch = e.touches[0];
+    const start = touchStartRef.current;
+    const track = trackRef.current;
+    const firstHalf = primarySetRef.current;
+    if (!touch || !start || !track || !firstHalf) return;
+
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+
+    if (!start.swiping && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 6) {
+      start.swiping = true;
+      didTouchDragRef.current = true;
+    }
+
+    if (start.swiping) {
+      const halfWidth = firstHalf.offsetWidth;
+      if (halfWidth > 0) {
+        offsetRef.current =
+          (((offsetRef.current - dx) % halfWidth) + halfWidth) % halfWidth;
+        track.style.transform = `translate3d(-${offsetRef.current.toFixed(
+          2
+        )}px, 0, 0)`;
+      }
+      start.x = touch.clientX;
+      start.y = touch.clientY;
+    }
+  };
+
+  const handleTouchEnd = () => {
+    touchStartRef.current = null;
+    setTimeout(() => {
+      touchPausedRef.current = false;
+      didTouchDragRef.current = false;
+    }, 180);
+  };
 
   const activeModalIndex = useMemo(
     () => filteredProjects.findIndex((p) => p.id === selectedProjectId),
@@ -191,7 +288,7 @@ export function ProjectsSection({
           aria-hidden={duplicateCopy || undefined}
           data-cursor={hasVideo ? "play" : "view"}
           style={{ transformStyle: "preserve-3d" }}
-          className={`group relative flex aspect-[9/16] w-[225px] shrink-0 flex-col justify-end overflow-hidden rounded-3xl border border-white/15 bg-[#181A20] shadow-[0_24px_60px_rgba(0,0,0,0.65)] transition-all duration-500 ease-out hover:z-20 hover:-translate-y-2 hover:scale-[1.045] hover:border-white/50 sm:w-[255px] lg:w-[275px] ${heightClasses}`}
+          className={`group relative flex aspect-[9/16] w-[205px] shrink-0 flex-col justify-end overflow-hidden rounded-3xl border border-white/15 bg-[#181A20] shadow-[0_24px_60px_rgba(0,0,0,0.65)] transition-all duration-500 ease-out hover:z-20 hover:-translate-y-2 hover:scale-[1.045] hover:border-white/50 sm:w-[250px] lg:w-[275px] ${heightClasses}`}
         >
           {/* Video Thumbnail Layer */}
           {hasVideo ? (
@@ -200,6 +297,7 @@ export function ProjectsSection({
               tabIndex={duplicateCopy ? -1 : 0}
               data-cursor="play"
               onClick={() => {
+                if (didTouchDragRef.current) return;
                 playSfx("play");
                 setSelectedProjectId(project.id);
               }}
@@ -212,7 +310,7 @@ export function ProjectsSection({
                   alt=""
                   fill
                   aria-hidden="true"
-                  sizes="(max-width: 640px) 230px, 280px"
+                  sizes="(max-width: 640px) 210px, 280px"
                   className="scale-110 object-cover opacity-25 blur-xl"
                 />
               )}
@@ -221,16 +319,14 @@ export function ProjectsSection({
                 src={project.thumbnailUrl}
                 alt={duplicateCopy ? "" : project.title}
                 fill
-                sizes="(max-width: 640px) 230px, 280px"
+                sizes="(max-width: 640px) 210px, 280px"
                 className={`transition-transform duration-700 ease-out group-hover:scale-105 ${
                   isNativeVertical ? "object-cover" : "object-contain p-3"
                 }`}
               />
 
-              {/* Dark gradient overlay for contrast & depth */}
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101114] via-[#101114]/25 to-[#101114]/45 transition-opacity duration-300 group-hover:opacity-90" />
 
-              {/* Top metadata pills */}
               <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
                 <span className="rounded-full border border-white/15 bg-[#101114]/85 px-2.5 py-1 font-[family-name:var(--font-space-grotesk)] text-[10px] font-medium uppercase tracking-[0.12em] text-[#FFFFFF] backdrop-blur-sm">
                   {project.aspectRatio}
@@ -240,7 +336,6 @@ export function ProjectsSection({
                 </span>
               </div>
 
-              {/* Hover Center Play Trigger */}
               <div className="absolute inset-0 flex items-center justify-center">
                 <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/40 bg-[#101114]/80 text-[#FFFFFF] opacity-85 backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:border-[#FFFFFF] group-hover:bg-[#FFFFFF] group-hover:text-[#101114] group-hover:opacity-100">
                   <Play className="ml-0.5 h-5 w-5 fill-current" />
@@ -253,7 +348,7 @@ export function ProjectsSection({
                 src={project.thumbnailUrl}
                 alt={duplicateCopy ? "" : project.title}
                 fill
-                sizes="(max-width: 640px) 230px, 280px"
+                sizes="(max-width: 640px) 210px, 280px"
                 className="object-contain p-3 opacity-25"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#101114] via-[#101114]/55 to-[#101114]/45" />
@@ -271,21 +366,22 @@ export function ProjectsSection({
           )}
 
           {/* Bottom Card Footer Overlay */}
-          <div className="pointer-events-none relative z-10 mt-auto p-5">
+          <div className="pointer-events-none relative z-10 mt-auto p-4 sm:p-5">
             <p className="font-[family-name:var(--font-space-grotesk)] text-[10px] font-medium uppercase tracking-[0.15em] text-[#A1A1AA]">
               {project.category}
             </p>
-            <h3 className="mt-1 line-clamp-2 font-[family-name:var(--font-montserrat)] text-base font-bold leading-snug text-[#FFFFFF] sm:text-lg">
+            <h3 className="mt-1 line-clamp-2 font-[family-name:var(--font-montserrat)] text-sm font-bold leading-snug text-[#FFFFFF] sm:text-lg">
               {project.title}
             </h3>
 
-            <div className="pointer-events-auto mt-3 flex items-center justify-between gap-2 border-t border-white/15 pt-3">
+            <div className="pointer-events-auto mt-3 flex items-center justify-between gap-2 border-t border-white/15 pt-2.5 sm:pt-3">
               {hasVideo ? (
                 <button
                   type="button"
                   tabIndex={duplicateCopy ? -1 : 0}
                   data-cursor="play"
                   onClick={() => {
+                    if (didTouchDragRef.current) return;
                     playSfx("play");
                     setSelectedProjectId(project.id);
                   }}
@@ -335,8 +431,8 @@ export function ProjectsSection({
             </RevealOnScroll>
             <RevealOnScroll delayMs={90} variant="depth">
               <p className="mt-3 max-w-2xl text-base text-[#A1A1AA]">
-                Continuous 3D film-strip reel showcasing 9:16 cards in motion.
-                Hover any card to pause and click to watch.
+                Continuous 3D film-strip reel of 9:16 cards. Hover or swipe to
+                pause, then click any video to watch.
               </p>
             </RevealOnScroll>
           </div>
@@ -409,40 +505,49 @@ export function ProjectsSection({
         </div>
       </div>
 
-      {/* Full-bleed Seamless 3D Film-Strip Showcase */}
+      {/* Full-bleed Seamless 3D Film-Strip Showcase (Auto-scrolls on desktop/tablet/mobile + touch-swipe interactive) */}
       <div
-        className={`perspective-stage filmstrip-stage relative mt-12 w-full py-6 ${
-          stripPaused ? "overflow-x-auto" : "overflow-x-clip"
-        }`}
+        onMouseEnter={() => {
+          hoverPausedRef.current = true;
+        }}
+        onMouseLeave={() => {
+          hoverPausedRef.current = false;
+        }}
+        onFocusCapture={() => {
+          hoverPausedRef.current = true;
+        }}
+        onBlurCapture={() => {
+          hoverPausedRef.current = false;
+        }}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchEnd}
+        style={{ touchAction: "pan-y" }}
+        className="perspective-stage filmstrip-stage relative mt-10 w-full overflow-x-clip py-6 select-none"
       >
-        {/* Soft left & right vignette masks */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#101114] to-transparent sm:w-20"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#101114] to-transparent sm:w-20"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#101114] to-transparent sm:w-20"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#101114] to-transparent sm:w-20"
         />
 
         <div
-          className={`flex w-max items-start ${
-            stripPaused ? "px-5 sm:px-8" : "animate-filmstrip"
-          }`}
-          style={
-            {
-              "--strip-duration": `${stripDurationSeconds}s`,
-            } as CSSProperties
-          }
+          ref={trackRef}
+          className="flex w-max items-start will-change-transform"
         >
-          <div className="flex shrink-0 items-start gap-5 pr-5 sm:gap-6 sm:pr-6">
+          <div
+            ref={primarySetRef}
+            className="flex shrink-0 items-start gap-4 pr-4 sm:gap-6 sm:pr-6"
+          >
             {renderStripCards(false)}
           </div>
-          {!stripPaused && (
-            <div className="flex shrink-0 items-start gap-5 pr-5 sm:gap-6 sm:pr-6">
-              {renderStripCards(true)}
-            </div>
-          )}
+          <div className="flex shrink-0 items-start gap-4 pr-4 sm:gap-6 sm:pr-6">
+            {renderStripCards(true)}
+          </div>
         </div>
       </div>
 
