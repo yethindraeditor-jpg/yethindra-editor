@@ -310,7 +310,7 @@ function VideoPlayerStageInner({
                 src={thumbnailUrl}
                 alt={title}
                 fill
-                className="object-contain transition-transform duration-500 hover:scale-[1.02]"
+                className="object-contain"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#101114]/90 via-[#101114]/25 to-transparent" />
 
@@ -321,7 +321,7 @@ function VideoPlayerStageInner({
                 aria-label={`Play ${title}`}
                 className="group absolute inset-0 flex flex-col items-center justify-center gap-4 focus:outline-none"
               >
-                <span className="relative flex h-20 w-20 items-center justify-center rounded-full border border-[#FFFFFF]/75 bg-[#101114]/85 text-[#FFFFFF] backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:bg-[#FFFFFF] group-hover:text-[#101114] sm:h-24 sm:w-24">
+                <span className="relative flex h-20 w-20 items-center justify-center rounded-full border border-[#FFFFFF]/75 bg-[#101114]/85 text-[#FFFFFF] backdrop-blur-md transition-colors duration-200 group-hover:bg-[#FFFFFF] group-hover:text-[#101114] sm:h-24 sm:w-24">
                   <Play className="ml-1 h-8 w-8 fill-current sm:h-9 sm:w-9" />
                 </span>
                 <span className="rounded-full border border-white/15 bg-[#181A20]/90 px-4 py-1.5 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.18em] text-[#FFFFFF] backdrop-blur-md">

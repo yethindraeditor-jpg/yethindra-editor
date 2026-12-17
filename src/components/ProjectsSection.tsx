@@ -32,13 +32,6 @@ const PORTFOLIO_FILTERS = [
 
 type GalleryFilter = (typeof PORTFOLIO_FILTERS)[number];
 
-const VARIED_CARD_HEIGHTS = [
-  "h-[360px] sm:h-[430px] lg:h-[480px]",
-  "h-[340px] sm:h-[400px] lg:h-[435px] mt-4 sm:mt-6",
-  "h-[375px] sm:h-[450px] lg:h-[500px]",
-  "h-[350px] sm:h-[415px] lg:h-[455px] mt-3 sm:mt-4",
-];
-
 function matchesGalleryFilter(
   project: ProjectItem,
   filter: GalleryFilter
@@ -289,16 +282,13 @@ export function ProjectsSection({
         project.category === "WEDDING TEASERS";
 
       const isNativeVertical = project.aspectRatio === "9:16";
-      const heightClasses =
-        VARIED_CARD_HEIGHTS[idx % VARIED_CARD_HEIGHTS.length];
 
       return (
         <article
           key={`${duplicateCopy ? "dup" : "main"}-${activeCategory}-${project.id}-${idx}`}
           aria-hidden={duplicateCopy || undefined}
           data-cursor={hasVideo ? "play" : "view"}
-          style={{ transformStyle: "preserve-3d" }}
-          className={`group relative flex aspect-[9/16] w-[205px] shrink-0 flex-col justify-end overflow-hidden rounded-3xl border border-white/15 bg-[#181A20] shadow-[0_24px_60px_rgba(0,0,0,0.65)] transition-all duration-500 ease-out hover:z-20 hover:-translate-y-2 hover:scale-[1.045] hover:border-white/50 sm:w-[250px] lg:w-[275px] ${heightClasses}`}
+          className="group relative flex aspect-[9/16] w-[205px] shrink-0 flex-col justify-end overflow-hidden rounded-2xl border border-white/15 bg-[#181A20] shadow-[0_14px_36px_rgba(0,0,0,0.45)] transition-colors duration-200 hover:z-20 hover:border-white/55 sm:w-[245px] lg:w-[270px]"
         >
           {/* Video Thumbnail Layer */}
           {hasVideo ? (
@@ -330,24 +320,22 @@ export function ProjectsSection({
                 alt={duplicateCopy ? "" : project.title}
                 fill
                 sizes="(max-width: 640px) 210px, 280px"
-                className={`transition-transform duration-700 ease-out group-hover:scale-105 ${
-                  isNativeVertical ? "object-cover" : "object-contain p-3"
-                }`}
+                className={isNativeVertical ? "object-cover" : "object-contain p-3"}
               />
 
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101114] via-[#101114]/25 to-[#101114]/45 transition-opacity duration-300 group-hover:opacity-90" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101114] via-[#101114]/25 to-[#101114]/45" />
 
               <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
                 <span className="rounded-full border border-white/15 bg-[#101114]/85 px-2.5 py-1 font-[family-name:var(--font-space-grotesk)] text-[10px] font-medium uppercase tracking-[0.12em] text-[#FFFFFF] backdrop-blur-sm">
                   {project.aspectRatio}
                 </span>
-                <span className="rounded-full border border-white/25 bg-[#FFFFFF] px-2.5 py-1 font-[family-name:var(--font-space-grotesk)] text-[10px] font-semibold uppercase tracking-[0.14em] text-[#101114] opacity-0 transition-all duration-300 group-hover:opacity-100">
+                <span className="rounded-full border border-white/25 bg-[#FFFFFF] px-2.5 py-1 font-[family-name:var(--font-space-grotesk)] text-[10px] font-semibold uppercase tracking-[0.14em] text-[#101114] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                   PLAY
                 </span>
               </div>
 
               <div className="absolute inset-0 flex items-center justify-center">
-                <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/40 bg-[#101114]/80 text-[#FFFFFF] opacity-85 backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:border-[#FFFFFF] group-hover:bg-[#FFFFFF] group-hover:text-[#101114] group-hover:opacity-100">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/40 bg-[#101114]/85 text-[#FFFFFF] transition-colors duration-200 group-hover:border-[#FFFFFF] group-hover:bg-[#FFFFFF] group-hover:text-[#101114]">
                   <Play className="ml-0.5 h-5 w-5 fill-current" />
                 </span>
               </div>
@@ -430,7 +418,7 @@ export function ProjectsSection({
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-10 lg:flex-row lg:items-end">
           <div>
-            <RevealOnScroll variant="depth">
+            <RevealOnScroll variant="fade">
               <span className="inline-flex items-center gap-2 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.2em] text-[#A1A1AA]">
                 <span className="h-px w-6 bg-white/50" />
                 SELECTED WORK
@@ -439,15 +427,16 @@ export function ProjectsSection({
                 PORTFOLIO GALLERY
               </h2>
             </RevealOnScroll>
-            <RevealOnScroll delayMs={90} variant="depth">
+            <RevealOnScroll delayMs={90} variant="fade">
               <p className="mt-3 max-w-2xl text-base text-[#A1A1AA]">
-                Continuous 3D film-strip reel of 9:16 cards. Hover or swipe to
-                pause, then click any video to watch.
+                Smooth looping horizontal showcase of vertical 9:16 portfolio
+                cards. Hover or swipe to pause, then click any video to open
+                full-screen playback.
               </p>
             </RevealOnScroll>
           </div>
 
-          <RevealOnScroll delayMs={120} variant="depth">
+          <RevealOnScroll delayMs={120} variant="fade">
             <div className="flex flex-wrap items-center gap-3">
               <div className="inline-flex items-center gap-3 border-b border-white/15 pb-2 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.14em] text-[#A1A1AA]">
                 <Film className="h-3.5 w-3.5 text-[#FFFFFF]" />
@@ -515,7 +504,7 @@ export function ProjectsSection({
         </div>
       </div>
 
-      {/* Full-bleed Seamless 3D Film-Strip Showcase (Auto-scrolls on desktop/tablet/mobile + touch-swipe interactive) */}
+      {/* Full-bleed Seamless Horizontal Film-Strip Showcase (Flat, clean cards; auto-scrolls on desktop/tablet/mobile + touch-swipe interactive) */}
       <div
         onMouseEnter={() => {
           hoverPausedRef.current = true;
@@ -534,7 +523,7 @@ export function ProjectsSection({
         onTouchEnd={handleTouchEnd}
         onTouchCancel={handleTouchEnd}
         style={{ touchAction: "pan-y" }}
-        className="perspective-stage filmstrip-stage relative mt-10 w-full overflow-x-clip py-6 select-none"
+        className="filmstrip-stage relative mt-10 w-full overflow-x-clip py-4 select-none"
       >
         <div
           aria-hidden="true"
