@@ -15,6 +15,7 @@ import { Navbar } from "./Navbar";
 import { ScrollProgress } from "./ScrollProgress";
 import { HeroSection } from "./HeroSection";
 import { AboutSection } from "./AboutSection";
+import { CertificatesSection } from "./CertificatesSection";
 import { CollaborationsSection } from "./CollaborationsSection";
 import { ShowreelSection } from "./ShowreelSection";
 import { ToolsSection } from "./ToolsSection";
@@ -88,6 +89,7 @@ export function PortfolioApp({ visitor, content }: PortfolioAppProps) {
             qualities={whyWorkWithMeData}
           />
           <AboutSection config={siteConfig} />
+          <CertificatesSection />
           <CollaborationsSection config={siteConfig} />
           <ToolsSection />
           <ServicesSection services={servicesData} />
