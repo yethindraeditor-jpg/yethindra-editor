@@ -107,10 +107,15 @@ export function ProjectsSection({
   const offsetRef = useRef(0);
   const hoverPausedRef = useRef(false);
   const touchPausedRef = useRef(false);
+  const modalOpenRef = useRef(false);
   const touchStartRef = useRef<{ x: number; y: number; swiping: boolean } | null>(
     null
   );
   const didTouchDragRef = useRef(false);
+
+  useEffect(() => {
+    modalOpenRef.current = Boolean(selectedProjectId);
+  }, [selectedProjectId]);
 
   const connectedCount = useMemo(
     () =>
@@ -170,7 +175,12 @@ export function ProjectsSection({
       if (track && firstHalf) {
         const halfWidth = firstHalf.offsetWidth;
         if (halfWidth > 0) {
-          if (!stripPaused && !hoverPausedRef.current && !touchPausedRef.current) {
+          if (
+            !stripPaused &&
+            !hoverPausedRef.current &&
+            !touchPausedRef.current &&
+            !modalOpenRef.current
+          ) {
             offsetRef.current += speedPxPerSec * dt;
           }
           offsetRef.current =

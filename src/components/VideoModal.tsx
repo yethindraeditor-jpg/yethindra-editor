@@ -59,114 +59,101 @@ export function VideoModal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={project.title}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#101114]/92 p-4 backdrop-blur-xl sm:p-6"
-      onClick={onClose}
+      aria-label={`Full-screen player: ${project.title}`}
+      className="animate-page-enter fixed inset-0 z-[80] flex h-[100svh] w-screen flex-col justify-between bg-[#08090B] text-[#FFFFFF]"
     >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="relative flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#FFFFFF]/25 bg-[#181A20] shadow-2xl"
-      >
-        {/* Modal Header */}
-        <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4">
-          <div className="min-w-0 pr-2">
-            <p className="font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.16em] text-[#FFFFFF]">
-              {project.category} • {project.aspectRatio}
-            </p>
-            <h3 className="truncate font-[family-name:var(--font-montserrat)] text-lg font-bold text-[#FFFFFF] sm:text-xl">
-              {project.title}
-            </h3>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-2">
-            <Link
-              href={`/projects/${project.id}`}
-              className="hidden items-center gap-1.5 rounded-full border border-white/15 bg-[#101114] px-3 py-1.5 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium text-[#A1A1AA] transition hover:border-[#FFFFFF] hover:text-[#FFFFFF] sm:inline-flex"
-            >
-              Project Page
-              <ExternalLink className="h-3 w-3" />
-            </Link>
-            <button
-              type="button"
-              onClick={onPrev}
-              aria-label="Previous project"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#101114] text-[#A1A1AA] transition hover:border-[#FFFFFF] hover:text-[#FFFFFF]"
-            >
-              <ArrowLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={onNext}
-              aria-label="Next project"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#101114] text-[#A1A1AA] transition hover:border-[#FFFFFF] hover:text-[#FFFFFF]"
-            >
-              <ArrowRight className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close video modal"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#101114] text-[#A1A1AA] transition hover:border-[#FFFFFF] hover:text-[#FFFFFF]"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
+      {/* Top Full-Screen Theater Header */}
+      <header className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-[#101114]/95 px-4 py-3 sm:px-6">
+        <div className="min-w-0 pr-2">
+          <p className="font-[family-name:var(--font-space-grotesk)] text-[10px] font-medium uppercase tracking-[0.16em] text-[#A1A1AA] sm:text-[11px]">
+            {project.category} • {project.aspectRatio}
+          </p>
+          <h3 className="truncate font-[family-name:var(--font-montserrat)] text-sm font-bold text-[#FFFFFF] sm:text-lg">
+            {project.title}
+          </h3>
         </div>
 
-        {/* Modal Body */}
-        <div className="overflow-y-auto p-4 sm:p-6">
-          <div className="overflow-hidden rounded-xl border border-white/10">
-            <VideoPlayerStage
-              title={project.title}
-              thumbnailUrl={project.thumbnailUrl}
-              googleDriveUrl={project.googleDriveUrl}
-              videoUrl={project.videoUrl}
-              aspectRatio={project.aspectRatio}
-              autoPlay
-              compactControls
-              missingTitle={
-                project.category === "WEDDING FILMS" ||
-                project.category === "WEDDING TEASERS"
-                  ? "Private Wedding Footage"
-                  : "Video Unavailable"
-              }
-              missingMessage={
-                project.category === "WEDDING FILMS" ||
-                project.category === "WEDDING TEASERS"
-                  ? "Wedding films and teasers are kept private out of respect for client privacy. Reach out via WhatsApp or email to request a private viewing link."
-                  : "This video is currently unavailable for embedded playback."
-              }
-            />
-          </div>
+        <div className="flex shrink-0 items-center gap-2">
+          <Link
+            href={`/projects/${project.id}`}
+            onClick={onClose}
+            className="hidden items-center gap-1.5 rounded-full border border-white/15 bg-[#181A20] px-3.5 py-2 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium text-[#A1A1AA] transition hover:border-[#FFFFFF] hover:text-[#FFFFFF] sm:inline-flex"
+          >
+            Project Page
+            <ExternalLink className="h-3 w-3" />
+          </Link>
 
-          <div className="mt-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div>
-              <p className="text-sm leading-relaxed text-[#A1A1AA]">
-                {project.description}
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {project.deliverables.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-white/12 bg-[#101114] px-3 py-1 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium text-[#A1A1AA]"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
+          <button
+            type="button"
+            onClick={onPrev}
+            aria-label="Previous project"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#181A20] text-[#A1A1AA] transition hover:border-[#FFFFFF] hover:text-[#FFFFFF]"
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </button>
 
-            <button
-              type="button"
-              onClick={() => onBookSimilar(project)}
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#FFFFFF] px-6 py-3 font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-[0.14em] text-[#101114] transition hover:bg-[#FFFFFF]"
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              Request Similar Edit
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={onNext}
+            aria-label="Next project"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#181A20] text-[#A1A1AA] transition hover:border-[#FFFFFF] hover:text-[#FFFFFF]"
+          >
+            <ArrowRight className="h-4 w-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close full-screen video player"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/30 bg-[#FFFFFF] px-3.5 font-[family-name:var(--font-space-grotesk)] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#101114] transition hover:bg-[#E4E4E7]"
+          >
+            <X className="h-4 w-4" />
+            <span className="hidden sm:inline">Close</span>
+          </button>
         </div>
+      </header>
+
+      {/* Centered Full-Screen Player Stage (Preserves 9:16 & 16:9 Aspect Ratios) */}
+      <div className="flex min-h-0 flex-1 flex-col">
+        <VideoPlayerStage
+          title={project.title}
+          thumbnailUrl={project.thumbnailUrl}
+          googleDriveUrl={project.googleDriveUrl}
+          videoUrl={project.videoUrl}
+          aspectRatio={project.aspectRatio}
+          autoPlay
+          compactControls
+          theaterMode
+          missingTitle={
+            project.category === "WEDDING FILMS" ||
+            project.category === "WEDDING TEASERS"
+              ? "Private Wedding Footage"
+              : "Video Unavailable"
+          }
+          missingMessage={
+            project.category === "WEDDING FILMS" ||
+            project.category === "WEDDING TEASERS"
+              ? "Wedding films and teasers are kept private out of respect for client privacy. Reach out via WhatsApp or email to request a private viewing link."
+              : "This video is currently unavailable for embedded playback."
+          }
+        />
       </div>
+
+      {/* Compact Footer Strip */}
+      <footer className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#101114] px-4 py-3 sm:px-6">
+        <p className="line-clamp-1 max-w-2xl text-xs text-[#A1A1AA] sm:text-sm">
+          {project.description}
+        </p>
+
+        <button
+          type="button"
+          onClick={() => onBookSimilar(project)}
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-white/25 bg-[#181A20] px-4 py-2 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.14em] text-[#FFFFFF] transition hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#101114]"
+        >
+          <Sparkles className="h-3.5 w-3.5" />
+          Request Similar Edit
+        </button>
+      </footer>
     </div>,
     document.body
   );
