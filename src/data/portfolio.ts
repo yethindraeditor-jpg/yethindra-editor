@@ -122,13 +122,13 @@ export const siteConfig = {
       "With 3 months of hands-on experience in freelance video editing and visual creation, I craft reels, commercial promotions, AI visuals, and motion graphics designed for clarity and impact.",
     ],
     targetClients: [
-      "Brands and businesses",
-      "Content creators",
+      "Brands and Businesses",
+      "Content Creators",
       "YouTubers",
       "Influencers",
-      "Event organizers",
-      "Educational institutions",
-      "Creative agencies",
+      "Event Organizers",
+      "Educational Institutions",
+      "Creative Agencies",
     ],
   },
 

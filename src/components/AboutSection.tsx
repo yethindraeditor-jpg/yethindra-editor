@@ -116,28 +116,6 @@ export function AboutSection({ config }: AboutSectionProps) {
                 </RevealOnScroll>
               ))}
             </div>
-
-            <RevealOnScroll delayMs={180} variant="depth" className="mt-14">
-              <div className="border-t border-white/10 pt-8">
-                <p className="font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.18em] text-[#FFFFFF]">
-                  WHO I COLLABORATE WITH
-                </p>
-                <p className="mt-2 text-sm text-[#A1A1AA]">
-                  Freelance / remote video editing tailored for:
-                </p>
-                <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
-                  {about.targetClients.map((client) => (
-                    <div
-                      key={client}
-                      className="flex items-center gap-3 border-b border-white/[0.08] pb-3 text-sm font-medium text-[#FFFFFF]"
-                    >
-                      <span className="h-px w-4 bg-white/45" />
-                      <span>{client}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </RevealOnScroll>
           </div>
         </div>
       </div>

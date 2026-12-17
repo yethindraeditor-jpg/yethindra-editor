@@ -15,6 +15,7 @@ import { Navbar } from "./Navbar";
 import { ScrollProgress } from "./ScrollProgress";
 import { HeroSection } from "./HeroSection";
 import { AboutSection } from "./AboutSection";
+import { CollaborationsSection } from "./CollaborationsSection";
 import { ShowreelSection } from "./ShowreelSection";
 import { ToolsSection } from "./ToolsSection";
 import { ProjectsSection } from "./ProjectsSection";
@@ -78,6 +79,7 @@ export function PortfolioApp({ visitor, content }: PortfolioAppProps) {
             onOpenShowreelPreview={() => setShowreelModalOpen(true)}
           />
           <AboutSection config={siteConfig} />
+          <CollaborationsSection config={siteConfig} />
           <ToolsSection />
           <ShowreelSection config={siteConfig} />
           <ProjectsSection
