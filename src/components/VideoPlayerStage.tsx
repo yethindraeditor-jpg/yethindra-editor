@@ -28,6 +28,7 @@ interface VideoPlayerStageProps {
   missingMessage?: string;
   compactControls?: boolean;
   theaterMode?: boolean;
+  onBackdropClick?: () => void;
 }
 
 interface WebkitFullscreenVideo extends HTMLVideoElement {
@@ -51,6 +52,7 @@ function VideoPlayerStageInner({
   missingMessage = "No public Google Drive link, YouTube link, or MP4 source is configured for this video yet.",
   compactControls = false,
   theaterMode = false,
+  onBackdropClick,
 }: VideoPlayerStageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<WebkitFullscreenVideo>(null);
@@ -197,15 +199,15 @@ function VideoPlayerStageInner({
   // Strict original aspect ratio preserved inside centered stage (9:16 portrait or 16:9 widescreen)
   const stageBoxClass = isFullscreen
     ? isVertical
-      ? "aspect-[9/16] h-[calc(100svh-84px)] max-w-[92vw]"
+      ? "aspect-[9/16] h-[min(calc(100svh-84px),calc(92vw*16/9))] max-w-[92vw]"
       : "aspect-video w-[min(96vw,calc((100svh-84px)*16/9))]"
     : theaterMode
       ? isVertical
         ? "aspect-[9/16] w-[min(88vw,calc(70svh*9/16))]"
         : "aspect-video w-[min(94vw,1160px,calc(70svh*16/9))]"
       : isVertical
-        ? "aspect-[9/16] max-h-[70vh] max-w-[360px]"
-        : "aspect-video";
+        ? "aspect-[9/16] w-full max-h-[70vh] max-w-[360px]"
+        : "aspect-video w-full";
 
   // Append enablejsapi=1 for YouTube embeds so Play/Volume/Mute API commands work when supported
   const embedSrc =
@@ -228,12 +230,17 @@ function VideoPlayerStageInner({
     >
       {/* Dark Theater Centered Video Canvas */}
       <div
+        onClick={(e) => {
+          if (e.target === e.currentTarget && !isFullscreen) {
+            onBackdropClick?.();
+          }
+        }}
         className={`flex w-full items-center justify-center bg-[#08090B] ${
           isFullscreen || theaterMode ? "flex-1 px-3 py-3 sm:px-6 sm:py-4" : ""
         }`}
       >
         <div
-          className={`relative mx-auto w-full overflow-hidden rounded-xl border border-white/10 bg-[#050507] shadow-[0_24px_80px_rgba(0,0,0,0.85)] ${stageBoxClass}`}
+          className={`relative mx-auto overflow-hidden rounded-xl border border-white/10 bg-[#050507] shadow-[0_24px_80px_rgba(0,0,0,0.85)] ${stageBoxClass}`}
         >
           {parsed.kind === "empty" ? (
             <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[#101114] p-6 text-center">

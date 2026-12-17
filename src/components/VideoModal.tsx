@@ -124,6 +124,7 @@ export function VideoModal({
           autoPlay
           compactControls
           theaterMode
+          onBackdropClick={onClose}
           missingTitle={
             project.category === "WEDDING FILMS" ||
             project.category === "WEDDING TEASERS"
