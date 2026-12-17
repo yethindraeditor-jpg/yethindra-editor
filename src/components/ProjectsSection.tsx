@@ -146,9 +146,6 @@ export function ProjectsSection({
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const hasOddFeatureSpan =
-    filteredProjects.length > 1 && filteredProjects.length % 2 === 1;
-
   return (
     <section
       id="projects"
@@ -168,8 +165,9 @@ export function ProjectsSection({
             </RevealOnScroll>
             <RevealOnScroll delayMs={90} variant="depth">
               <p className="mt-3 max-w-2xl text-base text-[#A1A1AA]">
-                Explore edits by category in a responsive cinema grid across
-                widescreen 16:9 and vertical 9:16 formats.
+                Vertical 9:16 portfolio showcase grid organized by category
+                while preserving each film&apos;s authentic playback aspect
+                ratio.
               </p>
             </RevealOnScroll>
           </div>
@@ -217,8 +215,8 @@ export function ProjectsSection({
           })}
         </div>
 
-        {/* Responsive 3D Video Grid (No horizontal scrolling strip) */}
-        <div className="mt-10 grid gap-8 lg:grid-cols-2">
+        {/* Clean Responsive Vertical 9:16 Video Grid (1 col mobile, 2 cols tablet, 3 cols desktop; no horizontal scroll) */}
+        <div className="mt-10 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {filteredProjects.map((project, idx) => {
             const resolved = resolveVideoSource(
               project.googleDriveUrl,
@@ -231,21 +229,21 @@ export function ProjectsSection({
               project.category === "WEDDING FILMS" ||
               project.category === "WEDDING TEASERS";
 
-            const isLeadSpan = hasOddFeatureSpan && idx === 0;
+            const isNativeVertical = project.aspectRatio === "9:16";
 
             return (
               <RevealOnScroll
                 key={`${activeCategory}-${project.id}`}
-                delayMs={(idx % 2) * 80}
+                delayMs={(idx % 3) * 70}
                 variant="depth"
-                className={`h-full ${isLeadSpan ? "lg:col-span-2" : ""}`}
+                className="h-full"
               >
                 <Tilt3DCard maxTilt={5} className="group h-full rounded-2xl">
                   <article
                     data-cursor={hasVideo ? "play" : "view"}
                     className="animate-card-enter flex h-full flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#181A20] shadow-[0_20px_50px_rgba(0,0,0,0.45)] transition-colors duration-300 group-hover:border-white/35"
                   >
-                    {/* Video Preview Stage */}
+                    {/* Vertical Portrait 9:16 Card Stage (Original thumbnail aspect ratio preserved via object-contain, zero stretch/crop) */}
                     {hasVideo ? (
                       <button
                         type="button"
@@ -255,24 +253,30 @@ export function ProjectsSection({
                           setSelectedProjectId(project.id);
                         }}
                         aria-label={`Play ${project.title}`}
-                        className={`relative w-full overflow-hidden bg-[#101114] text-left focus:outline-none ${
-                          isLeadSpan
-                            ? "aspect-video lg:aspect-[21/9]"
-                            : "aspect-video"
-                        }`}
+                        className="relative aspect-[9/16] w-full overflow-hidden bg-[#101114] text-left focus:outline-none"
                       >
+                        {/* Soft ambient frame blur for 16:9 posters seated inside 9:16 portrait card */}
+                        {!isNativeVertical && (
+                          <Image
+                            src={project.thumbnailUrl}
+                            alt=""
+                            fill
+                            aria-hidden="true"
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                            className="scale-110 object-cover opacity-20 blur-xl"
+                          />
+                        )}
+
                         <Image
                           src={project.thumbnailUrl}
                           alt={project.title}
                           fill
-                          sizes={
-                            isLeadSpan
-                              ? "(max-width: 1024px) 100vw, 1280px"
-                              : "(max-width: 1024px) 100vw, 620px"
-                          }
-                          className="animate-image-reveal object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                          className={`animate-image-reveal transition-transform duration-700 ease-out group-hover:scale-[1.03] ${
+                            isNativeVertical ? "object-cover" : "object-contain p-3"
+                          }`}
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#101114]/85 via-[#101114]/25 to-transparent transition-opacity duration-300 group-hover:opacity-75" />
+                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101114]/90 via-transparent to-[#101114]/30 transition-opacity duration-300 group-hover:opacity-80" />
 
                         <div className="absolute inset-0 flex items-center justify-center">
                           <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/35 bg-[#101114]/85 text-[#FFFFFF] backdrop-blur-sm transition-all duration-300 group-hover:scale-110 group-hover:border-[#FFFFFF] group-hover:bg-[#FFFFFF] group-hover:text-[#101114]">
@@ -280,7 +284,7 @@ export function ProjectsSection({
                           </span>
                         </div>
 
-                        <div className="absolute bottom-4 left-4 flex items-center gap-2">
+                        <div className="absolute top-4 left-4 flex items-center gap-2">
                           <span className="rounded bg-[#101114]/90 px-2.5 py-1 font-[family-name:var(--font-space-grotesk)] text-[10px] font-medium uppercase tracking-[0.14em] text-[#FFFFFF]">
                             {project.aspectRatio}
                           </span>
@@ -293,17 +297,18 @@ export function ProjectsSection({
                         </div>
                       </button>
                     ) : (
-                      /* Private or unavailable video — NO fake play button */
-                      <div className="relative aspect-video w-full overflow-hidden bg-[#101114]">
+                      /* Private or unavailable video — 9:16 portrait stage, NO fake play button */
+                      <div className="relative aspect-[9/16] w-full overflow-hidden bg-[#101114]">
                         <Image
                           src={project.thumbnailUrl}
                           alt={project.title}
                           fill
-                          className="animate-image-reveal object-cover opacity-20 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                          className="animate-image-reveal object-contain p-3 opacity-25 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#101114] via-[#101114]/55 to-[#101114]/35" />
 
-                        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 px-4 text-center">
+                        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2.5 px-5 text-center">
                           <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-[#181A20] text-[#A1A1AA]">
                             <VideoOff className="h-5 w-5" />
                           </span>
