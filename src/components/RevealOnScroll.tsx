@@ -6,14 +6,14 @@ interface RevealOnScrollProps {
   children: React.ReactNode;
   className?: string;
   delayMs?: number;
-  variant?: "up" | "fade";
+  variant?: "up" | "fade" | "depth";
 }
 
 export function RevealOnScroll({
   children,
   className = "",
   delayMs = 0,
-  variant = "up",
+  variant = "depth",
 }: RevealOnScrollProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -47,14 +47,20 @@ export function RevealOnScroll({
   }, []);
 
   const hiddenClass =
-    variant === "fade" ? "opacity-0" : "opacity-0 translate-y-5";
+    variant === "fade"
+      ? "opacity-0"
+      : variant === "up"
+        ? "opacity-0 translate-y-5"
+        : "opacity-0 [transform:perspective(1000px)_translate3d(0,22px,-28px)_rotateX(5deg)]";
 
   return (
     <div
       ref={ref}
       style={{ transitionDelay: `${delayMs}ms` }}
-      className={`transition-[opacity,transform] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${
-        isVisible ? "opacity-100 translate-y-0" : `${hiddenClass} will-change-transform`
+      className={`transition-[opacity,transform] duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none ${
+        isVisible
+          ? "opacity-100 [transform:perspective(1000px)_translate3d(0,0,0)_rotateX(0deg)]"
+          : `${hiddenClass} will-change-transform`
       } ${className}`}
     >
       {children}

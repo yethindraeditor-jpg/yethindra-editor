@@ -1,13 +1,11 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-burgundy-deep: #250D16;
-  --color-burgundy-mid: #32131E;
-  --color-burgundy-section: #461827;
-  --color-ivory: #F4EEE7;
-  --color-ivory-muted: #C9B9B0;
-  --color-rose-accent: #B7838F;
-  --color-rose-hover: #D6A6B0;
+  --color-obsidian: #101114;
+  --color-surface: #181A20;
+  --color-surface-elevated: #20232B;
+  --color-ink-primary: #FFFFFF;
+  --color-ink-secondary: #A1A1AA;
   --font-display: var(--font-montserrat), system-ui, sans-serif;
   --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
   --font-label: var(--font-space-grotesk), system-ui, sans-serif;
@@ -16,19 +14,19 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #250D16;
-    color: #F4EEE7;
+    background-color: #101114;
+    color: #FFFFFF;
   }
 
   body {
-    background-color: #250D16;
-    color: #F4EEE7;
+    background-color: #101114;
+    color: #FFFFFF;
     font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
   }
 
   section[id] {
-    scroll-margin-top: 76px;
+    scroll-margin-top: 88px;
   }
 
   h1,
@@ -39,8 +37,8 @@
   }
 
   ::selection {
-    background-color: rgba(183, 131, 143, 0.35);
-    color: #F4EEE7;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
   }
 
   a:focus-visible,
@@ -48,35 +46,35 @@
   input:focus-visible,
   textarea:focus-visible,
   select:focus-visible {
-    outline: 2px solid #D6A6B0;
+    outline: 2px solid #FFFFFF;
     outline-offset: 2px;
   }
 }
 
-/* Custom sleek burgundy scrollbar */
+/* Custom neutral dark scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #250D16;
+  background: #101114;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #461827;
+  background: #2A2D36;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #B7838F;
+  background: #A1A1AA;
 }
 
 /* Subtle 35mm film grain overlay */
 .film-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
 }
 
-/* Page entrance transition */
+/* 3D depth & cinema keyframes */
 @keyframes pageFadeIn {
   from {
     opacity: 0;
@@ -86,21 +84,21 @@
   }
 }
 
-@keyframes cinemaFadeIn {
+@keyframes cinemaFadeIn3D {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: perspective(1000px) translate3d(0, 18px, -36px) rotateX(6deg);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg);
   }
 }
 
 @keyframes imageZoomFade {
   from {
     opacity: 0;
-    transform: scale(1.04);
+    transform: scale(1.05);
   }
   to {
     opacity: 1;
@@ -108,14 +106,36 @@
   }
 }
 
+@keyframes subtleFloat3D {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 8px);
+  }
+}
+
+@keyframes introWordmark3D {
+  from {
+    opacity: 0;
+    letter-spacing: 0.34em;
+    transform: perspective(1200px) translate3d(0, 14px, -110px) rotateX(16deg) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0.1em;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
 @keyframes subtlePulseLine {
   0%, 100% {
-    opacity: 0.4;
+    opacity: 0.45;
     transform: translateY(0);
   }
   50% {
     opacity: 1;
-    transform: translateY(4px);
+    transform: translateY(5px);
   }
 }
 
@@ -124,19 +144,31 @@
 }
 
 .animate-card-enter {
-  animation: cinemaFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: cinemaFadeIn3D 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-hero-enter {
-  animation: cinemaFadeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: cinemaFadeIn3D 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-intro-3d {
+  animation: introWordmark3D 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-image-reveal {
-  animation: imageZoomFade 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: imageZoomFade 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float-3d {
+  animation: subtleFloat3D 5.5s ease-in-out infinite;
 }
 
 .animate-scroll-cue {
   animation: subtlePulseLine 2.2s ease-in-out infinite;
+}
+
+.perspective-stage {
+  perspective: 1200px;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -153,7 +185,9 @@
   .animate-page-enter,
   .animate-card-enter,
   .animate-hero-enter,
+  .animate-intro-3d,
   .animate-image-reveal,
+  .animate-float-3d,
   .animate-scroll-cue {
     animation: none !important;
   }

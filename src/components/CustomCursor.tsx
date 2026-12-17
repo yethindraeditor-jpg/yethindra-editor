@@ -6,6 +6,7 @@ type CursorMode = "default" | "play" | "view" | "interactive";
 
 export function CustomCursor() {
   const ringRef = useRef<HTMLDivElement>(null);
+  const trailRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -33,6 +34,8 @@ export function CustomCursor() {
     let targetY = window.innerHeight / 2;
     let ringX = targetX;
     let ringY = targetY;
+    let trailX = targetX;
+    let trailY = targetY;
     let rafId = 0;
 
     let activeMagneticEl: HTMLElement | null = null;
@@ -66,7 +69,6 @@ export function CustomCursor() {
 
       updateMode(e.target);
 
-      // Subtle magnetic shift on opt-in buttons
       const magEl =
         e.target instanceof Element
           ? (e.target.closest("[data-magnetic]") as HTMLElement | null)
@@ -82,7 +84,9 @@ export function CustomCursor() {
         const rect = magEl.getBoundingClientRect();
         const relX = (e.clientX - (rect.left + rect.width / 2)) * 0.14;
         const relY = (e.clientY - (rect.top + rect.height / 2)) * 0.14;
-        magEl.style.transform = `translate3d(${relX.toFixed(1)}px, ${relY.toFixed(1)}px, 0)`;
+        magEl.style.transform = `perspective(700px) translate3d(${relX.toFixed(
+          1
+        )}px, ${relY.toFixed(1)}px, 6px)`;
       }
     };
 
@@ -95,10 +99,20 @@ export function CustomCursor() {
     };
 
     const animateRing = () => {
-      ringX += (targetX - ringX) * 0.18;
-      ringY += (targetY - ringY) * 0.18;
+      ringX += (targetX - ringX) * 0.2;
+      ringY += (targetY - ringY) * 0.2;
+      trailX += (targetX - trailX) * 0.1;
+      trailY += (targetY - trailY) * 0.1;
+
       if (ringRef.current) {
-        ringRef.current.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0) translate(-50%, -50%)`;
+        ringRef.current.style.transform = `translate3d(${ringX.toFixed(
+          1
+        )}px, ${ringY.toFixed(1)}px, 0) translate(-50%, -50%)`;
+      }
+      if (trailRef.current) {
+        trailRef.current.style.transform = `translate3d(${trailX.toFixed(
+          1
+        )}px, ${trailY.toFixed(1)}px, 0) translate(-50%, -50%)`;
       }
       rafId = requestAnimationFrame(animateRing);
     };
@@ -123,10 +137,10 @@ export function CustomCursor() {
 
   const isTagged = mode === "play" || mode === "view";
   const ringSize = isTagged
-    ? "h-14 w-14 border-[#D6A6B0] bg-[#B7838F]/25"
+    ? "h-16 w-16 border-[#FFFFFF] bg-[#181A20]/85 backdrop-blur-sm"
     : mode === "interactive"
-      ? "h-10 w-10 border-[#D6A6B0]/85 bg-[#B7838F]/10"
-      : "h-7 w-7 border-[#B7838F]/60 bg-transparent";
+      ? "h-11 w-11 border-white/80 bg-white/10"
+      : "h-8 w-8 border-white/45 bg-transparent";
 
   return (
     <div
@@ -135,19 +149,26 @@ export function CustomCursor() {
         visible ? "opacity-100" : "opacity-0"
       }`}
     >
+      {/* Subtle minimal outer trail */}
+      <div
+        ref={trailRef}
+        className="fixed left-0 top-0 h-12 w-12 rounded-full border border-white/12 transition-opacity duration-200"
+      />
+      {/* Main follower ring */}
       <div
         ref={ringRef}
-        className={`fixed left-0 top-0 flex items-center justify-center rounded-full border shadow-[0_0_24px_rgba(183,131,143,0.32)] transition-[width,height,background-color,border-color] duration-200 ease-out ${ringSize}`}
+        className={`fixed left-0 top-0 flex items-center justify-center rounded-full border shadow-[0_0_24px_rgba(255,255,255,0.16)] transition-[width,height,background-color,border-color] duration-200 ease-out ${ringSize}`}
       >
         {isTagged && (
-          <span className="font-[family-name:var(--font-space-grotesk)] text-[9px] font-semibold uppercase tracking-[0.16em] text-[#F4EEE7]">
+          <span className="font-[family-name:var(--font-space-grotesk)] text-[9px] font-semibold uppercase tracking-[0.16em] text-[#FFFFFF]">
             {mode === "play" ? "PLAY" : "VIEW"}
           </span>
         )}
       </div>
+      {/* Small central dot */}
       <div
         ref={dotRef}
-        className={`fixed left-0 top-0 h-1.5 w-1.5 rounded-full bg-[#D6A6B0] transition-opacity duration-150 ${
+        className={`fixed left-0 top-0 h-1.5 w-1.5 rounded-full bg-[#FFFFFF] transition-opacity duration-150 ${
           isTagged ? "opacity-0" : "opacity-100"
         }`}
       />

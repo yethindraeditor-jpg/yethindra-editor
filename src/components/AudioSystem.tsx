@@ -22,13 +22,13 @@ import {
 type SfxKind = "click" | "play" | "whoosh" | "chime";
 
 interface StudioAudioContextValue {
-  soundEnabled: boolean;
+  musicEnabled: boolean;
   musicPlaying: boolean;
   sfxEnabled: boolean;
   mutedAll: boolean;
   volume: number;
-  toggleSound: () => void;
-  toggleMusic: () => void;
+  toggleMusicEnabled: () => void;
+  toggleMusicPlayPause: () => void;
   toggleSfx: () => void;
   toggleMuteAll: () => void;
   setVolume: (next: number) => void;
@@ -36,13 +36,13 @@ interface StudioAudioContextValue {
 }
 
 const StudioAudioContext = createContext<StudioAudioContextValue>({
-  soundEnabled: false,
+  musicEnabled: false,
   musicPlaying: false,
-  sfxEnabled: true,
+  sfxEnabled: false,
   mutedAll: false,
   volume: 0.35,
-  toggleSound: () => {},
-  toggleMusic: () => {},
+  toggleMusicEnabled: () => {},
+  toggleMusicPlayPause: () => {},
   toggleSfx: () => {},
   toggleMuteAll: () => {},
   setVolume: () => {},
@@ -65,9 +65,10 @@ export function StudioAudioProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const [soundEnabled, setSoundEnabled] = useState(false);
+  // Default ALL audio OFF per specification
+  const [musicEnabled, setMusicEnabled] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
-  const [sfxEnabled, setSfxEnabled] = useState(true);
+  const [sfxEnabled, setSfxEnabled] = useState(false);
   const [mutedAll, setMutedAll] = useState(false);
   const [volume, setVolumeState] = useState(0.35);
   const [panelOpen, setPanelOpen] = useState(false);
@@ -75,6 +76,7 @@ export function StudioAudioProvider({
   const ctxRef = useRef<AudioContext | null>(null);
   const nodesRef = useRef<AmbientNodes | null>(null);
   const musicActiveRef = useRef(false);
+  const lastSfxAtRef = useRef(0);
 
   const ensureAudioGraph = useCallback(() => {
     if (typeof window === "undefined") return null;
@@ -106,45 +108,20 @@ export function StudioAudioProvider({
       sfxGain.connect(masterGain);
       masterGain.connect(ctx.destination);
 
-      let activeOscillators: OscillatorNode[] = [];
-      let activeTimer: ReturnType<typeof setInterval> | null = null;
-
-      const stopMusic = () => {
-        musicActiveRef.current = false;
-        if (activeTimer) {
-          clearInterval(activeTimer);
-          activeTimer = null;
-        }
-        const now = ctx.currentTime;
-        musicGain.gain.cancelScheduledValues(now);
-        musicGain.gain.setTargetAtTime(0, now, 0.25);
-
-        const toStop = activeOscillators;
-        activeOscillators = [];
-        setTimeout(() => {
-          for (const osc of toStop) {
-            try {
-              osc.stop();
-              osc.disconnect();
-            } catch {
-              // Ignore already stopped oscillators
-            }
-          }
-        }, 450);
-      };
-
       nodesRef.current = {
         masterGain,
         musicGain,
         sfxGain,
-        stopMusic,
+        stopMusic: () => {
+          musicActiveRef.current = false;
+        },
       };
     }
 
     return { ctx, nodes: nodesRef.current };
   }, []);
 
-  // Original generative cinematic warm burgundy ambient instrumental pad (Web Audio API, no vocals, zero overlapping tracks)
+  // Original generative cinematic ambient pad + subtle soft piano notes (Web Audio API, single-track lock)
   const startAmbientMusic = useCallback(() => {
     const graph = ensureAudioGraph();
     if (!graph) return;
@@ -155,44 +132,42 @@ export function StudioAudioProvider({
 
     const padFilter = ctx.createBiquadFilter();
     padFilter.type = "lowpass";
-    padFilter.frequency.value = 420;
-    padFilter.Q.value = 1.2;
+    padFilter.frequency.value = 460;
+    padFilter.Q.value = 1.0;
     padFilter.connect(nodes.musicGain);
 
-    // Subtle slow filter swell
     const lfo = ctx.createOscillator();
     const lfoGain = ctx.createGain();
-    lfo.frequency.value = 0.08;
-    lfoGain.gain.value = 160;
+    lfo.frequency.value = 0.07;
+    lfoGain.gain.value = 140;
     lfo.connect(lfoGain);
     lfoGain.connect(padFilter.frequency);
     lfo.start();
 
-    // Lush warm cinematic minor-9th chord voicing (D2, A2, F3, A3, E4)
-    const freqs = [73.42, 110.0, 174.61, 220.0, 329.63];
-    const oscList: OscillatorNode[] = [lfo];
-
-    freqs.forEach((freq, idx) => {
-      const osc = ctx.createOscillator();
-      const oscGain = ctx.createGain();
-      osc.type = idx < 2 ? "sine" : "triangle";
-      osc.frequency.value = freq;
-      osc.detune.value = idx % 2 === 0 ? -4 : 4;
-      oscGain.gain.value = idx === 0 ? 0.22 : 0.09;
-      osc.connect(oscGain);
-      oscGain.connect(padFilter);
-      osc.start();
-      oscList.push(osc);
-    });
-
-    // Periodic gentle harmonic shimmer chord shifts
     const chords = [
       [73.42, 110.0, 174.61, 220.0, 329.63], // Dm9
       [65.41, 98.0, 164.81, 196.0, 293.66], // C6/9
       [58.27, 87.31, 146.83, 174.61, 261.63], // Bbmaj9
       [55.0, 82.41, 130.81, 164.81, 246.94], // Am9
     ];
+    const pianoNotes = [440.0, 392.0, 349.23, 329.63, 293.66, 523.25];
+    const oscList: OscillatorNode[] = [lfo];
+
+    chords[0].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const oscGain = ctx.createGain();
+      osc.type = idx < 2 ? "sine" : "triangle";
+      osc.frequency.value = freq;
+      osc.detune.value = idx % 2 === 0 ? -3 : 3;
+      oscGain.gain.value = idx === 0 ? 0.2 : 0.085;
+      osc.connect(oscGain);
+      oscGain.connect(padFilter);
+      osc.start();
+      oscList.push(osc);
+    });
+
     let chordIndex = 0;
+    let pianoIndex = 0;
 
     const chordTimer = setInterval(() => {
       if (!musicActiveRef.current) return;
@@ -202,17 +177,45 @@ export function StudioAudioProvider({
       for (let i = 0; i < targetChord.length; i++) {
         const osc = oscList[i + 1];
         if (osc) {
-          osc.frequency.setTargetAtTime(targetChord[i], now, 1.4);
+          osc.frequency.setTargetAtTime(targetChord[i], now, 1.5);
         }
       }
-    }, 9000);
+    }, 8500);
 
-    const stopAll = () => {
+    // Sparse felt piano texture notes
+    const pianoTimer = setInterval(() => {
+      if (!musicActiveRef.current) return;
+      const freq = pianoNotes[pianoIndex % pianoNotes.length];
+      pianoIndex += 1;
+      const now = ctx.currentTime;
+      const noteOsc = ctx.createOscillator();
+      const noteFilter = ctx.createBiquadFilter();
+      const noteEnv = ctx.createGain();
+
+      noteOsc.type = "triangle";
+      noteOsc.frequency.setValueAtTime(freq, now);
+      noteFilter.type = "lowpass";
+      noteFilter.frequency.setValueAtTime(1100, now);
+
+      noteEnv.gain.setValueAtTime(0.001, now);
+      noteEnv.gain.linearRampToValueAtTime(0.11, now + 0.04);
+      noteEnv.gain.exponentialRampToValueAtTime(0.0008, now + 2.8);
+
+      noteOsc.connect(noteFilter);
+      noteFilter.connect(noteEnv);
+      noteEnv.connect(nodes.musicGain);
+
+      noteOsc.start(now);
+      noteOsc.stop(now + 2.9);
+    }, 3800);
+
+    nodes.stopMusic = () => {
       musicActiveRef.current = false;
       clearInterval(chordTimer);
+      clearInterval(pianoTimer);
       const now = ctx.currentTime;
       nodes.musicGain.gain.cancelScheduledValues(now);
-      nodes.musicGain.gain.setTargetAtTime(0, now, 0.25);
+      nodes.musicGain.gain.setTargetAtTime(0, now, 0.22);
       setTimeout(() => {
         for (const osc of oscList) {
           try {
@@ -228,36 +231,48 @@ export function StudioAudioProvider({
         } catch {
           // Ignore
         }
-      }, 450);
+      }, 420);
     };
 
-    nodes.stopMusic = stopAll;
     const now = ctx.currentTime;
     nodes.musicGain.gain.cancelScheduledValues(now);
     nodes.musicGain.gain.setTargetAtTime(0.32, now, 0.65);
   }, [ensureAudioGraph]);
 
-  // Keep masterGain & sfxGain synced to state
   useEffect(() => {
     const graph = nodesRef.current;
     const ctx = ctxRef.current;
     if (!graph || !ctx) return;
 
     const now = ctx.currentTime;
-    const effectiveMaster = soundEnabled && !mutedAll ? volume : 0;
-    graph.masterGain.gain.setTargetAtTime(effectiveMaster, now, 0.08);
-    graph.sfxGain.gain.setTargetAtTime(sfxEnabled ? 0.45 : 0, now, 0.05);
+    const anyAudioActive = (musicEnabled || sfxEnabled) && !mutedAll;
+    graph.masterGain.gain.setTargetAtTime(
+      anyAudioActive ? volume : 0,
+      now,
+      0.08
+    );
+    graph.sfxGain.gain.setTargetAtTime(
+      sfxEnabled && !mutedAll ? 0.45 : 0,
+      now,
+      0.05
+    );
 
-    if (!soundEnabled || mutedAll || !musicPlaying) {
+    if (!musicEnabled || !musicPlaying || mutedAll) {
       if (musicActiveRef.current) {
         graph.stopMusic();
       }
-    } else if (soundEnabled && !mutedAll && musicPlaying && !musicActiveRef.current) {
+    } else if (!musicActiveRef.current) {
       startAmbientMusic();
     }
-  }, [soundEnabled, mutedAll, musicPlaying, sfxEnabled, volume, startAmbientMusic]);
+  }, [
+    musicEnabled,
+    musicPlaying,
+    sfxEnabled,
+    mutedAll,
+    volume,
+    startAmbientMusic,
+  ]);
 
-  // Stop audio when navigating away / tab hidden / unmount
   useEffect(() => {
     const handleVisibility = () => {
       if (document.hidden && nodesRef.current && musicActiveRef.current) {
@@ -279,7 +294,11 @@ export function StudioAudioProvider({
 
   const playSfx = useCallback(
     (kind: SfxKind) => {
-      if (!soundEnabled || mutedAll || !sfxEnabled) return;
+      if (!sfxEnabled || mutedAll) return;
+      const nowMs = Date.now();
+      if (nowMs - lastSfxAtRef.current < 55) return; // Prevent overlapping spam
+      lastSfxAtRef.current = nowMs;
+
       const graph = ensureAudioGraph();
       if (!graph) return;
       const { ctx, nodes } = graph;
@@ -308,14 +327,13 @@ export function StudioAudioProvider({
         osc.stop(now + 0.19);
       } else if (kind === "whoosh") {
         osc.type = "sine";
-        osc.frequency.setValueAtTime(160, now);
-        osc.frequency.exponentialRampToValueAtTime(90, now + 0.22);
-        env.gain.setValueAtTime(0.09, now);
+        osc.frequency.setValueAtTime(175, now);
+        osc.frequency.exponentialRampToValueAtTime(92, now + 0.22);
+        env.gain.setValueAtTime(0.085, now);
         env.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
         osc.start(now);
         osc.stop(now + 0.25);
       } else {
-        // Soft intro chime
         osc.type = "sine";
         osc.frequency.setValueAtTime(440, now);
         osc.frequency.exponentialRampToValueAtTime(587.33, now + 0.35);
@@ -325,31 +343,31 @@ export function StudioAudioProvider({
         osc.stop(now + 0.44);
       }
     },
-    [soundEnabled, mutedAll, sfxEnabled, ensureAudioGraph]
+    [sfxEnabled, mutedAll, ensureAudioGraph]
   );
 
-  const toggleSound = useCallback(() => {
-    const next = !soundEnabled;
+  const toggleMusicEnabled = useCallback(() => {
+    const next = !musicEnabled;
     if (next) {
       ensureAudioGraph();
       setMutedAll(false);
-      setSoundEnabled(true);
+      setMusicEnabled(true);
       setMusicPlaying(true);
       startAmbientMusic();
     } else {
-      setSoundEnabled(false);
+      setMusicEnabled(false);
       setMusicPlaying(false);
       if (nodesRef.current && musicActiveRef.current) {
         nodesRef.current.stopMusic();
       }
     }
-  }, [soundEnabled, ensureAudioGraph, startAmbientMusic]);
+  }, [musicEnabled, ensureAudioGraph, startAmbientMusic]);
 
-  const toggleMusic = useCallback(() => {
+  const toggleMusicPlayPause = useCallback(() => {
     ensureAudioGraph();
-    if (!soundEnabled) {
-      setSoundEnabled(true);
+    if (!musicEnabled) {
       setMutedAll(false);
+      setMusicEnabled(true);
       setMusicPlaying(true);
       startAmbientMusic();
       return;
@@ -366,12 +384,21 @@ export function StudioAudioProvider({
       }
       return next;
     });
-  }, [soundEnabled, mutedAll, ensureAudioGraph, startAmbientMusic]);
+  }, [musicEnabled, mutedAll, ensureAudioGraph, startAmbientMusic]);
 
   const toggleSfx = useCallback(() => {
-    ensureAudioGraph();
-    setSfxEnabled((prev) => !prev);
-  }, [ensureAudioGraph]);
+    const graph = ensureAudioGraph();
+    setMutedAll(false);
+    setSfxEnabled((prev) => {
+      const next = !prev;
+      if (next && graph) {
+        const { ctx, nodes } = graph;
+        nodes.masterGain.gain.setTargetAtTime(volume, ctx.currentTime, 0.04);
+        nodes.sfxGain.gain.setTargetAtTime(0.45, ctx.currentTime, 0.04);
+      }
+      return next;
+    });
+  }, [ensureAudioGraph, volume]);
 
   const toggleMuteAll = useCallback(() => {
     setMutedAll((prev) => {
@@ -383,24 +410,36 @@ export function StudioAudioProvider({
     });
   }, []);
 
-  const setVolume = useCallback((next: number) => {
-    const clamped = Math.max(0, Math.min(1, next));
-    setVolumeState(clamped);
-    if (clamped > 0 && mutedAll) {
-      setMutedAll(false);
-    }
-  }, [mutedAll]);
+  const setVolume = useCallback(
+    (next: number) => {
+      const clamped = Math.max(0, Math.min(1, next));
+      setVolumeState(clamped);
+      if (clamped > 0 && mutedAll) {
+        setMutedAll(false);
+      }
+    },
+    [mutedAll]
+  );
+
+  const isMusicActive = musicEnabled && musicPlaying && !mutedAll;
+  const musicStatusLabel = mutedAll
+    ? "Muted All"
+    : isMusicActive
+      ? "Playing: Cinematic Ambient"
+      : musicEnabled
+        ? "Paused"
+        : "Music: OFF";
 
   return (
     <StudioAudioContext.Provider
       value={{
-        soundEnabled,
+        musicEnabled,
         musicPlaying,
         sfxEnabled,
         mutedAll,
         volume,
-        toggleSound,
-        toggleMusic,
+        toggleMusicEnabled,
+        toggleMusicPlayPause,
         toggleSfx,
         toggleMuteAll,
         setVolume,
@@ -409,62 +448,95 @@ export function StudioAudioProvider({
     >
       {children}
 
-      {/* Floating Accessible Studio Audio Console */}
+      {/* Floating Neutral Dark Studio Audio Console */}
       <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2 sm:bottom-6 sm:right-6">
         {panelOpen && (
           <div
             role="dialog"
-            aria-label="Studio audio and sound controls"
-            className="w-72 rounded-xl border border-[#B7838F]/30 bg-[#32131E]/95 p-4 text-[#F4EEE7] shadow-2xl backdrop-blur-xl"
+            aria-label="Studio background music and sound effect controls"
+            className="w-80 rounded-2xl border border-white/15 bg-[#181A20]/95 p-4 text-[#FFFFFF] shadow-[0_24px_60px_rgba(0,0,0,0.7)] backdrop-blur-xl"
           >
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <div>
-                <p className="font-[family-name:var(--font-space-grotesk)] text-[10px] font-medium uppercase tracking-[0.16em] text-[#B7838F]">
-                  Studio Audio Console
+                <p className="font-[family-name:var(--font-space-grotesk)] text-[10px] font-medium uppercase tracking-[0.16em] text-[#A1A1AA]">
+                  Studio Audio Controls
                 </p>
-                <p className="mt-0.5 text-xs text-[#C9B9B0]">
-                  Ambient Sound &amp; UI Feedback
+                <p
+                  className="mt-0.5 font-[family-name:var(--font-space-grotesk)] text-xs font-medium text-[#FFFFFF]"
+                  aria-live="polite"
+                >
+                  {musicStatusLabel}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setPanelOpen(false)}
-                aria-label="Close audio panel"
-                className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-[#250D16] text-[#C9B9B0] transition hover:border-[#D6A6B0] hover:text-[#F4EEE7]"
+                aria-label="Close audio controls"
+                className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-[#101114] text-[#A1A1AA] transition hover:border-white/50 hover:text-[#FFFFFF]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
             </div>
 
             <div className="mt-3.5 space-y-3">
-              {/* Master Sound ON/OFF & Mute All */}
+              {/* Row 1: MUSIC ON/OFF + Play/Pause */}
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
-                  onClick={toggleSound}
-                  aria-pressed={soundEnabled}
+                  onClick={toggleMusicEnabled}
+                  aria-pressed={musicEnabled}
                   className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.1em] transition ${
-                    soundEnabled
-                      ? "bg-[#B7838F] text-[#250D16]"
-                      : "border border-white/15 bg-[#250D16] text-[#C9B9B0] hover:border-[#D6A6B0] hover:text-[#F4EEE7]"
+                    musicEnabled && !mutedAll
+                      ? "bg-[#FFFFFF] text-[#101114]"
+                      : "border border-white/15 bg-[#101114] text-[#A1A1AA] hover:border-white/45 hover:text-[#FFFFFF]"
                   }`}
                 >
-                  {soundEnabled ? (
-                    <Volume2 className="h-3.5 w-3.5" />
+                  <Music className="h-3.5 w-3.5" />
+                  {musicEnabled ? "Music ON" : "Music OFF"}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={toggleMusicPlayPause}
+                  aria-pressed={isMusicActive}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-[#101114] px-3 py-2 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.1em] text-[#FFFFFF] transition hover:border-white/45 hover:bg-[#22252E]"
+                >
+                  {isMusicActive ? (
+                    <>
+                      <Pause className="h-3 w-3" /> Pause
+                    </>
                   ) : (
-                    <VolumeX className="h-3.5 w-3.5" />
+                    <>
+                      <Play className="h-3 w-3" /> Play
+                    </>
                   )}
-                  {soundEnabled ? "Sound ON" : "Sound OFF"}
+                </button>
+              </div>
+
+              {/* Row 2: Independent SFX ON/OFF + Mute All */}
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={toggleSfx}
+                  aria-pressed={sfxEnabled && !mutedAll}
+                  className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.1em] transition ${
+                    sfxEnabled && !mutedAll
+                      ? "bg-[#FFFFFF] text-[#101114]"
+                      : "border border-white/15 bg-[#101114] text-[#A1A1AA] hover:border-white/45 hover:text-[#FFFFFF]"
+                  }`}
+                >
+                  <Sparkles className="h-3 w-3" />
+                  {sfxEnabled ? "SFX ON" : "SFX OFF"}
                 </button>
 
                 <button
                   type="button"
                   onClick={toggleMuteAll}
                   aria-pressed={mutedAll}
-                  className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.1em] transition ${
+                  className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.1em] transition ${
                     mutedAll
-                      ? "border border-[#D6A6B0] bg-[#461827] text-[#F4EEE7]"
-                      : "border border-white/15 bg-[#250D16] text-[#C9B9B0] hover:border-[#D6A6B0] hover:text-[#F4EEE7]"
+                      ? "border-white bg-[#262933] text-[#FFFFFF]"
+                      : "border-white/15 bg-[#101114] text-[#A1A1AA] hover:border-white/45 hover:text-[#FFFFFF]"
                   }`}
                 >
                   <VolumeX className="h-3.5 w-3.5" />
@@ -472,49 +544,11 @@ export function StudioAudioProvider({
                 </button>
               </div>
 
-              {/* Independent Music Play/Pause & SFX Toggle */}
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={toggleMusic}
-                  aria-pressed={musicPlaying && soundEnabled && !mutedAll}
-                  className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.1em] transition ${
-                    musicPlaying && soundEnabled && !mutedAll
-                      ? "border-[#D6A6B0] bg-[#461827] text-[#F4EEE7]"
-                      : "border-white/15 bg-[#250D16] text-[#C9B9B0] hover:border-[#D6A6B0] hover:text-[#F4EEE7]"
-                  }`}
-                >
-                  {musicPlaying && soundEnabled && !mutedAll ? (
-                    <>
-                      <Pause className="h-3 w-3" /> Pause Music
-                    </>
-                  ) : (
-                    <>
-                      <Play className="h-3 w-3" /> Play Music
-                    </>
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={toggleSfx}
-                  aria-pressed={sfxEnabled}
-                  className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.1em] transition ${
-                    sfxEnabled
-                      ? "border-[#B7838F]/55 bg-[#461827] text-[#F4EEE7]"
-                      : "border-white/15 bg-[#250D16] text-[#C9B9B0] hover:border-[#D6A6B0]"
-                  }`}
-                >
-                  <Sparkles className="h-3 w-3 text-[#D6A6B0]" />
-                  {sfxEnabled ? "SFX ON" : "SFX OFF"}
-                </button>
-              </div>
-
-              {/* Master Volume Slider */}
-              <div className="rounded-lg border border-white/10 bg-[#250D16] px-3 py-2.5">
-                <div className="flex items-center justify-between font-[family-name:var(--font-space-grotesk)] text-[10px] uppercase tracking-[0.14em] text-[#C9B9B0]">
+              {/* Row 3: Master Volume Slider */}
+              <div className="rounded-lg border border-white/10 bg-[#101114] px-3 py-2.5">
+                <div className="flex items-center justify-between font-[family-name:var(--font-space-grotesk)] text-[10px] uppercase tracking-[0.14em] text-[#A1A1AA]">
                   <label htmlFor="studio-volume-slider">Volume</label>
-                  <span className="text-[#F4EEE7]">
+                  <span className="text-[#FFFFFF]">
                     {Math.round((mutedAll ? 0 : volume) * 100)}%
                   </span>
                 </div>
@@ -525,14 +559,13 @@ export function StudioAudioProvider({
                   max={100}
                   value={Math.round(volume * 100)}
                   onChange={(e) => setVolume(Number(e.target.value) / 100)}
-                  className="mt-2 h-1.5 w-full cursor-pointer accent-[#B7838F]"
+                  className="mt-2 h-1.5 w-full cursor-pointer accent-[#FFFFFF]"
                 />
               </div>
 
-              <p className="text-[10px] leading-relaxed text-[#C9B9B0]">
-                <Music className="mr-1 inline h-3 w-3 text-[#B7838F]" />
-                Original ambient instrumental synth. Starts silent until you
-                enable sound.
+              <p className="text-[10px] leading-relaxed text-[#A1A1AA]">
+                Original ambient &amp; soft piano soundscape. Default OFF until
+                activated.
               </p>
             </div>
           </div>
@@ -541,24 +574,24 @@ export function StudioAudioProvider({
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={toggleSound}
-            aria-label={soundEnabled && !mutedAll ? "Turn studio sound off" : "Turn studio sound on"}
+            onClick={toggleMusicEnabled}
+            aria-label={isMusicActive ? "Turn studio music off" : "Turn studio music on"}
             className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.14em] shadow-xl backdrop-blur-xl transition ${
-              soundEnabled && !mutedAll
-                ? "border-[#D6A6B0]/70 bg-[#461827]/95 text-[#F4EEE7]"
-                : "border-white/15 bg-[#32131E]/95 text-[#C9B9B0] hover:border-[#B7838F] hover:text-[#F4EEE7]"
+              isMusicActive || (sfxEnabled && !mutedAll)
+                ? "border-white/60 bg-[#FFFFFF] text-[#101114]"
+                : "border-white/15 bg-[#181A20]/92 text-[#A1A1AA] hover:border-white/45 hover:text-[#FFFFFF]"
             }`}
           >
-            {soundEnabled && !mutedAll ? (
-              <Volume2 className="h-3.5 w-3.5 text-[#D6A6B0]" />
+            {isMusicActive ? (
+              <Volume2 className="h-3.5 w-3.5" />
             ) : (
-              <VolumeX className="h-3.5 w-3.5 text-[#B7838F]" />
+              <VolumeX className="h-3.5 w-3.5" />
             )}
             <span>
               {mutedAll
                 ? "Muted"
-                : soundEnabled
-                  ? "Sound ON"
+                : isMusicActive
+                  ? "Music ON"
                   : "Sound OFF"}
             </span>
           </button>
@@ -567,8 +600,8 @@ export function StudioAudioProvider({
             type="button"
             onClick={() => setPanelOpen((prev) => !prev)}
             aria-expanded={panelOpen}
-            aria-label="Open audio mixer controls"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#32131E]/95 text-[#C9B9B0] shadow-xl backdrop-blur-xl transition hover:border-[#D6A6B0] hover:text-[#F4EEE7]"
+            aria-label="Open studio audio controls"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#181A20]/92 text-[#A1A1AA] shadow-xl backdrop-blur-xl transition hover:border-white/50 hover:text-[#FFFFFF]"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
           </button>

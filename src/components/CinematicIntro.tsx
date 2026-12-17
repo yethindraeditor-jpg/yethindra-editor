@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { Film, SkipForward } from "lucide-react";
+import { useStudioAudio } from "./AudioSystem";
+import { Scene3DBackdrop } from "./Scene3DBackdrop";
 
-const INTRO_STORAGE_KEY = "ye_cinematic_intro_seen_v1";
+const INTRO_STORAGE_KEY = "ye_cinematic_3d_intro_seen_v1";
 
 interface CinematicIntroProps {
   brandName: string;
@@ -11,6 +13,7 @@ interface CinematicIntroProps {
 }
 
 export function CinematicIntro({ brandName, tagline }: CinematicIntroProps) {
+  const { playSfx } = useStudioAudio();
   const [visible, setVisible] = useState(false);
   const [fadingOut, setFadingOut] = useState(false);
 
@@ -30,7 +33,7 @@ export function CinematicIntro({ brandName, tagline }: CinematicIntroProps) {
     const startTimer = setTimeout(() => setVisible(true), 0);
     const fadeTimer = setTimeout(() => {
       setFadingOut(true);
-    }, 1750);
+    }, 1850);
     const doneTimer = setTimeout(() => {
       try {
         window.sessionStorage.setItem(INTRO_STORAGE_KEY, "1");
@@ -38,7 +41,7 @@ export function CinematicIntro({ brandName, tagline }: CinematicIntroProps) {
         // Ignore storage restriction
       }
       setVisible(false);
-    }, 2250);
+    }, 2350);
 
     return () => {
       clearTimeout(startTimer);
@@ -48,6 +51,7 @@ export function CinematicIntro({ brandName, tagline }: CinematicIntroProps) {
   }, []);
 
   const handleSkip = () => {
+    playSfx("whoosh");
     try {
       window.sessionStorage.setItem(INTRO_STORAGE_KEY, "1");
     } catch {
@@ -62,44 +66,49 @@ export function CinematicIntro({ brandName, tagline }: CinematicIntroProps) {
   return (
     <div
       role="region"
-      aria-label="Cinematic studio opening"
-      className={`fixed inset-0 z-[75] flex flex-col items-center justify-center bg-[#250D16] px-6 text-center transition-opacity duration-500 ease-out ${
-        fadingOut ? "pointer-events-none opacity-0" : "opacity-100"
+      aria-label="Cinematic 3D studio opening"
+      className={`fixed inset-0 z-[75] flex flex-col items-center justify-center overflow-hidden bg-[#101114] px-6 text-center transition-[opacity,transform] duration-500 ease-out ${
+        fadingOut
+          ? "pointer-events-none scale-105 opacity-0"
+          : "scale-100 opacity-100"
       }`}
     >
-      <div className="film-grain pointer-events-none absolute inset-0 opacity-60" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(183,131,143,0.16),transparent_62%)]"
-      />
+      <div className="pointer-events-none absolute inset-0">
+        <Scene3DBackdrop density={54} />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.08),transparent_60%)]"
+        />
+        <div className="film-grain absolute inset-0 opacity-50" />
+      </div>
 
-      <div className="relative z-10 flex max-w-2xl flex-col items-center">
-        <div className="animate-hero-enter flex h-12 w-12 items-center justify-center rounded-full border border-[#B7838F]/50 bg-[#32131E] text-[#D6A6B0]">
+      <div className="perspective-stage relative z-10 flex max-w-3xl flex-col items-center">
+        <div className="animate-hero-enter flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-[#181A20] text-[#FFFFFF] shadow-[0_0_40px_rgba(255,255,255,0.12)]">
           <Film className="h-5 w-5" />
         </div>
 
         <p
           style={{ animationDelay: "120ms" }}
-          className="animate-hero-enter mt-6 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.32em] text-[#B7838F]"
+          className="animate-hero-enter mt-6 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.34em] text-[#A1A1AA]"
         >
-          STUDIO REEL PRESENTATION
+          PRODUCTION STUDIO PRESENTATION
         </p>
 
         <h2
-          style={{ animationDelay: "220ms" }}
-          className="animate-hero-enter mt-4 font-[family-name:var(--font-montserrat)] text-3xl font-extrabold uppercase tracking-[0.08em] text-[#F4EEE7] sm:text-5xl"
+          style={{ animationDelay: "210ms" }}
+          className="animate-intro-3d mt-4 font-[family-name:var(--font-montserrat)] text-3xl font-extrabold uppercase tracking-[0.1em] text-[#FFFFFF] sm:text-5xl lg:text-6xl"
         >
           {brandName}
         </h2>
 
         <div
-          style={{ animationDelay: "320ms" }}
-          className="animate-hero-enter mt-5 h-px w-20 bg-[#B7838F]/60"
+          style={{ animationDelay: "340ms" }}
+          className="animate-hero-enter mt-6 h-px w-24 bg-white/30"
         />
 
         <p
-          style={{ animationDelay: "400ms" }}
-          className="animate-hero-enter mt-5 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.22em] text-[#C9B9B0] sm:text-sm"
+          style={{ animationDelay: "420ms" }}
+          className="animate-hero-enter mt-5 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.24em] text-[#A1A1AA] sm:text-sm"
         >
           {tagline}
         </p>
@@ -107,10 +116,10 @@ export function CinematicIntro({ brandName, tagline }: CinematicIntroProps) {
         <button
           type="button"
           onClick={handleSkip}
-          className="mt-10 inline-flex items-center gap-2 rounded-full border border-[#B7838F]/45 bg-[#32131E] px-5 py-2.5 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.16em] text-[#F4EEE7] transition hover:border-[#D6A6B0] hover:bg-[#461827]"
+          className="mt-10 inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#181A20] px-5 py-2.5 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.16em] text-[#FFFFFF] transition hover:border-white/50 hover:bg-[#22252D]"
         >
           <span>Skip Intro</span>
-          <SkipForward className="h-3.5 w-3.5 text-[#D6A6B0]" />
+          <SkipForward className="h-3.5 w-3.5 text-[#A1A1AA]" />
         </button>
       </div>
     </div>

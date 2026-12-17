@@ -97,27 +97,29 @@ export const siteConfig = {
     { label: "WORK", href: "#projects" },
     { label: "TOOLS", href: "#tools" },
     { label: "SERVICES", href: "#services" },
+    { label: "PROCESS", href: "#process" },
     { label: "CONTACT", href: "#contact" },
   ],
 
   hero: {
     brandLabel: "Yethindra Editor",
-    headline: "CRAFTING VISUALS THAT LEAVE AN IMPRESSION.",
+    headline: "WE TURN RAW FOOTAGE INTO VISUAL STORIES.",
+    secondaryHeadline: "CRAFTING VISUALS THAT LEAVE AN IMPRESSION.",
     subtitle: "VISUAL STORIES. CRAFTED WITH INTENTION.",
     supportingText:
-      "Freelance Video Editor & Visual Creator in Hyderabad crafting engaging reels, promotional ads, AI visuals, and cinematic edits.",
+      "Freelance Video Editor & Visual Creator based in Hyderabad creating cinematic reels, promotional ads, AI visuals, and polished brand stories.",
     primaryCta: { label: "EXPLORE MY WORK", href: "#projects" },
-    secondaryCta: { label: "LET'S WORK TOGETHER", href: "#contact" },
+    secondaryCta: { label: "START A PROJECT", href: "#contact" },
     backgroundImage: "/images/thumb-brand.jpg",
     profileImage: "/images/profile.webp",
   },
 
   about: {
     eyebrow: "ABOUT ME",
-    headline: "ABOUT ME",
+    headline: "BEHIND THE FRAMES.",
     paragraphs: [
       "I create engaging visual content through video editing, storytelling, color grading and creative visuals. My focus is to transform ideas into polished videos that connect with audiences.",
-      "With 3 months of hands-on experience in freelance video editing and visual creation from Hyderabad, I work carefully across reels, commercial promotions, AI visuals, and motion polish.",
+      "With 3 months of hands-on experience in freelance video editing and visual creation, I craft reels, commercial promotions, AI visuals, and motion graphics designed for clarity and impact.",
     ],
     targetClients: [
       "Brands and businesses",

@@ -77,7 +77,7 @@ export default function RootLayout({
       lang="en"
       className={`${montserrat.variable} ${dmSans.variable} ${spaceGrotesk.variable} dark`}
     >
-      <body className="min-h-screen bg-[#250D16] font-sans text-[#F4EEE7] antialiased selection:bg-[#B7838F]/35 selection:text-[#F4EEE7]">
+      <body className="min-h-screen bg-[#101114] font-sans text-[#FFFFFF] antialiased selection:bg-white/20 selection:text-[#FFFFFF]">
         {children}
       </body>
     </html>

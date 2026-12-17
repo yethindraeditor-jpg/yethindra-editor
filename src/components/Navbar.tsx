@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Lock, LogOut, Menu, Shield, X } from "lucide-react";
+import { ArrowUpRight, Lock, LogOut, Menu, Shield, X } from "lucide-react";
 import { siteConfig as defaultSiteConfig, type SiteConfig } from "@/data/portfolio";
 import type { AuthSessionUser } from "@/lib/auth";
 import { useStudioAudio } from "./AudioSystem";
@@ -23,7 +23,7 @@ export function Navbar({ visitor, config }: NavbarProps) {
   const [loggingOut, setLoggingOut] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 28);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -72,7 +72,7 @@ export function Navbar({ visitor, config }: NavbarProps) {
     try {
       await fetch("/api/auth/logout", { method: "POST" });
     } catch {
-      // Proceed to redirect even if network request fails
+      // Proceed even if network error
     }
     setMobileOpen(false);
     router.push("/");
@@ -81,33 +81,30 @@ export function Navbar({ visitor, config }: NavbarProps) {
   };
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-out ${
-        scrolled
-          ? "border-b border-white/10 bg-[#250D16]/94 py-3.5 shadow-[0_12px_36px_rgba(12,3,7,0.55)] backdrop-blur-xl"
-          : "bg-[#250D16]/80 py-5 backdrop-blur-md"
-      }`}
-    >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+      {/* Floating Rounded Studio Pill Navigation Bar */}
+      <div
+        className={`pointer-events-auto mx-auto flex max-w-7xl items-center justify-between rounded-full border px-4 transition-all duration-300 ease-out sm:px-6 ${
+          scrolled
+            ? "border-white/18 bg-[#181A20]/94 py-2.5 shadow-[0_18px_50px_rgba(0,0,0,0.65)] backdrop-blur-xl"
+            : "border-white/12 bg-[#181A20]/80 py-3 shadow-[0_12px_36px_rgba(0,0,0,0.45)] backdrop-blur-lg"
+        }`}
+      >
         <Link
           href="/#top"
-          onClick={() => playSfx("click")}
-          className="group flex items-center focus:outline-none"
+          onClick={() => playSfx("whoosh")}
+          className="group flex items-center gap-2.5 focus:outline-none"
           aria-label={siteConfig.brandName}
         >
-          <span className="flex flex-col leading-none">
-            <span className="font-[family-name:var(--font-montserrat)] text-sm font-bold uppercase tracking-[0.12em] text-[#F4EEE7] transition-colors duration-200 group-hover:text-[#D6A6B0] sm:text-base">
-              {siteConfig.brandName}
-            </span>
-            <span className="mt-1 font-[family-name:var(--font-space-grotesk)] text-[10px] font-medium uppercase tracking-[0.18em] text-[#C9B9B0]">
-              Visual Creator
-            </span>
+          <span className="h-2 w-2 rounded-full bg-[#FFFFFF] transition-transform duration-300 group-hover:scale-125" />
+          <span className="font-[family-name:var(--font-montserrat)] text-xs font-extrabold uppercase tracking-[0.12em] text-[#FFFFFF] sm:text-sm">
+            {siteConfig.brandName}
           </span>
         </Link>
 
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-6 lg:flex"
+          className="hidden items-center gap-1 xl:gap-2 lg:flex"
         >
           {siteConfig.navLinks.map((link) => {
             const isActive = activeHash === link.href;
@@ -115,11 +112,11 @@ export function Navbar({ visitor, config }: NavbarProps) {
               <Link
                 key={link.href}
                 href={`/${link.href}`}
-                onClick={() => playSfx("click")}
-                className={`relative py-1 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.14em] transition-colors duration-200 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-[#B7838F] after:transition-transform after:duration-300 ${
+                onClick={() => playSfx("whoosh")}
+                className={`rounded-full px-3 py-1.5 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.12em] transition-all duration-200 hover:-translate-y-px ${
                   isActive
-                    ? "text-[#F4EEE7] after:scale-x-100"
-                    : "text-[#C9B9B0] after:scale-x-0 hover:text-[#D6A6B0] hover:after:scale-x-100"
+                    ? "bg-[#FFFFFF] text-[#101114]"
+                    : "text-[#A1A1AA] hover:bg-white/[0.06] hover:text-[#FFFFFF]"
                 }`}
               >
                 {link.label}
@@ -128,14 +125,24 @@ export function Navbar({ visitor, config }: NavbarProps) {
           })}
         </nav>
 
-        <div className="hidden items-center gap-2.5 lg:flex">
+        <div className="hidden items-center gap-2 lg:flex">
+          <Link
+            href="/#contact"
+            onClick={() => playSfx("click")}
+            data-magnetic
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#FFFFFF] px-4 py-2 font-[family-name:var(--font-space-grotesk)] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#101114] transition-all duration-200 hover:bg-[#E4E4E7]"
+          >
+            <span>Start a Project</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
+
           <Link
             href="/admin/login"
             onClick={() => playSfx("click")}
             data-magnetic
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#B7838F]/40 bg-[#32131E] px-3.5 py-2 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.12em] text-[#C9B9B0] transition-all duration-200 hover:border-[#D6A6B0] hover:bg-[#461827] hover:text-[#F4EEE7]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#101114] px-3.5 py-2 font-[family-name:var(--font-space-grotesk)] text-[10px] font-medium uppercase tracking-[0.12em] text-[#A1A1AA] transition-all duration-200 hover:border-white/45 hover:text-[#FFFFFF]"
           >
-            <Lock className="h-3 w-3 text-[#B7838F]" />
+            <Lock className="h-3 w-3" />
             <span>Private Studio Access</span>
           </Link>
 
@@ -143,9 +150,9 @@ export function Navbar({ visitor, config }: NavbarProps) {
             <>
               <Link
                 href="/admin"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#D6A6B0]/55 bg-[#461827] px-3 py-2 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.12em] text-[#F4EEE7] transition hover:bg-[#B7838F] hover:text-[#250D16]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-[#101114] px-3 py-2 font-[family-name:var(--font-space-grotesk)] text-[10px] font-medium uppercase tracking-[0.12em] text-[#FFFFFF] transition hover:bg-[#FFFFFF] hover:text-[#101114]"
               >
-                <Shield className="h-3.5 w-3.5" />
+                <Shield className="h-3 w-3" />
                 <span>Admin</span>
               </Link>
 
@@ -154,10 +161,10 @@ export function Navbar({ visitor, config }: NavbarProps) {
                 onClick={handleLogout}
                 disabled={loggingOut}
                 title={`Signed in as ${visitor.email}`}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#32131E] px-3 py-2 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.12em] text-[#C9B9B0] transition hover:border-[#D6A6B0] hover:text-[#F4EEE7] disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#101114] px-3 py-2 font-[family-name:var(--font-space-grotesk)] text-[10px] font-medium uppercase tracking-[0.12em] text-[#A1A1AA] transition hover:border-white/45 hover:text-[#FFFFFF] disabled:opacity-60"
               >
-                <LogOut className="h-3.5 w-3.5 text-[#B7838F]" />
-                <span>{loggingOut ? "Exiting..." : "Logout"}</span>
+                <LogOut className="h-3 w-3" />
+                <span>{loggingOut ? "..." : "Logout"}</span>
               </button>
             </>
           )}
@@ -168,30 +175,30 @@ export function Navbar({ visitor, config }: NavbarProps) {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-[#32131E] text-[#F4EEE7] transition hover:border-[#D6A6B0] lg:hidden"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#101114] text-[#FFFFFF] transition hover:border-white/45 lg:hidden"
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
         </button>
       </div>
 
       {/* Mobile navigation drawer */}
       {mobileOpen && (
-        <div className="animate-page-enter fixed inset-0 top-[68px] z-40 flex flex-col justify-between overflow-y-auto bg-[#250D16]/98 px-6 py-8 backdrop-blur-2xl lg:hidden">
-          <div className="flex flex-col gap-4">
+        <div className="animate-page-enter pointer-events-auto fixed inset-0 top-[68px] z-40 flex flex-col justify-between overflow-y-auto bg-[#101114]/98 px-6 py-8 backdrop-blur-2xl lg:hidden">
+          <div className="flex flex-col gap-3.5">
             {siteConfig.navLinks.map((link, idx) => (
               <Link
                 key={link.href}
                 href={`/${link.href}`}
                 onClick={() => {
-                  playSfx("click");
+                  playSfx("whoosh");
                   setMobileOpen(false);
                 }}
-                className="flex items-baseline justify-between border-b border-white/10 pb-3.5 text-lg font-semibold tracking-wide text-[#F4EEE7] transition hover:text-[#D6A6B0]"
+                className="flex items-baseline justify-between border-b border-white/10 pb-3.5 text-lg font-bold tracking-wide text-[#FFFFFF] transition hover:text-[#A1A1AA]"
               >
-                <span className="font-[family-name:var(--font-montserrat)] text-xl font-bold">
+                <span className="font-[family-name:var(--font-montserrat)] text-xl">
                   {link.label}
                 </span>
-                <span className="font-[family-name:var(--font-space-grotesk)] text-xs font-medium text-[#C9B9B0]">
+                <span className="font-[family-name:var(--font-space-grotesk)] text-xs font-medium text-[#A1A1AA]">
                   0{idx + 1}
                 </span>
               </Link>
@@ -202,17 +209,17 @@ export function Navbar({ visitor, config }: NavbarProps) {
             <Link
               href="/#contact"
               onClick={() => setMobileOpen(false)}
-              className="block w-full rounded-lg bg-[#B7838F] py-3.5 text-center font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-[0.16em] text-[#250D16] transition hover:bg-[#D6A6B0]"
+              className="block w-full rounded-full bg-[#FFFFFF] py-3.5 text-center font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-[0.16em] text-[#101114] transition hover:bg-[#E4E4E7]"
             >
-              Let&apos;s Work Together
+              Start a Project
             </Link>
 
             <Link
               href="/admin/login"
               onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-center gap-2 rounded-lg border border-[#B7838F]/40 bg-[#32131E] py-3 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.14em] text-[#C9B9B0] transition hover:border-[#D6A6B0] hover:text-[#F4EEE7]"
+              className="flex items-center justify-center gap-2 rounded-full border border-white/15 bg-[#181A20] py-3 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.14em] text-[#A1A1AA] transition hover:border-white/45 hover:text-[#FFFFFF]"
             >
-              <Lock className="h-3.5 w-3.5 text-[#B7838F]" />
+              <Lock className="h-3.5 w-3.5" />
               Private Studio Access
             </Link>
 
@@ -221,18 +228,18 @@ export function Navbar({ visitor, config }: NavbarProps) {
                 <Link
                   href="/admin"
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-center gap-2 rounded-lg border border-[#D6A6B0]/50 bg-[#461827] py-3 font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-[0.14em] text-[#F4EEE7]"
+                  className="flex items-center justify-center gap-2 rounded-full border border-white/30 bg-[#181A20] py-3 font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-[0.14em] text-[#FFFFFF]"
                 >
                   <Shield className="h-3.5 w-3.5" />
                   Open Admin Dashboard
                 </Link>
 
-                <div className="flex items-center justify-between gap-3 rounded-lg border border-white/12 bg-[#32131E] px-4 py-3">
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-white/12 bg-[#181A20] px-4 py-3">
                   <div className="min-w-0">
-                    <p className="truncate text-xs font-semibold text-[#F4EEE7]">
+                    <p className="truncate text-xs font-semibold text-[#FFFFFF]">
                       {visitor.fullName}
                     </p>
-                    <p className="truncate text-[11px] text-[#C9B9B0]">
+                    <p className="truncate text-[11px] text-[#A1A1AA]">
                       {visitor.email}
                     </p>
                   </div>
@@ -240,9 +247,9 @@ export function Navbar({ visitor, config }: NavbarProps) {
                     type="button"
                     onClick={handleLogout}
                     disabled={loggingOut}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/15 bg-[#250D16] px-3.5 py-2 font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-[0.12em] text-[#F4EEE7] transition hover:border-[#D6A6B0]"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-[#101114] px-3.5 py-2 font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-[0.12em] text-[#FFFFFF]"
                   >
-                    <LogOut className="h-3.5 w-3.5 text-[#B7838F]" />
+                    <LogOut className="h-3.5 w-3.5" />
                     Logout
                   </button>
                 </div>

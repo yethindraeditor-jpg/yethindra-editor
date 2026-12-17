@@ -75,21 +75,21 @@ export function AdminLoginGate({ adminEmail }: AdminLoginGateProps) {
   };
 
   return (
-    <div className="animate-page-enter flex min-h-screen flex-col justify-between bg-[#250D16] text-[#F4EEE7]">
+    <div className="animate-page-enter flex min-h-screen flex-col justify-between bg-[#101114] text-[#FFFFFF]">
       <header className="border-b border-white/[0.08]">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-5 sm:px-8">
           <div className="flex flex-col leading-none">
-            <span className="font-[family-name:var(--font-montserrat)] text-sm font-bold uppercase tracking-[0.12em] text-[#F4EEE7] sm:text-base">
+            <span className="font-[family-name:var(--font-montserrat)] text-sm font-bold uppercase tracking-[0.12em] text-[#FFFFFF] sm:text-base">
               {siteConfig.brandName}
             </span>
-            <span className="mt-1 font-[family-name:var(--font-space-grotesk)] text-[10px] font-medium uppercase tracking-[0.18em] text-[#D6A6B0]">
+            <span className="mt-1 font-[family-name:var(--font-space-grotesk)] text-[10px] font-medium uppercase tracking-[0.18em] text-[#FFFFFF]">
               Admin Studio Console
             </span>
           </div>
 
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#32131E] px-4 py-2 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.12em] text-[#C9B9B0] transition hover:border-[#D6A6B0] hover:text-[#F4EEE7]"
+            className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-[#181A20] px-4 py-2 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.12em] text-[#A1A1AA] transition hover:border-[#FFFFFF] hover:text-[#FFFFFF]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Portfolio
@@ -98,24 +98,24 @@ export function AdminLoginGate({ adminEmail }: AdminLoginGateProps) {
       </header>
 
       <main className="mx-auto flex w-full max-w-md flex-1 items-center px-5 py-12">
-        <div className="w-full rounded-xl border border-white/12 bg-[#32131E] p-7 sm:p-9">
+        <div className="w-full rounded-xl border border-white/12 bg-[#181A20] p-7 sm:p-9">
           <div className="flex items-center gap-3 border-b border-white/10 pb-5">
-            <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#B7838F]/50 bg-[#461827] text-[#D6A6B0]">
+            <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#FFFFFF]/50 bg-[#181A20] text-[#FFFFFF]">
               <ShieldCheck className="h-5 w-5" />
             </span>
             <div>
-              <p className="font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.18em] text-[#D6A6B0]">
+              <p className="font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.18em] text-[#FFFFFF]">
                 Owner Access Only
               </p>
-              <h1 className="font-[family-name:var(--font-montserrat)] text-2xl font-bold text-[#F4EEE7]">
+              <h1 className="font-[family-name:var(--font-montserrat)] text-2xl font-bold text-[#FFFFFF]">
                 Admin Sign In
               </h1>
             </div>
           </div>
 
-          <p className="mt-5 text-sm leading-relaxed text-[#C9B9B0]">
+          <p className="mt-5 text-sm leading-relaxed text-[#A1A1AA]">
             Sign in with your administrator email (
-            <span className="text-[#F4EEE7]">{adminEmail}</span>) to manage
+            <span className="text-[#FFFFFF]">{adminEmail}</span>) to manage
             portfolio videos, images, services, and website content.
           </p>
 
@@ -123,7 +123,7 @@ export function AdminLoginGate({ adminEmail }: AdminLoginGateProps) {
             <div>
               <label
                 htmlFor="admin-email"
-                className="block font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.12em] text-[#F4EEE7]"
+                className="block font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.12em] text-[#FFFFFF]"
               >
                 Admin Email
               </label>
@@ -134,14 +134,14 @@ export function AdminLoginGate({ adminEmail }: AdminLoginGateProps) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 autoComplete="email"
-                className="mt-2 w-full rounded-lg border border-white/15 bg-[#250D16] px-4 py-3.5 text-sm text-[#F4EEE7] placeholder:text-[#C9B9B0]/60 focus:border-[#D6A6B0] focus:outline-none focus:ring-1 focus:ring-[#B7838F]/45"
+                className="mt-2 w-full rounded-lg border border-white/15 bg-[#101114] px-4 py-3.5 text-sm text-[#FFFFFF] placeholder:text-[#A1A1AA]/60 focus:border-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#FFFFFF]/45"
               />
             </div>
 
             <div>
               <label
                 htmlFor="admin-password"
-                className="block font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.12em] text-[#F4EEE7]"
+                className="block font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.12em] text-[#FFFFFF]"
               >
                 Admin Password
               </label>
@@ -154,13 +154,13 @@ export function AdminLoginGate({ adminEmail }: AdminLoginGateProps) {
                   onChange={(e) => setPassword(e.target.value)}
                   autoComplete="current-password"
                   placeholder="Enter administrator password"
-                  className="w-full rounded-lg border border-white/15 bg-[#250D16] py-3.5 pr-11 pl-4 text-sm text-[#F4EEE7] placeholder:text-[#C9B9B0]/60 focus:border-[#D6A6B0] focus:outline-none focus:ring-1 focus:ring-[#B7838F]/45"
+                  className="w-full rounded-lg border border-white/15 bg-[#101114] py-3.5 pr-11 pl-4 text-sm text-[#FFFFFF] placeholder:text-[#A1A1AA]/60 focus:border-[#FFFFFF] focus:outline-none focus:ring-1 focus:ring-[#FFFFFF]/45"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#C9B9B0] transition hover:text-[#F4EEE7]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#A1A1AA] transition hover:text-[#FFFFFF]"
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" />
@@ -174,9 +174,9 @@ export function AdminLoginGate({ adminEmail }: AdminLoginGateProps) {
             {error && (
               <div
                 role="alert"
-                className="flex items-start gap-2.5 rounded-lg border border-[#D6A6B0]/55 bg-[#250D16] p-3.5 text-sm text-[#F4EEE7]"
+                className="flex items-start gap-2.5 rounded-lg border border-[#FFFFFF]/55 bg-[#101114] p-3.5 text-sm text-[#FFFFFF]"
               >
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#D6A6B0]" />
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#FFFFFF]" />
                 <span>{error}</span>
               </div>
             )}
@@ -184,7 +184,7 @@ export function AdminLoginGate({ adminEmail }: AdminLoginGateProps) {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#B7838F] px-6 py-3.5 font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-[0.16em] text-[#250D16] transition hover:bg-[#D6A6B0] disabled:opacity-60"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#FFFFFF] px-6 py-3.5 font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-[0.16em] text-[#101114] transition hover:bg-[#FFFFFF] disabled:opacity-60"
             >
               <Lock className="h-4 w-4" />
               {submitting ? "Verifying..." : "Enter Admin Dashboard"}
@@ -193,7 +193,7 @@ export function AdminLoginGate({ adminEmail }: AdminLoginGateProps) {
         </div>
       </main>
 
-      <footer className="border-t border-white/[0.08] py-4 font-[family-name:var(--font-space-grotesk)] text-center text-xs text-[#C9B9B0]">
+      <footer className="border-t border-white/[0.08] py-4 font-[family-name:var(--font-space-grotesk)] text-center text-xs text-[#A1A1AA]">
         Protected server-side authentication • No public admin registration
       </footer>
     </div>

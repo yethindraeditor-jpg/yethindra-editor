@@ -68,7 +68,7 @@ export function PortfolioApp({ visitor, content }: PortfolioAppProps) {
         brandName={siteConfig.brandName}
         tagline={siteConfig.hero.subtitle}
       />
-      <div className="animate-page-enter min-h-screen bg-[#250D16] text-[#F4EEE7]">
+      <div className="animate-page-enter min-h-screen bg-[#101114] text-[#FFFFFF]">
         <AnalyticsTracker />
         <ScrollProgress />
         <Navbar visitor={visitor} config={siteConfig} />

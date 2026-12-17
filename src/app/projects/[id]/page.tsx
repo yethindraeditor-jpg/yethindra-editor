@@ -47,7 +47,7 @@ export default async function ProjectDetailPage({
   return (
     <StudioAudioProvider>
       <CustomCursor />
-      <div className="min-h-screen bg-[#250D16] text-[#F4EEE7]">
+      <div className="min-h-screen bg-[#101114] text-[#FFFFFF]">
         <AnalyticsTracker />
         <Navbar visitor={adminSession} config={content.siteConfig} />
 
@@ -55,26 +55,26 @@ export default async function ProjectDetailPage({
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
             <Link
               href="/#projects"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#32131E] px-4 py-2 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.14em] text-[#C9B9B0] transition hover:border-[#D6A6B0] hover:text-[#F4EEE7]"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#181A20] px-4 py-2 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.14em] text-[#A1A1AA] transition hover:border-[#FFFFFF] hover:text-[#FFFFFF]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Work
             </Link>
 
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#B7838F]/45 bg-[#32131E] px-4 py-1.5 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.16em] text-[#D6A6B0]">
-              <Film className="h-3.5 w-3.5 text-[#B7838F]" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#FFFFFF]/45 bg-[#181A20] px-4 py-1.5 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.16em] text-[#FFFFFF]">
+              <Film className="h-3.5 w-3.5 text-[#FFFFFF]" />
               {project.category}
             </span>
           </div>
 
-          <h1 className="font-[family-name:var(--font-montserrat)] text-3xl font-extrabold tracking-tight text-[#F4EEE7] sm:text-5xl">
+          <h1 className="font-[family-name:var(--font-montserrat)] text-3xl font-extrabold tracking-tight text-[#FFFFFF] sm:text-5xl">
             {project.title}
           </h1>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#C9B9B0] sm:text-lg">
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
             {project.description}
           </p>
 
-          <div className="mt-8 overflow-hidden rounded-2xl border border-[#B7838F]/25 bg-[#32131E] shadow-2xl">
+          <div className="mt-8 overflow-hidden rounded-2xl border border-[#FFFFFF]/25 bg-[#181A20] shadow-2xl">
             <VideoPlayerStage
               title={project.title}
               thumbnailUrl={project.thumbnailUrl}
@@ -96,16 +96,16 @@ export default async function ProjectDetailPage({
             />
           </div>
 
-          <div className="mt-8 flex flex-col justify-between gap-6 rounded-2xl border border-white/12 bg-[#32131E] p-6 sm:flex-row sm:items-center sm:p-8">
+          <div className="mt-8 flex flex-col justify-between gap-6 rounded-2xl border border-white/12 bg-[#181A20] p-6 sm:flex-row sm:items-center sm:p-8">
             <div>
-              <p className="font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.16em] text-[#D6A6B0]">
+              <p className="font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.16em] text-[#FFFFFF]">
                 Project Focus &amp; Deliverables
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {project.deliverables.map((item) => (
                   <span
                     key={item}
-                    className="rounded-full border border-white/12 bg-[#250D16] px-3.5 py-1.5 font-[family-name:var(--font-space-grotesk)] text-xs font-medium text-[#C9B9B0]"
+                    className="rounded-full border border-white/12 bg-[#101114] px-3.5 py-1.5 font-[family-name:var(--font-space-grotesk)] text-xs font-medium text-[#A1A1AA]"
                   >
                     {item}
                   </span>
@@ -115,7 +115,7 @@ export default async function ProjectDetailPage({
 
             <Link
               href="/#contact"
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#B7838F] px-6 py-3.5 font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-[0.14em] text-[#250D16] transition hover:bg-[#D6A6B0]"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#FFFFFF] px-6 py-3.5 font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-[0.14em] text-[#101114] transition hover:bg-[#FFFFFF]"
             >
               <Mail className="h-4 w-4" />
               Start a Similar Project
