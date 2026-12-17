@@ -7,9 +7,33 @@ interface ContactPayload {
   projectType?: unknown;
   budgetRange?: unknown;
   message?: unknown;
+  website?: unknown;
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const contactRateBuckets = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const cutoff = now - 60_000;
+  const recent = (contactRateBuckets.get(ip) ?? []).filter((ts) => ts > cutoff);
+  if (recent.length >= 6) {
+    contactRateBuckets.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  contactRateBuckets.set(ip, recent);
+  return false;
+}
+
+function getClientIp(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    const first = forwarded.split(",")[0]?.trim();
+    if (first) return first;
+  }
+  return request.headers.get("x-real-ip")?.trim() || "unknown";
+}
 
 function sanitizeText(value: unknown, maxLength: number): string {
   if (typeof value !== "string") return "";
@@ -17,12 +41,28 @@ function sanitizeText(value: unknown, maxLength: number): string {
 }
 
 export async function POST(request: Request) {
+  const ip = getClientIp(request);
+  if (isRateLimited(ip)) {
+    return NextResponse.json(
+      { ok: false, error: "Too many enquiry attempts. Please wait a minute and try again." },
+      { status: 429 }
+    );
+  }
+
   let body: ContactPayload;
   try {
     body = (await request.json()) as ContactPayload;
   } catch {
     return NextResponse.json(
       { ok: false, error: "Invalid request payload." },
+      { status: 400 }
+    );
+  }
+
+  // Honeypot spam trap
+  if (typeof body.website === "string" && body.website.trim().length > 0) {
+    return NextResponse.json(
+      { ok: false, error: "Submission rejected." },
       { status: 400 }
     );
   }

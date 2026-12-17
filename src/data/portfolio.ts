@@ -75,35 +75,38 @@ export interface QualityItem {
  * ============================================================================
  */
 export const siteConfig = {
-  brandName: "YETHINDRA.EDITOR",
+  brandName: "Yethindra Editor",
   ownerName: "Yethindra Peddiraju",
-  profession: "Freelance Video Editor | Visual Creator",
+  profession: "Freelance Video Editor & Visual Creator",
+  experienceBadge: "3 months of hands-on experience",
+  experienceDescription:
+    "I create engaging visual content through video editing, storytelling, color grading and creative visuals. My focus is to transform ideas into polished videos that connect with audiences.",
   location: "Hyderabad, Telangana, India",
-  workPreference: "Remote Freelance Projects",
-  siteUrl: "https://yethindra-editor.vercel.app",
+  workPreference: "Freelance / Remote",
+  siteUrl: "https://yethindra-editor-ten.vercel.app",
 
   seo: {
-    title: "YETHINDRA.EDITOR — Freelance Video Editor | Visual Storyteller",
+    title: "Yethindra Editor — Yethindra Peddiraju | Freelance Video Editor & Visual Creator",
     description:
-      "Portfolio of Yethindra Peddiraju (YETHINDRA.EDITOR), a freelance video editor and visual creator based in Hyderabad, Telangana, India specializing in Instagram Reels, YouTube edits, wedding films, wedding teasers, business ads, AI videos, colour grading, motion graphics, logo animation, poster design, and YouTube thumbnail design.",
+      "Cinematic portfolio of Yethindra Peddiraju (Yethindra Editor), Freelance Video Editor & Visual Creator from Hyderabad, Telangana, India. Reels, Business & Corporate Ads, AI Video Creation, Color Grading, Motion Graphics, and Logo Animation.",
   },
 
   navLinks: [
-    { label: "About", href: "#about" },
-    { label: "Showreel", href: "#showreel" },
-    { label: "Portfolio", href: "#projects" },
-    { label: "Services", href: "#services" },
-    { label: "Process", href: "#process" },
-    { label: "Contact", href: "#contact" },
+    { label: "HOME", href: "#top" },
+    { label: "ABOUT", href: "#about" },
+    { label: "WORK", href: "#projects" },
+    { label: "TOOLS", href: "#tools" },
+    { label: "SERVICES", href: "#services" },
+    { label: "CONTACT", href: "#contact" },
   ],
 
   hero: {
-    brandLabel: "YETHINDRA.EDITOR",
-    headline: "I TURN IDEAS INTO VISUAL STORIES.",
-    subtitle: "Freelance Video Editor | Visual Storyteller",
+    brandLabel: "Yethindra Editor",
+    headline: "CRAFTING VISUALS THAT LEAVE AN IMPRESSION.",
+    subtitle: "VISUAL STORIES. CRAFTED WITH INTENTION.",
     supportingText:
-      "Crafting cinematic visuals, engaging content and powerful stories through professional video editing.",
-    primaryCta: { label: "VIEW MY WORK", href: "#projects" },
+      "Freelance Video Editor & Visual Creator in Hyderabad crafting engaging reels, promotional ads, AI visuals, and cinematic edits.",
+    primaryCta: { label: "EXPLORE MY WORK", href: "#projects" },
     secondaryCta: { label: "LET'S WORK TOGETHER", href: "#contact" },
     backgroundImage: "/images/thumb-brand.jpg",
     profileImage: "/images/profile.webp",
@@ -111,12 +114,10 @@ export const siteConfig = {
 
   about: {
     eyebrow: "ABOUT ME",
-    headline: "BEHIND THE EDITS.",
+    headline: "ABOUT ME",
     paragraphs: [
-      "I'm Yethindra Peddiraju, a freelance video editor and visual creator based in Hyderabad, India.",
-      "I started learning video editing after 10th class and turned my passion for visual storytelling into a growing freelance career.",
-      "I work on creating engaging Reels, cinematic videos, advertisements, AI-generated videos and creative visual content.",
-      "My focus is on storytelling, visual quality, creative transitions and delivering videos that connect with audiences.",
+      "I create engaging visual content through video editing, storytelling, color grading and creative visuals. My focus is to transform ideas into polished videos that connect with audiences.",
+      "With 3 months of hands-on experience in freelance video editing and visual creation from Hyderabad, I work carefully across reels, commercial promotions, AI visuals, and motion polish.",
     ],
     targetClients: [
       "Brands and businesses",
@@ -148,9 +149,9 @@ export const siteConfig = {
   },
 
   contact: {
-    eyebrow: "GET IN TOUCH",
-    headline: "HAVE A PROJECT IN MIND?",
-    subtitle: "Let's turn your ideas into something visually unforgettable.",
+    eyebrow: "CONTACT STUDIO",
+    headline: "LET'S CREATE SOMETHING TOGETHER.",
+    subtitle: "Share your vision, footage format, and timeline to start a collaborative edit.",
     email: "yethindra.editor@gmail.com",
     /**
      * EDITABLE WHATSAPP PLACEHOLDER:
@@ -177,8 +178,8 @@ export const siteConfig = {
       url: "https://www.instagram.com/yethindraeditor/",
     },
     secondaryInstagram: {
-      role: "Secondary Portfolio Instagram",
-      handle: "@yethindra.edits",
+      role: "Secondary Instagram",
+      handle: "@Yethindra.edits",
       url: "https://www.instagram.com/yethindra.edits/",
     },
     budgetRanges: [
@@ -192,8 +193,9 @@ export const siteConfig = {
   },
 
   footer: {
-    tagline: "Creating visuals. Telling stories.",
-    copyright: "© 2026 YETHINDRA.EDITOR. All Rights Reserved.",
+    tagline: "EVERY FRAME HAS A PURPOSE.",
+    supportingTagline: "LET'S CREATE SOMETHING WORTH REMEMBERING.",
+    copyright: "© 2026 Yethindra Editor. All Rights Reserved.",
   },
 };
 
@@ -600,115 +602,83 @@ export const projectsData: ProjectItem[] = [
 
 export const servicesData: ServiceItem[] = [
   {
-    id: "srv-reels",
+    id: "srv-video-editing",
     number: "01",
-    title: "Reel & Short Video Editing",
+    title: "Video Editing",
     description:
-      "High-retention vertical storytelling crafted with sharp opening hooks, beat-accurate pacing, and bespoke sound design.",
-    iconName: "Smartphone",
-  },
-  {
-    id: "srv-youtube",
-    number: "02",
-    title: "YouTube Video Editing",
-    description:
-      "Long-form creator and brand episodes shaped with clean narrative flow, intentional B-roll layering, and broadcast-ready audio.",
-    iconName: "Youtube",
-  },
-  {
-    id: "srv-wedding-video",
-    number: "03",
-    title: "Wedding Video Editing",
-    description:
-      "Emotion-led wedding films woven from candid vows, multi-cam continuity, and timeless editorial rhythm.",
+      "Editorial storytelling with rhythm, clean pacing, narrative flow, and cinema-ready audio-visual finishing.",
     iconName: "Film",
   },
   {
-    id: "srv-wedding-teaser",
-    number: "04",
-    title: "Wedding Teaser Editing",
+    id: "srv-reels",
+    number: "02",
+    title: "Reels & Short-form Content",
     description:
-      "Atmospheric short-form wedding trailers pairing cinematic soundscapes, warm colour tones, and unforgettable emotional peaks.",
-    iconName: "Heart",
+      "High-retention vertical edits crafted with sharp opening hooks, beat-accurate timing, and custom sound design.",
+    iconName: "Smartphone",
   },
   {
     id: "srv-ads",
-    number: "05",
-    title: "Business & Social Media Ads",
+    number: "03",
+    title: "Business & Promotional Ads",
     description:
-      "Conversion-focused commercial edits engineered to communicate brand authority clearly across campaigns and feeds.",
+      "Focused commercial and promotional edits built to communicate brand clarity across social feeds and campaigns.",
     iconName: "Briefcase",
   },
   {
     id: "srv-ai",
-    number: "06",
+    number: "04",
     title: "AI Video Creation",
     description:
-      "Next-generation AI visual sequences elevated with human editorial direction, pacing, and cinematic sound integration.",
+      "Next-generation AI visual sequences elevated with human editorial direction, pacing, and atmospheric audio integration.",
     iconName: "Sparkles",
   },
   {
     id: "srv-colour",
-    number: "07",
-    title: "Cinematic Colour Grading",
+    number: "05",
+    title: "Color Grading",
     description:
-      "Shot-matched exposure, natural skin tones, and tailored filmic colour palettes calibrated to the mood of your story.",
+      "Balanced exposure, natural skin tones, and cohesive filmic color mood calibrated to every scene.",
     iconName: "Palette",
   },
   {
     id: "srv-motion",
-    number: "08",
+    number: "06",
     title: "Motion Graphics",
     description:
-      "Refined kinetic typography, clean lower-thirds, and subtle visual callouts designed for effortless screen clarity.",
+      "Refined kinetic typography, clean callouts, and structured motion accents built for screen readability.",
     iconName: "Layers",
   },
   {
     id: "srv-logo",
-    number: "09",
+    number: "07",
     title: "Logo Animation",
     description:
-      "Minimal, memorable animated brand signatures built to open and close every production with studio polish.",
+      "Minimal, memorable animated brand signatures designed to open and close productions with studio polish.",
     iconName: "Hexagon",
-  },
-  {
-    id: "srv-poster",
-    number: "10",
-    title: "Poster Design",
-    description:
-      "Editorial key art and promotional posters composed with stark contrast, typography balance, and visual impact.",
-    iconName: "Frame",
-  },
-  {
-    id: "srv-youtube-thumbnail",
-    number: "11",
-    title: "YouTube Thumbnail Design",
-    description:
-      "Scroll-stopping, high-CTR thumbnails designed around crisp framing and instant visual storytelling before play is pressed.",
-    iconName: "Image",
   },
 ];
 
 export const processData: ProcessStep[] = [
   {
     step: "01",
-    title: "UNDERSTAND",
-    description: "Understand the client's requirements and creative vision.",
+    title: "DISCOVER",
+    description: "Understand the idea, audience and creative direction.",
   },
   {
     step: "02",
-    title: "PLAN",
-    description: "Develop the editing approach and creative direction.",
+    title: "CREATE",
+    description: "Transform the concept into engaging visual content.",
   },
   {
     step: "03",
-    title: "CREATE",
-    description: "Edit, refine and enhance the video.",
+    title: "REFINE",
+    description: "Polish the edit, colours, transitions and details.",
   },
   {
     step: "04",
     title: "DELIVER",
-    description: "Deliver the final project professionally.",
+    description: "Provide the final video ready for use.",
   },
 ];
 

@@ -1,39 +1,41 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { DM_Sans, Montserrat, Space_Grotesk } from "next/font/google";
 import { siteConfig } from "@/data/portfolio";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["600", "700", "800"],
+});
+
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
-  title: siteConfig.seo.title,
-  description: siteConfig.seo.description,
+    title: siteConfig.seo.title,
+    description: siteConfig.seo.description,
   keywords: [
-    "YETHINDRA.EDITOR",
+    "Yethindra Editor",
     "Yethindra Peddiraju",
     "Freelance Video Editor Hyderabad",
     "Video Editor Telangana India",
-    "Instagram Reels Editing",
-    "YouTube Video Editing",
-    "Wedding Video Editing",
-    "Wedding Teasers",
+    "Reels & Short-form Content",
+    "Business & Promotional Ads",
     "AI Video Creation",
-    "Colour Grading",
+    "Color Grading",
     "Motion Graphics",
     "Logo Animation",
-    "Poster Design",
-    "YouTube Thumbnail Design",
   ],
   authors: [{ name: siteConfig.ownerName }],
   creator: siteConfig.ownerName,
@@ -73,9 +75,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${spaceGrotesk.variable} dark`}
+      className={`${montserrat.variable} ${dmSans.variable} ${spaceGrotesk.variable} dark`}
     >
-      <body className="min-h-screen bg-[#080808] font-sans text-white antialiased selection:bg-[#477BFF]/30 selection:text-white">
+      <body className="min-h-screen bg-[#250D16] font-sans text-[#F4EEE7] antialiased selection:bg-[#B7838F]/35 selection:text-[#F4EEE7]">
         {children}
       </body>
     </html>

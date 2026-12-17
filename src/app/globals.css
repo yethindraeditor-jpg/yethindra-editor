@@ -1,72 +1,82 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-obsidian: #080808;
-  --color-cinema: #121216;
-  --color-surface: #121216;
-  --color-surface-elevated: #1A1A20;
-  --color-electric-blue: #477BFF;
-  --color-soft-silver: #C5C7CE;
-  --color-muted-grey: #A1A1AA;
-  --font-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
-  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --color-burgundy-deep: #250D16;
+  --color-burgundy-mid: #32131E;
+  --color-burgundy-section: #461827;
+  --color-ivory: #F4EEE7;
+  --color-ivory-muted: #C9B9B0;
+  --color-rose-accent: #B7838F;
+  --color-rose-hover: #D6A6B0;
+  --font-display: var(--font-montserrat), system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  --font-label: var(--font-space-grotesk), system-ui, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #080808;
-    color: #FFFFFF;
+    background-color: #250D16;
+    color: #F4EEE7;
   }
 
   body {
-    background-color: #080808;
-    color: #FFFFFF;
-    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    background-color: #250D16;
+    color: #F4EEE7;
+    font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
   }
 
   section[id] {
-    scroll-margin-top: 72px;
+    scroll-margin-top: 76px;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-family: var(--font-space-grotesk), var(--font-inter), sans-serif;
+    font-family: var(--font-montserrat), system-ui, sans-serif;
   }
 
   ::selection {
-    background-color: rgba(71, 123, 255, 0.3);
-    color: #FFFFFF;
+    background-color: rgba(183, 131, 143, 0.35);
+    color: #F4EEE7;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #D6A6B0;
+    outline-offset: 2px;
   }
 }
 
-/* Custom sleek dark scrollbar */
+/* Custom sleek burgundy scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #080808;
+  background: #250D16;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #24242C;
+  background: #461827;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #477BFF;
+  background: #B7838F;
 }
 
 /* Subtle 35mm film grain overlay */
 .film-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
 }
 
-/* Page entrance transition (opacity-only so position:fixed descendants stay viewport-bound) */
+/* Page entrance transition */
 @keyframes pageFadeIn {
   from {
     opacity: 0;
@@ -90,11 +100,22 @@
 @keyframes imageZoomFade {
   from {
     opacity: 0;
-    transform: scale(1.045);
+    transform: scale(1.04);
   }
   to {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+@keyframes subtlePulseLine {
+  0%, 100% {
+    opacity: 0.4;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(4px);
   }
 }
 
@@ -114,6 +135,17 @@
   animation: imageZoomFade 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.animate-scroll-cue {
+  animation: subtlePulseLine 2.2s ease-in-out infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -121,7 +153,8 @@
   .animate-page-enter,
   .animate-card-enter,
   .animate-hero-enter,
-  .animate-image-reveal {
+  .animate-image-reveal,
+  .animate-scroll-cue {
     animation: none !important;
   }
 }

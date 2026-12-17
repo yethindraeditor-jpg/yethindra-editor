@@ -25,6 +25,9 @@ import { ContactSection } from "./ContactSection";
 import { Footer } from "./Footer";
 import { VideoModal } from "./VideoModal";
 import { AnalyticsTracker } from "./AnalyticsTracker";
+import { StudioAudioProvider } from "./AudioSystem";
+import { CinematicIntro } from "./CinematicIntro";
+import { CustomCursor } from "./CustomCursor";
 
 interface PortfolioAppProps {
   visitor?: AuthSessionUser | null;
@@ -59,50 +62,57 @@ export function PortfolioApp({ visitor, content }: PortfolioAppProps) {
   };
 
   return (
-    <div className="animate-page-enter min-h-screen bg-[#080808] text-white">
-      <AnalyticsTracker />
-      <ScrollProgress />
-      <Navbar visitor={visitor} config={siteConfig} />
-      <main>
-        <HeroSection
-          config={siteConfig}
-          onOpenShowreelPreview={() => setShowreelModalOpen(true)}
-        />
-        <AboutSection config={siteConfig} />
-        <ToolsSection />
-        <ShowreelSection config={siteConfig} />
-        <ProjectsSection
-          projects={projectsData}
-          onSelectCategoryForInquiry={setInquirySubject}
-        />
-        <ServicesSection services={servicesData} />
-        <ProcessSection steps={processData} />
-        <WhyWorkWithMeSection
-          config={siteConfig}
-          qualities={whyWorkWithMeData}
-        />
-        <ContactSection
-          config={siteConfig}
-          services={servicesData}
-          selectedService={inquirySubject}
-          onSelectService={setInquirySubject}
-        />
-      </main>
-      <Footer config={siteConfig} />
-
-      <VideoModal
-        project={showreelModalOpen ? showreelModalItem : null}
-        onClose={() => setShowreelModalOpen(false)}
-        onPrev={() => setShowreelModalOpen(false)}
-        onNext={() => setShowreelModalOpen(false)}
-        onBookSimilar={() => {
-          setShowreelModalOpen(false);
-          setInquirySubject("SHOWREEL");
-          document
-            .getElementById("contact")
-            ?.scrollIntoView({ behavior: "smooth" });
-        }}
+    <StudioAudioProvider>
+      <CustomCursor />
+      <CinematicIntro
+        brandName={siteConfig.brandName}
+        tagline={siteConfig.hero.subtitle}
       />
-    </div>
+      <div className="animate-page-enter min-h-screen bg-[#250D16] text-[#F4EEE7]">
+        <AnalyticsTracker />
+        <ScrollProgress />
+        <Navbar visitor={visitor} config={siteConfig} />
+        <main>
+          <HeroSection
+            config={siteConfig}
+            onOpenShowreelPreview={() => setShowreelModalOpen(true)}
+          />
+          <AboutSection config={siteConfig} />
+          <ToolsSection />
+          <ShowreelSection config={siteConfig} />
+          <ProjectsSection
+            projects={projectsData}
+            onSelectCategoryForInquiry={setInquirySubject}
+          />
+          <ServicesSection services={servicesData} />
+          <ProcessSection steps={processData} />
+          <WhyWorkWithMeSection
+            config={siteConfig}
+            qualities={whyWorkWithMeData}
+          />
+          <ContactSection
+            config={siteConfig}
+            services={servicesData}
+            selectedService={inquirySubject}
+            onSelectService={setInquirySubject}
+          />
+        </main>
+        <Footer config={siteConfig} />
+
+        <VideoModal
+          project={showreelModalOpen ? showreelModalItem : null}
+          onClose={() => setShowreelModalOpen(false)}
+          onPrev={() => setShowreelModalOpen(false)}
+          onNext={() => setShowreelModalOpen(false)}
+          onBookSimilar={() => {
+            setShowreelModalOpen(false);
+            setInquirySubject("SHOWREEL");
+            document
+              .getElementById("contact")
+              ?.scrollIntoView({ behavior: "smooth" });
+          }}
+        />
+      </div>
+    </StudioAudioProvider>
   );
 }

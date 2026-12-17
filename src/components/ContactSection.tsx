@@ -5,6 +5,7 @@ import {
   AlertCircle,
   Check,
   Copy,
+  Loader2,
   Mail,
   MessageCircle,
   Send,
@@ -17,6 +18,7 @@ import {
   type ServiceItem,
   type SiteConfig,
 } from "@/data/portfolio";
+import { useStudioAudio } from "./AudioSystem";
 import { RevealOnScroll } from "./RevealOnScroll";
 
 interface ContactSectionProps {
@@ -43,6 +45,7 @@ export function ContactSection({
   const siteConfig = config ?? defaultSiteConfig;
   const servicesData = services ?? defaultServicesData;
   const { contact, brandName, ownerName } = siteConfig;
+  const { playSfx } = useStudioAudio();
 
   const nameInputRef = useRef<HTMLInputElement>(null);
   const emailInputRef = useRef<HTMLInputElement>(null);
@@ -52,10 +55,12 @@ export function ContactSection({
   const [clientEmail, setClientEmail] = useState("");
   const [projectDescription, setProjectDescription] = useState("");
   const [budgetRange, setBudgetRange] = useState(contact.budgetRanges[1]);
+  const [honeypot, setHoneypot] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedBrief, setCopiedBrief] = useState(false);
 
+  const [submitting, setSubmitting] = useState(false);
   const [submitState, setSubmitState] = useState<
     "idle" | "sent" | "error"
   >("idle");
@@ -72,6 +77,7 @@ export function ContactSection({
       ``,
       `Client Name: ${clientName.trim()}`,
       `Email: ${clientEmail.trim()}`,
+      `Project Type: ${selectedService}`,
       `Project Details: ${projectDescription.trim()}`,
     ].join("\n");
   };
@@ -132,31 +138,30 @@ export function ContactSection({
     }
 
     if (!trimmedMessage) {
-      errors.message = "Project Details / Message is required.";
+      errors.message = "Project Details are required.";
     }
 
     return errors;
   };
 
-  const handleFormSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setSubmitMessage("");
+  const focusFirstError = (errors: FieldErrors) => {
+    if (errors.name) nameInputRef.current?.focus();
+    else if (errors.email) emailInputRef.current?.focus();
+    else if (errors.message) messageInputRef.current?.focus();
+  };
 
+  const handleWhatsappSubmit = () => {
+    playSfx("click");
+    setSubmitMessage("");
     const errors = validateFields();
     setFieldErrors(errors);
 
     if (errors.name || errors.email || errors.message) {
       setSubmitState("error");
       setSubmitMessage(
-        "Please fill in all required fields with a valid email address before submitting."
+        "Please complete Client Name, valid Email Address, and Project Details before opening WhatsApp."
       );
-      if (errors.name) {
-        nameInputRef.current?.focus();
-      } else if (errors.email) {
-        emailInputRef.current?.focus();
-      } else if (errors.message) {
-        messageInputRef.current?.focus();
-      }
+      focusFirstError(errors);
       return;
     }
 
@@ -166,64 +171,136 @@ export function ContactSection({
     setPreparedWhatsappUrl(targetUrl);
     setSubmitState("sent");
     setSubmitMessage(
-      "WhatsApp opened with your pre-filled project inquiry. Please review the message and press Send in WhatsApp."
+      "WhatsApp opened with your pre-filled project inquiry. Please review and send directly."
     );
     window.open(targetUrl, "_blank", "noopener,noreferrer");
+  };
+
+  const handleFormSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    playSfx("click");
+    setSubmitMessage("");
+    setPreparedWhatsappUrl("");
+
+    const errors = validateFields();
+    setFieldErrors(errors);
+
+    if (errors.name || errors.email || errors.message) {
+      setSubmitState("error");
+      setSubmitMessage(
+        "Please fill in all required fields with a valid email address before submitting."
+      );
+      focusFirstError(errors);
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: clientName.trim(),
+          email: clientEmail.trim(),
+          projectType: selectedService,
+          budgetRange,
+          message: projectDescription.trim(),
+          website: honeypot,
+        }),
+      });
+
+      const data = (await res.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+        configured?: boolean;
+      } | null;
+
+      if (!res.ok || !data?.ok) {
+        const targetUrl = `${whatsappDirectUrl}?text=${encodeURIComponent(
+          buildWhatsappInquiryText()
+        )}`;
+        setPreparedWhatsappUrl(targetUrl);
+        setSubmitState("error");
+        setSubmitMessage(
+          data?.error ||
+            "Direct server email delivery is unavailable right now. Please send via WhatsApp or Email App below."
+        );
+        return;
+      }
+
+      setSubmitState("sent");
+      setSubmitMessage(
+        `Thank you, ${clientName.trim()}. Your project enquiry has been sent to ${contact.email}.`
+      );
+      setClientName("");
+      setClientEmail("");
+      setProjectDescription("");
+    } catch {
+      setSubmitState("error");
+      setSubmitMessage(
+        "Network error while sending your enquiry. Please use WhatsApp or Email App below."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
     <section
       id="contact"
-      className="relative border-t border-white/[0.08] bg-[#121216] py-24 sm:py-32"
+      className="relative border-t border-white/[0.08] bg-[#461827] py-24 sm:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Direct Channels */}
           <div className="lg:col-span-5">
             <RevealOnScroll>
-              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#477BFF]">
-                <span className="h-px w-6 bg-[#477BFF]" />
+              <span className="inline-flex items-center gap-2 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.2em] text-[#D6A6B0]">
+                <span className="h-px w-6 bg-[#B7838F]" />
                 {contact.eyebrow}
               </span>
-              <h2 className="mt-4 font-[family-name:var(--font-space-grotesk)] text-4xl font-bold tracking-tight text-white sm:text-5xl">
+              <h2 className="mt-4 font-[family-name:var(--font-montserrat)] text-3xl font-bold uppercase tracking-tight text-[#F4EEE7] sm:text-5xl">
                 {contact.headline}
               </h2>
             </RevealOnScroll>
             <RevealOnScroll delayMs={90}>
-              <p className="mt-4 text-base leading-relaxed text-[#A1A1AA]">
+              <p className="mt-4 text-base leading-relaxed text-[#C9B9B0]">
                 {contact.subtitle}
               </p>
             </RevealOnScroll>
 
             <RevealOnScroll delayMs={140}>
               {/* Brand & Owner Card */}
-              <div className="mt-8 rounded-xl border border-white/10 bg-[#080808] p-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#477BFF]">
+              <div className="mt-8 rounded-xl border border-white/12 bg-[#32131E] p-5">
+                <p className="font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.16em] text-[#D6A6B0]">
                   {brandName}
                 </p>
-                <p className="mt-1 font-[family-name:var(--font-space-grotesk)] text-lg font-bold text-white">
+                <p className="mt-1 font-[family-name:var(--font-montserrat)] text-lg font-bold text-[#F4EEE7]">
                   {ownerName}
                 </p>
-                <p className="mt-1 text-xs text-[#A1A1AA]">
+                <p className="mt-1 text-xs text-[#C9B9B0]">
                   {siteConfig.profession} • {siteConfig.location}
                 </p>
               </div>
 
               <div className="mt-4 space-y-4">
                 {/* Email Card */}
-                <div className="rounded-xl border border-white/10 bg-[#080808] p-5 transition-colors duration-200 hover:border-[#477BFF]/50">
+                <div className="rounded-xl border border-white/12 bg-[#32131E] p-5 transition-colors duration-200 hover:border-[#D6A6B0]/60">
                   <a
                     href={`mailto:${contact.email}`}
                     className="flex items-center gap-4"
                   >
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-white/12 bg-[#121216] text-[#477BFF]">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-[#250D16] text-[#D6A6B0]">
                       <Mail className="h-5 w-5" />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#A1A1AA]">
-                        Send Email
+                      <p className="font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.14em] text-[#C9B9B0]">
+                        Email Contact
                       </p>
-                      <p className="break-all text-sm font-semibold text-white sm:text-base">
+                      <p className="break-all text-sm font-semibold text-[#F4EEE7] sm:text-base">
                         {contact.email}
                       </p>
                     </div>
@@ -232,7 +309,7 @@ export function ContactSection({
                   <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/10 pt-3.5">
                     <a
                       href={`mailto:${contact.email}`}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#477BFF]/45 bg-[#477BFF]/12 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-white transition hover:bg-[#477BFF]"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#B7838F]/50 bg-[#B7838F]/15 px-4 py-1.5 font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-[0.1em] text-[#F4EEE7] transition hover:bg-[#B7838F] hover:text-[#250D16]"
                     >
                       <Mail className="h-3 w-3" />
                       Send Email
@@ -241,11 +318,11 @@ export function ContactSection({
                       type="button"
                       onClick={handleCopyEmail}
                       aria-label="Copy email address"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-[#121216] px-3.5 py-1.5 text-[11px] font-medium text-[#C5C7CE] transition hover:border-[#477BFF] hover:text-white"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#250D16] px-3.5 py-1.5 text-[11px] font-medium text-[#C9B9B0] transition hover:border-[#D6A6B0] hover:text-[#F4EEE7]"
                     >
                       {copiedEmail ? (
                         <>
-                          <Check className="h-3.5 w-3.5 text-[#477BFF]" />
+                          <Check className="h-3.5 w-3.5 text-[#D6A6B0]" />
                           Copied
                         </>
                       ) : (
@@ -259,70 +336,54 @@ export function ContactSection({
                 </div>
 
                 {/* WhatsApp Direct Card */}
-                {hasRealWhatsapp ? (
+                {hasRealWhatsapp && (
                   <a
                     href={whatsappDirectUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between rounded-xl border border-[#477BFF]/40 bg-[#080808] p-5 transition-all duration-300 hover:border-[#477BFF] hover:bg-[#477BFF]/10"
+                    className="group flex items-center justify-between rounded-xl border border-[#B7838F]/50 bg-[#32131E] p-5 transition-all duration-300 hover:border-[#D6A6B0] hover:bg-[#3B1724]"
                   >
                     <div className="flex items-center gap-4">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#477BFF] text-white transition group-hover:bg-[#5A89FF]">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#B7838F] text-[#250D16] transition group-hover:bg-[#D6A6B0]">
                         <MessageCircle className="h-5 w-5" />
                       </span>
                       <div>
-                        <p className="font-[family-name:var(--font-space-grotesk)] text-base font-bold text-white">
+                        <p className="font-[family-name:var(--font-montserrat)] text-base font-bold text-[#F4EEE7]">
                           Chat on WhatsApp
                         </p>
-                        <p className="text-xs font-medium text-[#A1A1AA]">
-                          WhatsApp: {contact.whatsappDisplay || cleanWhatsappDigits}
+                        <p className="text-xs font-medium text-[#C9B9B0]">
+                          WhatsApp: +91 {contact.whatsappDisplay || cleanWhatsappDigits}
                         </p>
                       </div>
                     </div>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#477BFF] transition-transform group-hover:translate-x-1">
+                    <span className="font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-wider text-[#D6A6B0] transition-transform group-hover:translate-x-1">
                       Chat →
                     </span>
                   </a>
-                ) : (
-                  <div className="flex items-center justify-between rounded-xl border border-dashed border-white/20 bg-[#080808] p-5">
-                    <div className="flex items-center gap-4">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-[#121216] text-[#A1A1AA]">
-                        <MessageCircle className="h-5 w-5" />
-                      </span>
-                      <div>
-                        <p className="font-[family-name:var(--font-space-grotesk)] text-base font-bold text-white">
-                          WhatsApp Contact
-                        </p>
-                        <p className="mt-0.5 text-xs text-[#A1A1AA]">
-                          {contact.whatsappDisplayPlaceholder}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
                 )}
 
-                {/* Both Instagram Accounts Clearly Distinguished */}
+                {/* Both Instagram Accounts Kept Strictly Separate */}
                 <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-1">
                   <a
                     href={contact.primaryInstagram.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-3.5 rounded-xl border border-white/10 bg-[#080808] p-4 transition-colors duration-200 hover:border-[#477BFF]/55"
+                    className="group flex items-center justify-between gap-3.5 rounded-xl border border-white/12 bg-[#32131E] p-4 transition-colors duration-200 hover:border-[#D6A6B0]/65"
                   >
                     <div className="flex items-center gap-3.5">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/12 bg-[#121216] text-[#477BFF] transition group-hover:bg-[#477BFF] group-hover:text-white">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/12 bg-[#250D16] text-[#D6A6B0] transition group-hover:bg-[#B7838F] group-hover:text-[#250D16]">
                         <InstagramIcon className="h-4 w-4" />
                       </span>
                       <div>
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#477BFF]">
+                        <p className="font-[family-name:var(--font-space-grotesk)] text-[10px] font-medium uppercase tracking-[0.12em] text-[#D6A6B0]">
                           {contact.primaryInstagram.role}
                         </p>
-                        <p className="text-sm font-bold text-white">
+                        <p className="text-sm font-bold text-[#F4EEE7]">
                           {contact.primaryInstagram.handle}
                         </p>
                       </div>
                     </div>
-                    <span className="text-[11px] font-medium uppercase tracking-wider text-[#A1A1AA] transition group-hover:text-[#477BFF]">
+                    <span className="font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-wider text-[#C9B9B0] transition group-hover:text-[#D6A6B0]">
                       Follow →
                     </span>
                   </a>
@@ -331,22 +392,22 @@ export function ContactSection({
                     href={contact.secondaryInstagram.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-3.5 rounded-xl border border-white/10 bg-[#080808] p-4 transition-colors duration-200 hover:border-[#477BFF]/55"
+                    className="group flex items-center justify-between gap-3.5 rounded-xl border border-white/12 bg-[#32131E] p-4 transition-colors duration-200 hover:border-[#D6A6B0]/65"
                   >
                     <div className="flex items-center gap-3.5">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/12 bg-[#121216] text-[#C5C7CE] transition group-hover:bg-[#477BFF] group-hover:text-white">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/12 bg-[#250D16] text-[#C9B9B0] transition group-hover:bg-[#B7838F] group-hover:text-[#250D16]">
                         <InstagramIcon className="h-4 w-4" />
                       </span>
                       <div>
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#A1A1AA]">
+                        <p className="font-[family-name:var(--font-space-grotesk)] text-[10px] font-medium uppercase tracking-[0.12em] text-[#C9B9B0]">
                           {contact.secondaryInstagram.role}
                         </p>
-                        <p className="text-sm font-bold text-white">
+                        <p className="text-sm font-bold text-[#F4EEE7]">
                           {contact.secondaryInstagram.handle}
                         </p>
                       </div>
                     </div>
-                    <span className="text-[11px] font-medium uppercase tracking-wider text-[#A1A1AA] transition group-hover:text-[#477BFF]">
+                    <span className="font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium uppercase tracking-wider text-[#C9B9B0] transition group-hover:text-[#D6A6B0]">
                       Edits →
                     </span>
                   </a>
@@ -360,19 +421,33 @@ export function ContactSection({
             <form
               noValidate
               onSubmit={handleFormSubmit}
-              className="rounded-xl border border-white/12 bg-[#080808] p-6 sm:p-9"
+              className="rounded-xl border border-white/12 bg-[#32131E] p-6 sm:p-9"
             >
+              {/* Hidden spam trap field */}
+              <div className="sr-only" aria-hidden="true">
+                <label htmlFor="website-field">Website</label>
+                <input
+                  id="website-field"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </div>
+
               <div className="flex flex-wrap items-end justify-between gap-2 border-b border-white/10 pb-5">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#477BFF]">
+                  <p className="font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.18em] text-[#D6A6B0]">
                     PROJECT ENQUIRY FORM
                   </p>
-                  <h3 className="mt-2 font-[family-name:var(--font-space-grotesk)] text-2xl font-bold text-white">
+                  <h3 className="mt-2 font-[family-name:var(--font-montserrat)] text-xl font-bold text-[#F4EEE7] sm:text-2xl">
                     Tell Me About Your Video Project
                   </h3>
                 </div>
-                <p className="text-[11px] font-medium text-[#A1A1AA]">
-                  <span className="text-[#477BFF]">*</span> Required fields
+                <p className="font-[family-name:var(--font-space-grotesk)] text-[11px] font-medium text-[#C9B9B0]">
+                  <span className="text-[#D6A6B0]">*</span> Required fields
                 </p>
               </div>
 
@@ -381,9 +456,9 @@ export function ContactSection({
                   <div>
                     <label
                       htmlFor="client-name"
-                      className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#C5C7CE]"
+                      className="block font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.12em] text-[#F4EEE7]"
                     >
-                      Client Name <span className="text-[#477BFF]">*</span>
+                      Client Name <span className="text-[#D6A6B0]">*</span>
                     </label>
                     <input
                       ref={nameInputRef}
@@ -407,17 +482,17 @@ export function ContactSection({
                         }
                       }}
                       placeholder="Your name or brand"
-                      className={`mt-2 w-full rounded-lg border bg-[#121216] px-4 py-3.5 text-sm text-white placeholder:text-[#A1A1AA]/60 transition-all duration-200 focus:outline-none focus:ring-1 ${
+                      className={`mt-2 w-full rounded-lg border bg-[#250D16] px-4 py-3.5 text-sm text-[#F4EEE7] placeholder:text-[#C9B9B0]/55 transition-all duration-200 focus:outline-none focus:ring-1 ${
                         fieldErrors.name
-                          ? "border-rose-500/75 focus:border-rose-400 focus:ring-rose-500/35"
-                          : "border-white/15 focus:border-[#477BFF] focus:ring-[#477BFF]/40"
+                          ? "border-rose-400/80 focus:border-rose-300 focus:ring-rose-400/35"
+                          : "border-white/15 focus:border-[#D6A6B0] focus:ring-[#B7838F]/45"
                       }`}
                     />
                     {fieldErrors.name && (
                       <p
                         id="client-name-error"
                         role="alert"
-                        className="mt-1.5 text-xs font-medium text-rose-400"
+                        className="mt-1.5 text-xs font-medium text-[#D6A6B0]"
                       >
                         {fieldErrors.name}
                       </p>
@@ -427,9 +502,9 @@ export function ContactSection({
                   <div>
                     <label
                       htmlFor="client-email"
-                      className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#C5C7CE]"
+                      className="block font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.12em] text-[#F4EEE7]"
                     >
-                      Email Address <span className="text-[#477BFF]">*</span>
+                      Email Address <span className="text-[#D6A6B0]">*</span>
                     </label>
                     <input
                       ref={emailInputRef}
@@ -453,17 +528,17 @@ export function ContactSection({
                         }
                       }}
                       placeholder="you@example.com"
-                      className={`mt-2 w-full rounded-lg border bg-[#121216] px-4 py-3.5 text-sm text-white placeholder:text-[#A1A1AA]/60 transition-all duration-200 focus:outline-none focus:ring-1 ${
+                      className={`mt-2 w-full rounded-lg border bg-[#250D16] px-4 py-3.5 text-sm text-[#F4EEE7] placeholder:text-[#C9B9B0]/55 transition-all duration-200 focus:outline-none focus:ring-1 ${
                         fieldErrors.email
-                          ? "border-rose-500/75 focus:border-rose-400 focus:ring-rose-500/35"
-                          : "border-white/15 focus:border-[#477BFF] focus:ring-[#477BFF]/40"
+                          ? "border-rose-400/80 focus:border-rose-300 focus:ring-rose-400/35"
+                          : "border-white/15 focus:border-[#D6A6B0] focus:ring-[#B7838F]/45"
                       }`}
                     />
                     {fieldErrors.email && (
                       <p
                         id="client-email-error"
                         role="alert"
-                        className="mt-1.5 text-xs font-medium text-rose-400"
+                        className="mt-1.5 text-xs font-medium text-[#D6A6B0]"
                       >
                         {fieldErrors.email}
                       </p>
@@ -475,7 +550,7 @@ export function ContactSection({
                   <div>
                     <label
                       htmlFor="project-type"
-                      className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#C5C7CE]"
+                      className="block font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.12em] text-[#F4EEE7]"
                     >
                       Project Type
                     </label>
@@ -484,7 +559,7 @@ export function ContactSection({
                       name="projectType"
                       value={selectedService}
                       onChange={(e) => onSelectService(e.target.value)}
-                      className="mt-2 w-full rounded-lg border border-white/15 bg-[#121216] px-4 py-3.5 text-sm text-white transition-all duration-200 focus:border-[#477BFF] focus:outline-none focus:ring-1 focus:ring-[#477BFF]/40"
+                      className="mt-2 w-full rounded-lg border border-white/15 bg-[#250D16] px-4 py-3.5 text-sm text-[#F4EEE7] transition-all duration-200 focus:border-[#D6A6B0] focus:outline-none focus:ring-1 focus:ring-[#B7838F]/45"
                     >
                       <optgroup label="Services">
                         {servicesData.map((service) => (
@@ -509,7 +584,7 @@ export function ContactSection({
                   <div>
                     <label
                       htmlFor="budget-range"
-                      className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#C5C7CE]"
+                      className="block font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.12em] text-[#F4EEE7]"
                     >
                       Budget Range
                     </label>
@@ -518,7 +593,7 @@ export function ContactSection({
                       name="budgetRange"
                       value={budgetRange}
                       onChange={(e) => setBudgetRange(e.target.value)}
-                      className="mt-2 w-full rounded-lg border border-white/15 bg-[#121216] px-4 py-3.5 text-sm text-white transition-all duration-200 focus:border-[#477BFF] focus:outline-none focus:ring-1 focus:ring-[#477BFF]/40"
+                      className="mt-2 w-full rounded-lg border border-white/15 bg-[#250D16] px-4 py-3.5 text-sm text-[#F4EEE7] transition-all duration-200 focus:border-[#D6A6B0] focus:outline-none focus:ring-1 focus:ring-[#B7838F]/45"
                     >
                       {contact.budgetRanges.map((range) => (
                         <option key={range} value={range}>
@@ -532,10 +607,9 @@ export function ContactSection({
                 <div>
                   <label
                     htmlFor="project-description"
-                    className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#C5C7CE]"
+                    className="block font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.12em] text-[#F4EEE7]"
                   >
-                    Project Details / Message{" "}
-                    <span className="text-[#477BFF]">*</span>
+                    Project Details <span className="text-[#D6A6B0]">*</span>
                   </label>
                   <textarea
                     ref={messageInputRef}
@@ -561,17 +635,17 @@ export function ContactSection({
                       }
                     }}
                     placeholder="Share your video idea, raw footage format, expected duration, reference links, and target timeline..."
-                    className={`mt-2 w-full resize-none rounded-lg border bg-[#121216] px-4 py-3.5 text-sm text-white placeholder:text-[#A1A1AA]/60 transition-all duration-200 focus:outline-none focus:ring-1 ${
+                    className={`mt-2 w-full resize-none rounded-lg border bg-[#250D16] px-4 py-3.5 text-sm text-[#F4EEE7] placeholder:text-[#C9B9B0]/55 transition-all duration-200 focus:outline-none focus:ring-1 ${
                       fieldErrors.message
-                        ? "border-rose-500/75 focus:border-rose-400 focus:ring-rose-500/35"
-                        : "border-white/15 focus:border-[#477BFF] focus:ring-[#477BFF]/40"
+                        ? "border-rose-400/80 focus:border-rose-300 focus:ring-rose-400/35"
+                        : "border-white/15 focus:border-[#D6A6B0] focus:ring-[#B7838F]/45"
                     }`}
                   />
                   {fieldErrors.message && (
                     <p
                       id="project-description-error"
                       role="alert"
-                      className="mt-1.5 text-xs font-medium text-rose-400"
+                      className="mt-1.5 text-xs font-medium text-[#D6A6B0]"
                     >
                       {fieldErrors.message}
                     </p>
@@ -581,64 +655,94 @@ export function ContactSection({
                 {submitState === "sent" && (
                   <div
                     role="status"
-                    className="space-y-3 rounded-lg border border-[#477BFF]/50 bg-[#477BFF]/12 p-4 text-sm text-white"
+                    className="space-y-3 rounded-lg border border-[#B7838F]/55 bg-[#250D16] p-4 text-sm text-[#F4EEE7]"
                   >
                     <div className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#477BFF]" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#D6A6B0]" />
                       <span>{submitMessage}</span>
                     </div>
-                    {preparedWhatsappUrl && (
-                      <div className="pl-6">
-                        <a
-                          href={preparedWhatsappUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#477BFF] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-white transition hover:bg-[#5A89FF]"
-                        >
-                          <MessageCircle className="h-3.5 w-3.5" />
-                          Open WhatsApp
-                        </a>
-                      </div>
-                    )}
                   </div>
                 )}
 
                 {submitState === "error" && (
                   <div
                     role="alert"
-                    className="flex items-start gap-2.5 rounded-lg border border-rose-500/45 bg-[#121216] p-4 text-sm text-[#C5C7CE]"
+                    className="space-y-3 rounded-lg border border-[#D6A6B0]/50 bg-[#250D16] p-4 text-sm text-[#F4EEE7]"
                   >
-                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
-                    <span>{submitMessage}</span>
+                    <div className="flex items-start gap-2.5">
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#D6A6B0]" />
+                      <span>{submitMessage}</span>
+                    </div>
+                    {preparedWhatsappUrl && (
+                      <div className="flex flex-wrap gap-2 pl-6">
+                        <a
+                          href={preparedWhatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#B7838F] px-4 py-2 font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-[0.12em] text-[#250D16] transition hover:bg-[#D6A6B0]"
+                        >
+                          <MessageCircle className="h-3.5 w-3.5" />
+                          Open WhatsApp
+                        </a>
+                        <a
+                          href={mailtoUrl}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#32131E] px-4 py-2 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.12em] text-[#F4EEE7] transition hover:border-[#D6A6B0]"
+                        >
+                          <Mail className="h-3.5 w-3.5 text-[#D6A6B0]" />
+                          Open Email App
+                        </a>
+                      </div>
+                    )}
                   </div>
                 )}
 
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#477BFF] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-all duration-200 hover:bg-[#5A89FF]"
+                    disabled={submitting}
+                    data-magnetic
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#B7838F] px-7 py-3.5 font-[family-name:var(--font-space-grotesk)] text-xs font-semibold uppercase tracking-[0.14em] text-[#250D16] transition-all duration-200 hover:bg-[#D6A6B0] disabled:opacity-65"
                   >
-                    <Send className="h-4 w-4" />
-                    Send Message
+                    {submitting ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        Sending...
+                      </>
+                    ) : (
+                      <>
+                        <Send className="h-4 w-4" />
+                        Send Project Enquiry
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleWhatsappSubmit}
+                    data-magnetic
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#B7838F]/50 bg-[#250D16] px-5 py-3.5 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.12em] text-[#F4EEE7] transition hover:border-[#D6A6B0] hover:bg-[#461827]"
+                  >
+                    <MessageCircle className="h-4 w-4 text-[#D6A6B0]" />
+                    Send on WhatsApp
                   </button>
 
                   <a
                     href={mailtoUrl}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#121216] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#C5C7CE] transition hover:border-[#477BFF] hover:text-white"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#250D16] px-5 py-3.5 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.12em] text-[#C9B9B0] transition hover:border-[#D6A6B0] hover:text-[#F4EEE7]"
                   >
-                    <Mail className="h-4 w-4 text-[#477BFF]" />
+                    <Mail className="h-4 w-4 text-[#B7838F]" />
                     Email App
                   </a>
 
                   <button
                     type="button"
                     onClick={handleCopyBrief}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#121216] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#C5C7CE] transition hover:border-[#477BFF] hover:text-white"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#250D16] px-4 py-3.5 font-[family-name:var(--font-space-grotesk)] text-xs font-medium uppercase tracking-[0.12em] text-[#C9B9B0] transition hover:border-[#D6A6B0] hover:text-[#F4EEE7]"
                   >
                     {copiedBrief ? (
                       <>
-                        <Check className="h-4 w-4 text-[#477BFF]" />
-                        Brief Copied
+                        <Check className="h-4 w-4 text-[#D6A6B0]" />
+                        Copied
                       </>
                     ) : (
                       <>
@@ -649,10 +753,16 @@ export function ContactSection({
                   </button>
                 </div>
 
-                <p className="text-xs leading-relaxed text-[#A1A1AA]">
-                  Clicking &ldquo;Send Message&rdquo; opens WhatsApp (+91{" "}
-                  {contact.whatsappDisplay}) with your details pre-filled so you
-                  can review and send directly.
+                <p className="text-xs leading-relaxed text-[#C9B9B0]">
+                  Send directly via the form, pre-fill WhatsApp (+91{" "}
+                  {contact.whatsappDisplay}), or email{" "}
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="text-[#F4EEE7] underline decoration-[#B7838F]/60 underline-offset-4 hover:text-[#D6A6B0]"
+                  >
+                    {contact.email}
+                  </a>
+                  .
                 </p>
               </div>
             </form>
